@@ -179,6 +179,108 @@ s.getFormula('A3');   // '=A1+A2'
 s.getRange('A1', 'A2'); // [[10], [20]]
 ```
 
+**Sheet methods (58)**
+
+| Method | Signature | Description |
+| --- | --- | --- |
+| `set` | `set(ref: string, value: ExcelValue): void` | Set a cell value. |
+| `setFormula` | `setFormula(ref: string, formula: string): void` | Set a cell formula (e.g. `=SUM(A1:A2)`). |
+| `getFormula` | `getFormula(ref: string): string \| undefined` | Get a cell formula, if any. |
+| `formulaEntries` | `formulaEntries(): [string, string][]` | List every formula as `[ref, formula]`. |
+| `setFormat` | `setFormat(ref: string, formatCode: string): void` | Set a cell number format code (e.g. `#,##0.00`). |
+| `getFormat` | `getFormat(ref: string): string \| undefined` | Get a cell number format code. |
+| `formatEntries` | `formatEntries(): [string, string][]` | List every number format as `[ref, code]`. |
+| `setFont` | `setFont(ref: string, font: CellFont): void` | Set a cell font. |
+| `getFont` | `getFont(ref: string): CellFont \| undefined` | Get a cell font (copy). |
+| `fontEntries` | `fontEntries(): [string, CellFont][]` | List every cell font. |
+| `setRichText` | `setRichText(ref: string, runs: RichTextRun[]): void` | Set in-cell rich text runs. |
+| `getRichText` | `getRichText(ref: string): RichTextRun[] \| undefined` | Get rich text runs (copy). |
+| `richTextEntries` | `richTextEntries(): [string, RichTextRun[]][]` | List every rich text cell. |
+| `setFill` | `setFill(ref: string, fill: CellFill): void` | Set a cell fill. |
+| `getFill` | `getFill(ref: string): CellFill \| undefined` | Get a cell fill (copy). |
+| `fillEntries` | `fillEntries(): [string, CellFill][]` | List every cell fill. |
+| `setAlignment` | `setAlignment(ref: string, alignment: CellAlignment): void` | Set a cell alignment. |
+| `getAlignment` | `getAlignment(ref: string): CellAlignment \| undefined` | Get a cell alignment (copy). |
+| `alignmentEntries` | `alignmentEntries(): [string, CellAlignment][]` | List every alignment. |
+| `setBorder` | `setBorder(ref: string, border: CellBorder): void` | Set cell borders (`"thin:FF0000"` per edge). |
+| `getBorder` | `getBorder(ref: string): CellBorder \| undefined` | Get cell borders (copy). |
+| `borderEntries` | `borderEntries(): [string, CellBorder][]` | List every border. |
+| `setColumnWidth` | `setColumnWidth(col: number, width: number): void` | Set a column width (0-based column). |
+| `getColumnWidth` | `getColumnWidth(col: number): number \| undefined` | Get a column width. |
+| `columnWidthEntries` | `columnWidthEntries(): [number, number][]` | List every column width. |
+| `setColumnHidden` | `setColumnHidden(col: number, hidden: boolean): void` | Show or hide a column. |
+| `isColumnHidden` | `isColumnHidden(col: number): boolean` | Whether a column is hidden. |
+| `hiddenColumnEntries` | `hiddenColumnEntries(): number[]` | List hidden columns in ascending order. |
+| `autofitColumns` | `autofitColumns(options?: { min?: number; max?: number }): void` | Set column widths from the longest cell text. |
+| `setRowHeight` | `setRowHeight(row: number, height: number): void` | Set a row height (0-based row). |
+| `getRowHeight` | `getRowHeight(row: number): number \| undefined` | Get a row height. |
+| `rowHeightEntries` | `rowHeightEntries(): [number, number][]` | List every row height. |
+| `setRowHidden` | `setRowHidden(row: number, hidden: boolean): void` | Show or hide a row. |
+| `isRowHidden` | `isRowHidden(row: number): boolean` | Whether a row is hidden. |
+| `hiddenRowEntries` | `hiddenRowEntries(): number[]` | List hidden rows in ascending order. |
+| `setRowOutlineLevel` | `setRowOutlineLevel(row: number, level: number): void` | Set a row outline level (0 removes it, maximum 7). |
+| `getRowOutlineLevel` | `getRowOutlineLevel(row: number): number` | Get a row outline level (0 when unset). |
+| `rowOutlineEntries` | `rowOutlineEntries(): [number, number][]` | List rows that have an outline level. |
+| `addMergedRange` | `addMergedRange(from: string, to: string): void` | Merge a cell range (e.g. `A1:B2`). |
+| `cellEntries` | `cellEntries(): [string, ExcelValue][]` | List every cell value. |
+| `get` | `get(ref: string): ExcelValue` | Get a cell value (`null` when empty). |
+| `addComment` | `addComment(comment: CellComment): void` | Add a cell comment. |
+| `addHyperlink` | `addHyperlink(link: Hyperlink): void` | Add a hyperlink. |
+| `addConditionalFormat` | `addConditionalFormat(rule: ConditionalFormatRule): void` | Add a conditional format rule. |
+| `addDataValidation` | `addDataValidation(def: DataValidationDef): void` | Add a data validation rule. |
+| `setProtection` | `setProtection(def: ProtectionDef): void` | Set sheet protection. |
+| `setTabColor` | `setTabColor(color: string): void` | Set the tab color (`RRGGBB`, `#` optional). |
+| `getTabColor` | `getTabColor(): string \| undefined` | Get the tab color. |
+| `setHidden` | `setHidden(hidden: boolean): void` | Show or hide the sheet. |
+| `isHidden` | `isHidden(): boolean` | Whether the sheet is hidden. |
+| `setFreezePanes` | `setFreezePanes(ref: string): void` | Freeze panes at a cell (`B2` freezes column A and row 1). |
+| `getFreezePanes` | `getFreezePanes(): string \| undefined` | Get the freeze-panes cell. |
+| `setPageSetup` | `setPageSetup(setup: PageSetup): void` | Merge page setup options. |
+| `getPageSetup` | `getPageSetup(): PageSetup` | Get the page setup (copy). |
+| `setAutoFilter` | `setAutoFilter(range: string \| undefined): void` | Set the autofilter range; `undefined` clears it. |
+| `getAutoFilter` | `getAutoFilter(): string \| undefined` | Get the autofilter range. |
+| `sortRange` | `sortRange(range: string, sortColumn: number, order: 'asc' \| 'desc'): void` | Sort the rows of a range by one column (0-based within the range). |
+| `getRange` | `getRange(from: string, to: string): ExcelValue[][]` | Read a rectangular range as a row-major 2D array. |
+
+**Sheet getters (6)**
+
+| Getter | Signature | Description |
+| --- | --- | --- |
+| `mergedRanges` | `get mergedRanges(): string[]` | Merged ranges in `A1:B2` form (copy). |
+| `comments` | `get comments(): CellComment[]` | Added comments (copy). |
+| `hyperlinks` | `get hyperlinks(): Hyperlink[]` | Added hyperlinks (copy). |
+| `conditionalFormats` | `get conditionalFormats(): ConditionalFormatRule[]` | Added conditional formats (copy). |
+| `dataValidations` | `get dataValidations(): DataValidationDef[]` | Added data validations (copy). |
+| `protection` | `get protection(): ProtectionDef \| undefined` | Sheet protection, if set. |
+
+Cell styling:
+
+```ts
+s.setFont('A1', { bold: true, color: 'FF0000' });
+s.setFill('A1', { color: 'FFFF00' });
+s.setAlignment('A1', { horizontal: 'center', vertical: 'middle', wrapText: true });
+s.setBorder('A1', { top: 'thin:000000', bottom: 'thin:000000' });
+```
+
+Layout and ranges:
+
+```ts
+s.addMergedRange('A1', 'B1');
+s.setColumnWidth(0, 20);
+s.setFreezePanes('B2');
+s.autofitColumns({ min: 8, max: 40 });
+s.sortRange('A1:B2', 1, 'desc');
+```
+
+Comments, links, validation and conditional formats:
+
+```ts
+s.addComment({ ref: 'A1', author: 'me', text: 'note' });
+s.addHyperlink({ ref: 'A1', target: 'https://example.com' });
+s.addDataValidation({ sqref: 'A1:A5', type: 'list', formula1: '"Yes,No"' });
+s.addConditionalFormat({ sqref: 'A1:A5', type: 'cellIs', operator: 'greaterThan', formulas: ['5'], priority: 1 });
+```
+
 #### `Workbook`
 
 Holds multiple sheets, named ranges, external values, document properties, a theme, the `date1904` flag, and chart / pivot / table / image / shape definitions.
@@ -188,6 +290,59 @@ const wb = new Workbook();
 const sh = wb.addSheet('Sheet1');
 wb.setName('Total', 'Sheet1!A3');
 wb.sheetNames(); // ['Sheet1']
+```
+
+**Workbook methods (23)**
+
+| Method | Signature | Description |
+| --- | --- | --- |
+| `addSheet` | `addSheet(name: string): Sheet` | Create and add a sheet. |
+| `addExistingSheet` | `addExistingSheet(sheet: Sheet): void` | Add an existing `Sheet` instance. |
+| `getSheet` | `getSheet(name: string): Sheet \| undefined` | Find a sheet by name (case-insensitive). |
+| `hasSheet` | `hasSheet(name: string): boolean` | Whether a sheet name exists. |
+| `sheetNames` | `sheetNames(): string[]` | List sheet names in order. |
+| `setActiveSheet` | `setActiveSheet(name: string): void` | Set the active sheet tab. |
+| `setProperties` | `setProperties(props: DocumentProperties): void` | Set document metadata. |
+| `getProperties` | `getProperties(): DocumentProperties` | Get document metadata (copy). |
+| `setTheme` | `setTheme(xml: string \| undefined): void` | Set raw theme XML; `undefined` clears it. |
+| `getTheme` | `getTheme(): string \| undefined` | Get the theme XML. |
+| `setName` | `setName(name: string, ref: string): void` | Define a named range. |
+| `getName` | `getName(name: string): string \| undefined` | Get a named range. |
+| `nameEntries` | `nameEntries(): [string, string][]` | List every named range. |
+| `setExternalValue` | `setExternalValue(book: string, sheet: string, ref: string, value: ExcelValue): void` | Register a value for an external reference. |
+| `getExternalValue` | `getExternalValue(book: string, sheet: string \| undefined, ref: string): ExcelValue \| undefined` | Resolve an external reference value. |
+| `addTable` | `addTable(def: TableDefinition): void` | Add a table (ListObject). |
+| `getTable` | `getTable(name: string): TableDefinition \| undefined` | Find a table by name. |
+| `addChart` | `addChart(def: ChartDefinition): void` | Add a chart definition. |
+| `addPivot` | `addPivot(def: PivotDefinition): void` | Add a pivot table definition. |
+| `addImage` | `addImage(image: WorkbookImage): void` | Embed an image. |
+| `addImageFromFile` | `addImageFromFile(path: string, anchor: ImageAnchor, sheet?: string): void` | Embed an image file (`.png` / `.jpg` / `.jpeg` / `.gif`). |
+| `addShape` | `addShape(shape: WorkbookShape): void` | Add a shape (rectangle with text). |
+| `setVbaProject` | `setVbaProject(data: Buffer \| undefined): void` | Attach a VBA project (writes `.xlsm`); `undefined` clears it. |
+
+**Workbook getters (8)**
+
+| Getter | Signature | Description |
+| --- | --- | --- |
+| `activeSheet` | `get activeSheet(): Sheet \| undefined` | The active sheet object. |
+| `activeSheetName` | `get activeSheetName(): string \| undefined` | The active sheet name (first sheet by default). |
+| `tables` | `get tables(): TableDefinition[]` | Added tables (copy). |
+| `charts` | `get charts(): ChartDefinition[]` | Added charts (copy). |
+| `pivots` | `get pivots(): PivotDefinition[]` | Added pivots (copy). |
+| `images` | `get images(): WorkbookImage[]` | Added images (copy). |
+| `shapes` | `get shapes(): WorkbookShape[]` | Added shapes (copy). |
+| `vbaProject` | `get vbaProject(): Buffer \| undefined` | Attached VBA project (copy). |
+
+Embedded objects and book settings:
+
+```ts
+wb.addChart({ type: 'column', title: 'Sales', series: [{ nameRef: 'Sheet1!B1', categoryRef: 'Sheet1!A2:A3', valueRef: 'Sheet1!B2:B3' }] });
+wb.addTable({ name: 'Sales', displayName: 'Sales', ref: 'A1:B2', headerRowCount: 1, totalsRowCount: 0, columns: ['Region', 'Amount'], sheet: 'Sheet1' });
+wb.addImage({ data: Buffer.from([0x89, 0x50, 0x4e, 0x47]), extension: 'png', anchor: { fromCol: 0, fromRow: 0, toCol: 2, toRow: 5 } });
+wb.addShape({ text: 'Hello', anchor: { fromCol: 0, fromRow: 0, toCol: 2, toRow: 2 }, fillColor: '#FFFF00' });
+wb.addPivot({ fields: [{ sourceIndex: 0, name: 'Region', area: 'row' }, { sourceIndex: 1, name: 'Amount', area: 'data', function: 'sum' }] });
+wb.setProperties({ title: 'Report', creator: 'xlcompat' });
+wb.setActiveSheet('Sheet1');
 ```
 
 #### `WorkbookEvaluator`
