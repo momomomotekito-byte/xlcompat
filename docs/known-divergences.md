@@ -51,7 +51,7 @@ xlcompat implements both `JIS` and `DBCS`, so against English Excel only `JIS` l
 | Function | Difference | Reason |
 |---|---|---|
 | `LENB` / `LEFTB` ... | 3 Japanese characters: Excel 9, xlcompat 6 | Excel's DBCS interpretation depends on locale and internal string representation |
-| `DOLLAR` | English Excel `$1,234.57`, xlcompat `$` | Currency symbol is locale-dependent (Japanese Excel uses `¥`) |
+| `DOLLAR` | Japanese Excel `¥1,234.57`, English Excel `$1,234.57`, xlcompat `$1,234.57` | Currency symbol is locale-dependent; the oracle Excel was Japanese |
 | `RATE` / `IRR` (iterative) | ~1e-9 | Convergence-based: the stopping condition changes the last digits. Cases whose true solution is 0 now return exactly 0 after checking `f(0)=0` |
 | `XIRR` | 2e-9 | True 0.08884314992082698: xlcompat 0.08884314992082691 (error 7e-17), Excel 0.08884315192699434 (error 2e-9) - xlcompat is more accurate |
 | `SHEET` / `SHEETS` | 1 in single-sheet tests, oracle 8 and 30 | Depends on the workbook's sheet layout; the implementation lazily returns the current sheet position and total |

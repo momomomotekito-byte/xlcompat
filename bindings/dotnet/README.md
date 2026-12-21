@@ -6,7 +6,7 @@ The engine itself is the Node CLI (`bin/xlcompat.ts`), invoked through `System.D
 ## Requirements
 
 - .NET 8 SDK (`dotnet --version` reports 8.x)
-- Node.js (22.18 or later, which can run TypeScript directly / 24 recommended)
+- Node.js 22.6 or later (direct TypeScript execution is enabled by default from 22.18; 24 recommended)
 
 ## Layout
 
@@ -101,6 +101,6 @@ If it is not found, an `XlCompatException` is thrown.
 - **JSON**: commands that support `--json` are run with `--json` and parsed with
   `System.Text.Json`. For `Eval`, if the JSON is a string, its contents are returned;
   numbers, booleans, errors, etc. are returned as their JSON representation.
-- **Locale**: because the CLI requires `--locale` before the command,
-  `Eval` assembles the arguments in that order internally.
+- **Locale**: the CLI accepts `--locale` before or after the command; `Eval` places it
+  before the command internally.
 - **Errors**: when the CLI exits with a non-zero code, an `XlCompatException` is thrown.

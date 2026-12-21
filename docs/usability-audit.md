@@ -4,7 +4,7 @@
 - Date: 2026-12-20
 - Environment: Windows / pwsh / Node.js v24.22.1
 - Constraint: **Only this report is newly created**. No existing file was edited.
-- Method: Read `README.md` / `PUBLISHING.md` / `docs/*.md`, the public API of `src/index.ts` (measured 80 runtime exports; the 79 in the request is presumably a count that excludes type exports, but `Object.keys()` gave 80 names including `FUNCTIONS`) and every command in `bin/xlcompat.ts`, then actually ran the CLI and Node to confirm behavior. Line numbers are physical lines in the real files.
+- Method: Read `README.md` / `PUBLISHING.md` / `docs/*.md`, the public API of `src/index.ts` (measured 80 runtime exports at the time; re-measured 88 on 2026-12-21, which includes the async API, `ERR`, `recalcArray` and `decodePtgs`) and every command in `bin/xlcompat.ts`, then actually ran the CLI and Node to confirm behavior. Line numbers are physical lines in the real files.
 
 Materials read: `README.md`, `PUBLISHING.md`, `docs/code-audit.md`, `docs/commercial-comparison.md`, `docs/known-divergences.md`, `docs/oracle-residuals.md`, `docs/tool-comparison.md`.
 
@@ -37,7 +37,7 @@ Severity breakdown: **32 findings (8 high / 15 medium / 9 low)**. The top 10 are
 | Metric | Measured value | Source |
 |---|---|---|
 | Function count | **466** | `node -e "import('./src/index.ts').then(m=>console.log(m.FUNCTIONS.size))"` |
-| Runtime export count | **80** | Same as above, `Object.keys(m).length` |
+| Runtime export count | **88** (80 at the audit date) | `Object.keys(await import('./src/index.ts')).length` |
 | `recalc('=SEQUENCE(3,2)')` | `1` (top-left only) | Execution result. `src/index.ts:98` |
 | `parseCsv('id,val\n00123,TRUE')` | `[["id","val"],[123,true]]` | Execution result. `src/csv.ts:40-51` |
 | `toCsv([[XlError('#N/A'), null]])` | `"#N/A,"` | Execution result. The error becomes a string on round-trip |
@@ -56,6 +56,8 @@ Severity breakdown: **32 findings (8 high / 15 medium / 9 low)**. The top 10 are
 
 ### U01. README numbers and "limitations" contradict the implementation [High]
 
+**Status: Updated (2026-12-21).** The README now states 466 functions and 1,275 tests, and `docs/commercial-comparison.md` states 466, so the numbers agree across the documents. The historical evidence below is kept for reference.
+
 **Evidence**
 
 | README statement | Location | Actual |
@@ -66,7 +68,7 @@ Severity breakdown: **32 findings (8 high / 15 medium / 9 low)**. The top 10 are
 | "466 functions" | `docs/tool-comparison.md:28` | 466 (matches) |
 | "`.xls` / `.xlsb` / `.ods` unsupported" | `README.md:64` | `readXls` / `readXlsb` / `readOds` are exported (`src/index.ts:118,140,153`), and the CLI supports them too (`bin/xlcompat.ts:285-286`) |
 | "XLSB reading (partial)" | `README.md:55` | `docs/tool-comparison.md:42` says `◯` |
-| "test suite 1054" | `README.md:42` | `docs/code-audit.md:6` says 1023 |
+| "test suite 1054" | `README.md:42` | `docs/code-audit.md:6` said 1023 at the audit date (current suite: 1,275) |
 
 The same README says both "supports XLSB/ODS" and "unsupported", so a new user cannot tell which to believe. The function count has 4 different values across 4 documents.
 
@@ -162,6 +164,8 @@ Furthermore, put `01-recalc.ts`, `02-read-write.ts`, `03-cli.sh` in an `examples
 
 ### U03. No API reference, and no descriptions on the `src/index.ts` re-exports [High]
 
+**Status: Updated (2026-12-21).** `docs/api.md` (export reference) and `docs/usage.md` (CLI and API guide) now exist, so the "no user-facing API reference" part is resolved. Per-symbol JSDoc on the re-exports is still missing.
+
 **Evidence**
 - The 5 files in `docs/` are `code-audit` / `commercial-comparison` / `known-divergences` / `oracle-residuals` / `tool-comparison`, all comparison, audit and internal material. There is no user-facing API list or guide.
 - `src/index.ts:106-160` is almost entirely `export { ... } from './...'`, with no JSDoc per symbol. Only `recalc` (`:85-88`) and `recalcWorkbook` (`:101`) have JSDoc.
@@ -170,7 +174,7 @@ Furthermore, put `01-recalc.ts`, `02-read-write.ts`, `03-cli.sh` in an `examples
 
 **Suggested improvements**
 
-1. Make `docs/api.md` the source of truth for the public API. Hand-written is fine for now: list the 80 exports of `index.ts` as "category / signature / one-line description / example".
+1. Make `docs/api.md` the source of truth for the public API. Hand-written is fine for now: list the 88 exports of `index.ts` as "category / signature / one-line description / example".
 2. Make it generatable. Add typedoc as a devDependency and use `src/index.ts` as the entry.
 
 ```json
@@ -195,6 +199,8 @@ export { readXlsx, readXlsxBuffer } from './xlsx.ts';
 ## 3. API consistency
 
 ### U04. The 7 read functions return inconsistent shapes [High]
+
+**Status: Partially updated (2026-12-21).** `readXls` now restores formula strings through `decodePtgs` and falls back to hex only when decoding fails. The different return shapes (`XlsxWorkbook`, `OdsWorkbook`, `XlsbWorkbook`, `XlsReadResult`, `StyledWorkbook`, inline styles type, callback streaming) remain.
 
 **Evidence**
 
@@ -447,6 +453,8 @@ When `readXlsx` etc. read a broken file containing duplicate sheets, either use 
 
 ### U11. Public API types are cut off mid-way (`FunctionImpl` / `ArgValue` / `*Options`) [High]
 
+**Status: Partially updated (2026-12-21).** `FunctionImpl`, `ArgValue`, `ArgMeta` and `EvalContext` are now exported from `src/index.ts`. The `*Options` types (e.g. `ToHtmlOptions`, `ToCsvOptions`) are still not exported.
+
 **Evidence**
 - `FUNCTIONS` is exported with type `ReadonlyMap<string, FunctionImpl>` (`src/index.ts:48`). But `FunctionImpl` is defined at `src/evaluator.ts:19` and is not re-exported from `index.ts`.
 - `evaluate`'s return type is `ArgValue` (`src/evaluator.ts:326`), but `ArgValue` is not exported either.
@@ -489,6 +497,8 @@ const functions = new Map([...FUNCTIONS, ['DOUBLE', DOUBLE]]);
 ---
 
 ### U12. `recalc` silently collapses array results to the top-left cell [High]
+
+**Status: Updated (2026-12-21).** `recalcArray` is now exported from the package, so the raw array result is available from the API without the CLI. `recalc` still returns the top-left value by design.
 
 **Evidence**
 - At the end of `src/index.ts:89-99`: `return Array.isArray(v) ? (v[0]?.[0] ?? null) : v;`.
@@ -814,6 +824,8 @@ Document the roles in docs: `--sheet` is "filter for display", `--cell` is "sing
 
 ### U21. No per-command `--help`, no `--version`, unknown options ignored [Medium]
 
+**Status: Updated (2026-12-21).** Per-command `--help` works (e.g. `xlcompat eval --help`), `--version` / `-v` prints `0.1.0`, unknown options now exit 1 with `Unknown option: --outt`, and `read` / `inspect` are in the usage list.
+
 **Evidence**
 - `main` just prints the global USAGE when `argv.includes('--help')` (`bin/xlcompat.ts:1031-1034`). `recalc --help` gives the same overall help.
 - `--version` is treated as a command and exits with code 1 as `Unknown command: --version` (execution result).
@@ -849,6 +861,8 @@ function assertKnownOptions(args: ParsedArgs, command: string, allowed: string[]
 ---
 
 ### U22. Closing the output pipe crashes with an EPIPE stack trace [Medium]
+
+**Status: Updated (2026-12-21).** `bin/xlcompat.ts` now handles EPIPE (`process.exit(0)`).
 
 **Evidence**
 - Running `node bin/xlcompat.ts functions | Select-Object -First 3` exited abnormally with an unhandled `Error: EPIPE: broken pipe, write` stack trace (execution result).
@@ -1114,6 +1128,8 @@ Document the limitations (single sheet only, no styles) in docs.
 
 ### U32. The README is Japanese-only, inconsistent in tone with the (English) package description [Low]
 
+**Status: Updated (2026-12-21).** The README is now in English.
+
 **Evidence**
 - The description at `package.json:4` is English.
 - `README.md` is Japanese-only.
@@ -1173,7 +1189,7 @@ Priority = "how much users get stuck first" × "how small the fix is". 1–4 are
 | 6 | U21 | Per-command `--help`, `--version`, erroring on unknown options | Medium | Basic CLI practice. The missing USAGE entries (read/inspect) get fixed at the same time | half a day |
 | 7 | U19 | Implement `--json` in all commands (or explicit errors) and unify the envelope | High | Machine-readable output is a prerequisite for automation. Silently ignoring is the worst | 1–2 days |
 | 8 | U25 | Add `inferTypes` / `emptyAs` / `errorLiterals` to CSV and treat quoted values as strings | High | Real damage: IDs with leading zeros break. Add round-trip tests too | 1 day |
-| 9 | U03 | Create `docs/api.md` and make it generatable with typedoc | High | There are no descriptions for 80 exports. Do it together with `@example` JSDoc | 2 days |
+| 9 | U03 | Create `docs/api.md` and make it generatable with typedoc | High | There are no descriptions for 88 exports. Do it together with `@example` JSDoc | 2 days |
 | 10 | U15 | Introduce `XlCompatError` (code, hint, context) and unify CLI error display | Medium | Mixed-language, low-information errors slow down every user's debugging | 2–3 days |
 
 **Runners-up (small and immediately effective)**: U13 (build `dist/` + `.d.ts`), U05 (aliases for `sheetTo*`), U06 (document the null/undefined convention), U08 (preserve name casing), U26 (reject sheet-qualified refs).

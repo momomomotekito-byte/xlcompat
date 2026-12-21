@@ -60,13 +60,14 @@ let diff = client.diff("a.xlsx", "b.xlsx")?;
 | `Client::with_paths(node, cli)` | – | Explicit specification |
 | `eval(formula, file, locale)` | `eval ... --json` | `Value` |
 | `convert(src, dst)` | `convert` | `()` |
-| `recalc(src, out)` | `recalc [--out]` | standard output |
+| `recalc(src, out)` | `recalc [--out]` | stdout `String` (empty when `out` is given) |
 | `functions()` | `functions` | `Vec<String>` |
 | `sheets(file)` | `sheets --json` | `Vec<String>` |
 | `pivot(file, rows, values, func)` | `pivot ... --json` | JSON string |
 | `encrypt(src, dst, password)` | `encrypt` | `()` |
 | `decrypt(src, dst, password)` | `decrypt` | `()` |
-| `diff(a, b)` | `diff` | standard output |
+| `diff(a, b)` | `diff` | stdout `String` |
+| `node()` / `cli()` | – | Configured node command / CLI path |
 
 ### Values and errors
 

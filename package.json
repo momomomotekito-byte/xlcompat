@@ -15,12 +15,12 @@
   "author": "",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/example/xlcompat.git"
+    "url": "git+https://github.com/momomomotekito-byte/xlcompat.git"
   },
   "bugs": {
-    "url": "https://github.com/example/xlcompat/issues"
+    "url": "https://github.com/momomomotekito-byte/xlcompat/issues"
   },
-  "homepage": "https://github.com/example/xlcompat#readme",
+  "homepage": "https://github.com/momomomotekito-byte/xlcompat#readme",
   "engines": {
     "node": ">=22.6"
   },

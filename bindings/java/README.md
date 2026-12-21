@@ -8,7 +8,7 @@ There are no external dependencies; it works with the Java standard library alon
 ## Requirements
 
 - JDK 21 (`javac` / `java`)
-- Node.js (a version that can run TypeScript directly; verified with v24 in this repository)
+- Node.js 22.6 or later (direct TypeScript execution is enabled by default from 22.18; verified with 24 in this repository)
 - `bin/xlcompat.ts` from this repository
 
 ## File layout
@@ -34,7 +34,7 @@ javac -d out src/com/xlcompat/*.java
 java -cp out com.xlcompat.Main
 ```
 
-When all checks succeed it prints `OK: all N checks passed` and exits with code 0;
+When all checks succeed it prints `OK: all 22 checks passed` and exits with code 0;
 on failure it prints `FAIL: ...` and exits with code 1.
 
 ## Usage
@@ -123,4 +123,4 @@ if not found there, it searches from the class location, and finally uses the ab
   `ProcessBuilder`, so no quoting is necessary.
 - `pivot` returns a tab-separated table. If values contain tabs or newlines the table breaks,
   so use the CLI's `--json` directly for such data.
-- Standard input/output is read and written as UTF-8.
+- Standard output and standard error are read as UTF-8.

@@ -26,24 +26,24 @@ For task-oriented examples, see [usage.md](usage.md).
 
 | API | Description |
 |---|---|
-| `readXlsx(path)` / `readXlsxBuffer(buf)` | Read `.xlsx` / `.xlsm` (multiple sheets, formulas, style IDs, named ranges). |
+| `readXlsx(path)` / `readXlsxBuffer(buf)` / `readXlsxAsync(path)` | Read `.xlsx` / `.xlsm` (multiple sheets, formulas, style IDs, named ranges). The async form returns a `Promise<XlsxWorkbook>`. |
 | `readStyledXlsx(path)` / `readStyles(path)` | Per-cell styles / the whole `styles.xml`. |
 | `readOds(path)` / `readOdsBuffer(buf)` | Read `.ods`. |
-| `readXls(path)` / `readXlsBuffer(buf)` | Read `.xls` (BIFF8). |
-| `readXlsb(path)` / `readXlsbBuffer(buf)` | Read `.xlsb`. |
-| `readXlsxStream(path, onCell)` | Stream a large `.xlsx` (memory use is about 1/125 of a normal read). |
-| `parseCsv(text, options?)` / `sheetFromCsv(text, name?, options?)` | CSV. |
+| `readXls(path)` / `readXlsBuffer(buf)` | Read `.xls` (BIFF8). Formulas are restored when the Ptg stream decodes; otherwise the raw hex is kept. |
+| `readXlsb(path)` / `readXlsbBuffer(buf)` | Read `.xlsb` (values and formulas). |
+| `readXlsxStream(path, onCell)` / `readXlsxStreamAsync(path, onCell)` | Stream a large `.xlsx` (memory use is about 1/125 of a normal read). |
+| `parseCsv(text, options?)` / `sheetFromCsv(text, name?, options?)` / `readCsvAsync(path)` | CSV. |
 
 ## Writing
 
 | API | Description |
 |---|---|
-| `writeXlsx(workbook, path)` / `writeXlsxBuffer(workbook)` | `.xlsx` / `.xlsm` (styles, charts, pivots, tables, images, shapes, comments, ...). |
+| `writeXlsx(workbook, path)` / `writeXlsxBuffer(workbook)` / `writeXlsxAsync(workbook, path)` | `.xlsx` / `.xlsm` (styles, charts, pivots, tables, images, shapes, comments, ...). |
 | `writeOds(workbook, path)` / `writeOdsBuffer(workbook)` | `.ods`. |
 | `writeXls(workbook, path)` / `writeXlsBuffer(workbook)` | `.xls` (BIFF8 + Ptg). |
-| `writeXlsb(workbook, path)` / `writeXlsbBuffer(workbook)` | `.xlsb`. |
+| `writeXlsb(workbook, path)` / `writeXlsbBuffer(workbook)` | `.xlsb` (values and formulas). |
 | `XlsxStreamWriter` | Write many rows to `.xlsx` without expanding them in memory. |
-| `toCsv(rows, options?)` / `sheetToCsv(sheet, range, options?)` | CSV. |
+| `toCsv(rows, options?)` / `sheetToCsv(sheet, range, options?)` / `writeCsvAsync(rows, path)` | CSV. |
 
 ## Exports
 
@@ -100,4 +100,4 @@ For task-oriented examples, see [usage.md](usage.md).
 | `excelFormulaToOdf(formula)` | Convert a formula to ODF syntax. |
 | `whatIf(workbook, formulaCell, inputCell, values, functions)` / `whatIf2D(...)` | What-If data tables. |
 | `setLocale(locale)` / `getLocale()` | Switch locale (`en-US` / `ja-JP`). |
-| `encodePtgs(node, valueMode?)` | BIFF8 Ptg encoding. (`decodePtgs` exists in `src/xls-ptg.ts` but is not re-exported by the package.) |
+| `encodePtgs(node, valueMode?)` | BIFF8 Ptg encoding (used by the `.xls` writer). `decodePtgs` exists in `src/xls-ptg.ts` but is not re-exported by the package. |

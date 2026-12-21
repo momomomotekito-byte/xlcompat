@@ -1,9 +1,12 @@
 # Code quality audit report (src/)
 
-Scope: 74 files under `xlcompat/src/**/*.ts` (including 46 function modules)
+Scope: 76 files under `xlcompat/src/**/*.ts` (including 34 function modules)
 Date: 2026-12-20
+Updated: 2026-12-21 - the repository has grown since the audit; the counts below are from the audit date unless marked otherwise.
 Method: mechanically scanned every .ts (export/import/reference counts, syntax parsing of catch bodies, normalized hash comparison of function bodies, pattern search) and then actually read the major files in full, and the surroundings of each finding for the rest. Line numbers are the physical lines in the actual files.
-Reference: the existing tests give 1020 pass / 3 skip / 0 fail out of 1023 with `npm test`. The items below are therefore "debt that remains under the assumption that the current tests pass".
+Reference: the current suite has 1,275 tests (`npm test`: 1,269 pass / 4 skipped / 2 todo / 0 fail). The items below are therefore "debt that remains under the assumption that the current tests pass".
+
+> Resolved since the audit: the uncapped range expansion in `src/deps.ts` now has `MAX_CELLS = 100_000` (finding 8 and Top-10 item 1), and `src/value.ts` no longer has the identical `#NUM!` branches in the reported form (Top-10 item 2).
 
 ## Summary
 

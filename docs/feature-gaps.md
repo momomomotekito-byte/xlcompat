@@ -1,6 +1,7 @@
 # Feature gap survey
 
 Survey date: 2026-12-20
+Updated: 2026-12-21 (export count re-measured; several gaps resolved - see the note in §0)
 Target: `xlcompat` (an Excel-compatible calculation engine)
 Policy: **measured at runtime** the exports of `src/index.ts` and the keys of `FUNCTIONS`, then judged each item after reading the source of its implementation. I do not write "present/absent" from guesswork.
 
@@ -9,11 +10,11 @@ Policy: **measured at runtime** the exports of `src/index.ts` and the keys of `F
 ## 0. Conclusion summary
 
 - Measured `FUNCTIONS` count: **466**
-- Measured runtime named exports: **80** (the brief said 79; the difference is likely counting style, but the measured 80 is authoritative. Type-only exports are 30 more)
-- Identified gaps: **75** (G01-G75)
-  - By area: functions 18 / formula parser 9 / styles 10 / objects 5 / file formats 7 / workbook features 12 / API 6 / CLI 8
-- Function coverage as a calculation engine is high. The three biggest holes: **information is lost on file I/O round-trips**, **most cell styles are missing (borders, alignment, merged cells, column widths)**, and **the formula parser does not accept array constants, spill, or 3-D references**.
-- Highest value to implement next: cheap wins **shared formula expansion (G27)**, **column width/row height (G31)**, **alignment/wrapping (G29)**, **borders (G28)**, **merged cells (G30)**, and medium-size **array constants (G19)**, **spill operator (G20)**.
+- Measured runtime named exports: **88** (the brief said 79; the difference is counting style, but the measured 88 is authoritative. Type-only exports are 35 more)
+- Identified gaps: **75 at survey time; 67 still open** (G01-G75). Fully resolved since: G19, G20, G28, G29, G30, G31, G44 and G71. Partially resolved: G37, G43, G62.
+  - Open by area: functions 18 / formula parser 7 / styles 6 / objects 5 / file formats 6 / workbook features 12 / API 6 / CLI 7
+- Function coverage as a calculation engine is high. The three biggest remaining holes: **information is lost on file I/O round-trips**, **some UI/sheet state is missing (visibility, zoom, gridlines)**, and **the formula parser still lacks `@`, 3-D references and union/intersection**.
+- Highest value to implement next: cheap wins **shared formula expansion (G27)**, **array constants (G19, done)**, **column width/row height (G31, done)**, and medium-size **XLSB/XLS round-trip (G44 done, G43 partial)**.
 
 
 ## 1. Method
@@ -23,7 +24,7 @@ Checks performed (working directory `xlcompat`):
 ```powershell
 # export count
 node -e "const m=await import('./src/index.ts'); console.log(Object.keys(m).length)"
-# -> 80
+# -> 88
 
 # FUNCTIONS count
 node -e "const m=await import('./src/index.ts'); console.log(m.FUNCTIONS.size)"
@@ -86,28 +87,28 @@ TOTAL 466
 
 ### 2.2 Exports of `src/index.ts`
 
-Runtime named exports: **80** (one off from the 79 in the brief. The measurement is authoritative):
+Runtime named exports: **88** (re-measured 2026-12-21; the earlier 80 omitted the async API, `ERR`, `recalcArray` and `decodePtgs`):
 
 ```
-FUNCTIONS Sheet Workbook WorkbookEvaluator XlError XlsxStreamWriter
-buildDependencyGraph cellStyleId computePivot decryptXlsx dirtyCells
+ERR FUNCTIONS Sheet Workbook WorkbookEvaluator XlError XlsxStreamWriter
+buildDependencyGraph cellStyleId computePivot decryptXlsx decodePtgs dirtyCells
 encodePtgs encryptXlsx escapeHtml evaluate excelFormulaToOdf extractRefs
 findCircularReferences formatValue getLocale isEncrypted isValidTableName
 parseChart parseConditionalFormats parseCsv parseDataValidations parseFormula
-parsePivotTable parseSheetProtection parseStyles planRecalc readOds
+parsePivotTable parseSheetProtection parseStyles planRecalc readCsvAsync readOds
 readOdsBuffer readStyledXlsx readStyles readXls readXlsBuffer readXlsb
-readXlsbBuffer readXlsx readXlsxBuffer readXlsxStream recalc recalcWorkbook
-renderChart renderCommentsXml renderConditionalFormattingXml
-renderDataValidationsXml renderHyperlinksRels renderHyperlinksXml
-renderSheetProtectionXml resolveTableSelection serializeFormula seriesFromRange
-setLocale sheetFromCsv sheetToCsv sheetToPdf sheetToPdfJa sheetToXps signXlsx
-toCsv toHtml toJson toMarkdown toMhtml toSpreadsheetML toTsv tokenize
-verifyXlsxSignature whatIf whatIf2D writeOds writeOdsBuffer writeXls
-writeXlsBuffer writeXlsb writeXlsbBuffer writeXlsx writeXlsxBuffer
+readXlsbBuffer readXlsx readXlsxAsync readXlsxBuffer readXlsxStream
+readXlsxStreamAsync recalc recalcArray recalcWorkbook renderChart renderCommentsXml
+renderConditionalFormattingXml renderDataValidationsXml renderHyperlinksRels
+renderHyperlinksXml renderSheetProtectionXml resolveTableSelection serializeFormula
+seriesFromRange setLocale sheetFromCsv sheetToCsv sheetToPdf sheetToPdfJa sheetToXps
+signXlsx toCsv toHtml toJson toMarkdown toMhtml toSpreadsheetML toTsv tokenize
+verifyXlsxSignature whatIf whatIf2D writeCsvAsync writeOds writeOdsBuffer writeXls
+writeXlsBuffer writeXlsb writeXlsbBuffer writeXlsx writeXlsxAsync writeXlsxBuffer
 ```
 
-Type-only exports: **30**:
-`TableDefinition XlsxWorkbook CellAddress Locale CellStyle StyledWorkbook OdsWorkbook StreamCell ConditionalFormat DataValidation SheetProtection CellComment Hyperlink ConditionalFormatRule DataValidationDef ProtectionDef CellRef RefKind ExtractedRef FormulaRefs DependencyGraph RecalcPlan PivotDefinition PivotField PivotResult ChartDefinition ChartSeries ChartType ExcelValue Node`
+Type-only exports: **35**:
+`DocumentProperties FunctionImpl ArgValue ArgMeta EvalContext TableDefinition XlsxWorkbook CellAddress Locale CellStyle StyledWorkbook OdsWorkbook StreamCell ConditionalFormat DataValidation SheetProtection CellComment Hyperlink ConditionalFormatRule DataValidationDef ProtectionDef CellRef RefKind ExtractedRef FormulaRefs DependencyGraph RecalcPlan PivotDefinition PivotField PivotResult ChartDefinition ChartSeries ChartType ExcelValue Node`
 
 ### 2.3 Functions the evaluator handles but that are not in `FUNCTIONS`
 
@@ -146,8 +147,8 @@ Of these, only `OFFSET` `SHEET` `SHEETS` also exist in `FUNCTIONS`. `LET` and fr
 
 | ID | Item | Current state | Excel or commercial level | Gap | Implementation difficulty | Priority |
 |---|---|---|---|---|---|---|
-| G19 | Array constants `{}` | `=SUM({1,2,3})` throws `Unexpected character "{"` | Array constants supported as standard | The tokenizer/parser has no `{}` | Medium | High |
-| G20 | Spill operator `#` | `=A1#` gives `Invalid error literal` (it is only interpreted as the `#` of an error value) | Reference the spill range of a dynamic array | The parser does not treat `#` as spill | Medium | High |
+| G19 | Array constants `{}` | **Resolved (2026-12-21):** the parser now has `parseArrayConstant` and `=SUM({1,2,3})` evaluates | Array constants supported as standard | Done | - | - |
+| G20 | Spill operator `#` | **Resolved (2026-12-21):** the parser produces a `spill` node and the evaluator handles it | Reference the spill range of a dynamic array | Done | - | - |
 | G21 | Implicit intersection `@` | `=@A1:A3` gives `Unexpected token @` | Implicit intersection, legacy formula compatibility | No `@` token | Low | Medium |
 | G22 | 3D references | `=SUM(Sheet1:Sheet3!A1)` gives `Expected rparen but got op ':'` | Aggregation across multiple sheets | The parser, evaluator and Workbook have no concept of 3D ranges | Medium | Medium |
 | G23 | Union and intersection | `=SUM((A1,B2))` and `=SUM(A1:B2 B3)` are parse errors | Combining and intersecting multiple ranges | The operators are unimplemented | Medium | Medium |
@@ -164,16 +165,16 @@ Of these, only `OFFSET` `SHEET` `SHEETS` also exist in `FUNCTIONS`. `LET` and fr
 
 | ID | Item | Current state | Excel or commercial level | Gap | Implementation difficulty | Priority |
 |---|---|---|---|---|---|---|
-| G28 | Borders | Only the `borderId` number. Border style, color and sides are not read, and writing is fixed to `borderId="0"` | Top/bottom/left/right, diagonals, line styles, colors | No border model | Medium | High |
-| G29 | Alignment and wrapping | No alignment model | Horizontal/vertical alignment, wrapping, indent, rotation, shrink | Completely absent | Low | High |
-| G30 | Merged cells | No reading or writing of `mergeCells` | Manage merged ranges | Completely absent | Medium | High |
-| G31 | Column width and row height | No reading or writing of `cols`, row height or hidden state | Width, height, hidden, autofit | Completely absent | Low | High |
+| G28 | Borders | **Resolved (2026-12-21):** border sides are read (`borderTop/Bottom/Left/Right`) and written | Top/bottom/left/right, diagonals, line styles, colors | Done (diagonals not modeled) | - | - |
+| G29 | Alignment and wrapping | **Resolved (2026-12-21):** `Sheet.setAlignment` plus read/write of horizontal, vertical and wrapText | Horizontal/vertical alignment, wrapping, indent, rotation, shrink | Done for horizontal/vertical/wrap; indent/rotation/shrink still absent | - | - |
+| G30 | Merged cells | **Resolved (2026-12-21):** `mergeCells` is read and written | Manage merged ranges | Done | - | - |
+| G31 | Column width and row height | **Resolved (2026-12-21):** column widths, hidden columns, row heights and hidden rows are read and written | Width, height, hidden, autofit | Done except autofit | - | - |
 | G32 | Theme colors and indexed colors | Font/fill are `rgb` attribute only. `theme`/`indexed`/`tint` are ignored | Resolve the theme palette | Color resolution is incomplete | Medium | Medium |
 | G33 | Writing 8-digit ARGB | Reading keeps `rgb` as-is, but writing is only 6-digit `"RRGGBB"` (type comment in sheet.ts) | 8-digit ARGB and alpha | Writing drops alpha | Low | Medium |
 | G34 | Rich text | Flattens sharedStrings runs into a single string | Keep partial formatting (bold, color, font) | Run information is discarded | Medium | Medium |
 | G35 | Format body of conditional formatting | Only the rule (type/operator/formula/priority/dxfId). Writes `<dxfs count="0"/>` and no actual formats | dxf font, fill, border, number format | No applied formats | Medium | Medium |
 | G36 | Number-format color, conditions, padding | Ignores `[Red]` and `[>=100]`, and ignores `*` padding characters (comment in format.ts) | Conditional sections, colors, padding | Display differs from Excel | Low | Low |
-| G37 | Sheet view | No tab color, visibility, frozen panes, zoom or gridline settings | Preserve UI state | Completely absent | Low | Medium |
+| G37 | Sheet view | **Partially resolved (2026-12-21):** tab color and frozen panes are read and written. Sheet visibility, zoom and gridlines are still not preserved | Preserve UI state | Visibility/zoom/gridlines absent | Low | Medium |
 
 ---
 
@@ -193,8 +194,8 @@ Of these, only `OFFSET` `SHEET` `SHEETS` also exist in `FUNCTIONS`. `LET` and fr
 
 | ID | Item | Current state | Excel or commercial level | Gap | Implementation difficulty | Priority |
 |---|---|---|---|---|---|---|
-| G43 | XLS formula restoration | Restored by the Ptg decoder; unsupported syntax writes only the value. The encoder returns `null` for names, sheet-qualified refs, unknown functions, array application etc. (header of xls-ptg.ts) | Round-trip any formula | Some formulas are lost | Medium | High |
-| G44 | XLSB formulas | The reader only reads the `BrtFmla*` values and does not restore formulas. The writer writes values and no formulas | Read and write formulas | Completely absent | High | High |
+| G43 | XLS formula restoration | **Partially resolved (2026-12-21):** `readXls` restores formulas through `decodePtgs` and keeps hex only when decoding fails. `encodePtgs` still returns `null` for names, sheet-qualified refs, unknown functions, array application etc. (header of xls-ptg.ts) | Round-trip any formula | Some formulas are still lost | Medium | High |
+| G44 | XLSB formulas | **Resolved (2026-12-21):** the reader restores formulas from the `BrtFmla*` token stream and the writer emits them | Read and write formulas | Done | - | - |
 | G45 | ODS formula conversion | Read: only converts `[.A1]` form and `;` to `,`. Write: converts refs to `[.A1]` but leaves the argument separator as `,`, and does not convert function names | Full bidirectional conversion | The argument separator does not match the ODF spec (`;`), and function names are not converted | Medium | Medium |
 | G46 | Password-protected files | Only OOXML Agile Encryption can be decrypted. Legacy XLS encryption (XOR/RC4) cannot. The read APIs do not decrypt automatically | Transparently open old and new formats | Limited coverage; `decryptXlsx` must be called manually | Medium | Medium |
 | G47 | XLSX read round-trip | Only cells, formulas, tables, names, style IDs and VBA are preserved. Merged cells, hyperlinks, comments, data validations, conditional formatting, protection, images, shapes, charts, pivots, external links and print settings are dropped | Preserve unknown parts, or model everything | Information is lost on round-trip | High | High |
@@ -226,7 +227,7 @@ Of these, only `OFFSET` `SHEET` `SHEETS` also exist in `FUNCTIONS`. `LET` and fr
 
 | ID | Item | Current state | Excel or commercial level | Gap | Implementation difficulty | Priority |
 |---|---|---|---|---|---|---|
-| G62 | Async API | Everything is synchronous. 0 occurrences of `async`/`Promise<` in `src/`. Streaming reads are synchronous callbacks too | async/stream APIs for large files | No async | Medium | High |
+| G62 | Async API | **Partially resolved (2026-12-21):** async variants exist for xlsx read/write, streaming read and csv read/write (`readXlsxAsync`, `writeXlsxAsync`, `readXlsxStreamAsync`, `readCsvAsync`, `writeCsvAsync`). Most other APIs are still synchronous | async/stream APIs for large files | Only part of the API is async | Medium | High |
 | G63 | Type definitions (d.ts) | 0 `.d.ts` files. `package.json`'s `types` points at `src/index.ts`, so TypeScript is assumed | Types usable from any TS/JS | No generated d.ts | Low | Medium |
 | G64 | Browser support | The core of xlsx read/write is `node:zlib`/`node:fs`, crypto is `node:crypto`, and everything assumes `Buffer` | Works in browsers too | Does not run without bundler polyfills | High | High |
 | G65 | Error types | Formula errors are `XlError`; IO/format errors are generic `Error` (message string only). `ParseError` is not exported from index | Structured error codes/classes | Errors are hard to distinguish | Low | Medium |
@@ -242,7 +243,7 @@ Of these, only `OFFSET` `SHEET` `SHEETS` also exist in `FUNCTIONS`. `LET` and fr
 | G68 | Interactive mode | Absent (one-command-at-a-time) | REPL / interactive shell | Absent | Medium | Low |
 | G69 | Config file | Absent | `.xlcompatrc` etc. | Absent | Low | Low |
 | G70 | Pipe input | Does not read stdin (`-` unsupported too) | Unix pipes | Absent | Low | Medium |
-| G71 | `--version` | Absent (only `--help`) | Version display | Absent | Low | Low |
+| G71 | `--version` | **Resolved (2026-12-21):** `--version` / `-v` prints the package version | Version display | Done | - | - |
 | G72 | Locales | en-US/ja-JP only | Any locale | Only 2 | Medium | Low |
 | G73 | Output consistency | `--json` is only on some commands. Exit codes are only "success 0 / exception 1" | Unified across all commands | Inconsistent | Low | Low |
 | G74 | Encrypted input | `recalc`/`convert` do not decrypt (run `decrypt` first) | Pass a password and process directly | Absent | Low | Medium |
@@ -252,20 +253,21 @@ Of these, only `OFFSET` `SHEET` `SHEETS` also exist in `FUNCTIONS`. `LET` and fr
 
 ## 11. Gap statistics
 
-| Category | Count |
-|---|---|
-| Functions | 18 |
-| Formula parser and evaluation | 9 |
-| Styles | 10 |
-| Objects | 5 |
-| File formats | 7 |
-| Workbook features | 12 |
-| API | 6 |
-| CLI | 8 |
-| **Total** | **75** |
+| Category | At survey (2026-12-20) | Open now (2026-12-21) |
+|---|---|---|
+| Functions | 18 | 18 |
+| Formula parser and evaluation | 9 | 7 |
+| Styles | 10 | 6 |
+| Objects | 5 | 5 |
+| File formats | 7 | 6 |
+| Workbook features | 12 | 12 |
+| API | 6 | 6 |
+| CLI | 8 | 7 |
+| **Total** | **75** | **67** |
 
-Difficulty: High 13 / Medium 29 / Low 33
-Priority: High 12 / Medium 35 / Low 28
+Difficulty and priority counts below are from the survey date and were not recomputed after the resolved items:
+Difficulty: High 13 / Medium 29 / Low 33.
+Priority: High 12 / Medium 35 / Low 28.
 
 ---
 
@@ -274,15 +276,15 @@ Priority: High 12 / Medium 35 / Low 28
 Sorted by value = "size of impact ÷ implementation cost". The top 10 are in bold.
 
 1. **G27 Shared and array formula expansion** (low cost, high impact): real xlsx files are full of shared formulas, and currently the child-cell formula becomes `=` and cannot be recalculated. Just expanding the shared formula body in the xlsx reader fixes it.
-2. **G31 Column width and row height** (low/high): people read a sheet by its column widths. Reading and writing `cols` and row heights is a small change with a big visual improvement.
-3. **G29 Alignment and wrapping** (low/high): wrapping and horizontal/vertical alignment are the most common needs in practice. Adding them to the style model is localized.
-4. **G28 Borders** (medium/high): central to table readability. `borderId` already exists, so add a `borders` array and a per-cell side model.
-5. **G30 Merged cells** (medium/high): essential for form-style layouts. Keep on read; on write just emit `mergeCell`.
+2. **G31 Column width and row height** (done 2026-12-21): reading and writing `cols`, row heights and hidden state is implemented.
+3. **G29 Alignment and wrapping** (done 2026-12-21): horizontal, vertical and wrapText are read and written.
+4. **G28 Borders** (done 2026-12-21): border sides are read and written.
+5. **G30 Merged cells** (done 2026-12-21): `mergeCells` is read and written.
 6. **G47 XLSX read round-trip preservation** (high/high): the parent of items 2–5. Needs a mechanism to preserve unknown parts, or a complete model.
-7. **G19 Array constants `{}`** (medium/high): `{1,2;3,4}` is common in real formulas. Adding it to the tokenizer and parser is enough, since the evaluator already handles arrays.
-8. **G20 Spill operator `#`** (medium/high): formulas that reference the result of a dynamic array. Add the `#` token and reference resolution.
+7. **G19 Array constants `{}`** (done 2026-12-21): `{1,2;3,4}` is now parsed and evaluated.
+8. **G20 Spill operator `#`** (done 2026-12-21): the parser and evaluator handle the spill reference.
 9. **G43 XLS formula restoration** (medium/high): losing formulas on xls round-trips is fatal for data migration. Extend the Ptg mapping table.
-10. **G44 XLSB formulas** (high/high): xlsb is often used for large files. BrtFmla is needed for both read and write.
+10. **G44 XLSB formulas** (done 2026-12-21): both read and write of `BrtFmla*` are implemented.
 11. G62 Async API (medium/high): high value for large files and server use.
 12. G64 Browser support (high/high): high value in the JS ecosystem, but requires replacing `node:fs`/`zlib`/`crypto`.
 13. G32 Theme color resolution (medium/medium)

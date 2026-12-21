@@ -13,6 +13,8 @@ excel-version     3
 algorithm         1
 ```
 
+Total: 23 residuals out of 1857 oracle cases, i.e. 1834/1857 = 98.8% agreement (the main 5 datasets are 1410/1410 = 100%).
+
 ## algorithm
 
 | Formula | Excel | xlcompat | Reason |

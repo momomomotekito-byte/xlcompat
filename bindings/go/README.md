@@ -7,7 +7,7 @@ invokes it with `os/exec` and converts the results into Go values. No external m
 ## Requirements
 
 - Go 1.27 or later
-- Node.js 22.6 or later (`node` must be on PATH)
+- Node.js 22.6 or later (`node` must be on PATH; direct TypeScript execution is enabled by default from 22.18)
 - `bin/xlcompat.ts` from this repository
 
 ## Installation
@@ -15,15 +15,15 @@ invokes it with `os/exec` and converts the results into Go values. No external m
 This directory (`bindings/go`) is used as a module.
 
 ```sh
-go get github.com/example/xlcompat/bindings/go
+go get github.com/momomomotekito-byte/xlcompat/bindings/go
 ```
 
 To use the local repository directly, add a `replace` directive to `go.mod`.
 
 ```go
-require github.com/example/xlcompat/bindings/go v0.0.0
+require github.com/momomomotekito-byte/xlcompat/bindings/go v0.0.0
 
-replace github.com/example/xlcompat/bindings/go => ../xlcompat/bindings/go
+replace github.com/momomomotekito-byte/xlcompat/bindings/go => ../xlcompat/bindings/go
 ```
 
 ## Configuration
@@ -44,7 +44,7 @@ import (
 	"fmt"
 	"log"
 
-	xlcompat "github.com/example/xlcompat/bindings/go"
+	xlcompat "github.com/momomomotekito-byte/xlcompat/bindings/go"
 )
 
 func main() {
@@ -130,5 +130,6 @@ objects become `map[string]any`, and `null` becomes `nil`. If it cannot be inter
 go test ./...
 ```
 
-The tests create a temporary directory (a path containing spaces) and verify CSV-to-XLSX conversion, evaluation, recalculation,
-pivot, encryption/decryption, diff, and error handling against the real CLI.
+The tests create a temporary directory (a path containing spaces) and verify CSV-to-XLSX and
+XLSX-to-JSON conversion, evaluation, sheet listing, recalculation, pivot, encryption/decryption,
+diff, and error handling against the real CLI.

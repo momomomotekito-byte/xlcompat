@@ -25,7 +25,7 @@ How xlcompat compares with the main libraries and tools that work with Excel fil
 | Feature | xlcompat | Aspose | SpreadsheetGear | Syncfusion | EPPlus | HyperFormula | ExcelJS | SheetJS | openpyxl | POI |
 |---|---|---|---|---|---|---|---|---|---|---|
 | Formula engine | Yes (466 functions) | Yes | Yes | Yes | Yes | Yes | No | No | No | Yes |
-| Measured Excel compatibility | Yes (oracle) | Unknown | Unknown | Unknown | Unknown | No (16% officially unimplemented) | No | No | No | Partial |
+| Measured Excel compatibility | Yes (oracle) | Unknown | Unknown | Unknown | Unknown | Unknown (not measured here) | No | No | No | Partial |
 | Workbook recalculation | Yes | Yes | Yes | Yes | Yes | Yes | No | No | No | Yes |
 | Dependency graph / cycle detection | Yes | Partial | Partial | Partial | No | Partial | No | No | No | Partial |
 | Incremental recalc (dirty cells) | Yes | Yes | Yes | Yes | Yes | Partial | No | No | No | Partial |

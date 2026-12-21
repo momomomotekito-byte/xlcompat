@@ -285,13 +285,13 @@ readXlsxStream('huge.xlsx', (cell) => {
 
 | API | Description |
 |---|---|
-| `readXlsx(path)` / `readXlsxBuffer(buf)` | `.xlsx` / `.xlsm` (sheets, formulas, style IDs, named ranges). |
+| `readXlsx(path)` / `readXlsxBuffer(buf)` / `readXlsxAsync(path)` | `.xlsx` / `.xlsm` (sheets, formulas, style IDs, named ranges). |
 | `readStyledXlsx(path)` / `readStyles(path)` | Per-cell styles / the whole `styles.xml`. |
 | `readOds(path)` / `readOdsBuffer(buf)` | `.ods`. |
-| `readXls(path)` / `readXlsBuffer(buf)` | `.xls` (BIFF8). |
-| `readXlsb(path)` / `readXlsbBuffer(buf)` | `.xlsb`. |
-| `readXlsxStream(path, onCell)` | Streaming `.xlsx` reader. |
-| `parseCsv(text, options?)` / `sheetFromCsv(text, name?, options?)` | CSV parsing. |
+| `readXls(path)` / `readXlsBuffer(buf)` | `.xls` (BIFF8; formulas are restored when the Ptg stream decodes). |
+| `readXlsb(path)` / `readXlsbBuffer(buf)` | `.xlsb` (values and formulas). |
+| `readXlsxStream(path, onCell)` / `readXlsxStreamAsync(path, onCell)` | Streaming `.xlsx` reader. |
+| `parseCsv(text, options?)` / `sheetFromCsv(text, name?, options?)` / `readCsvAsync(path)` | CSV parsing. |
 
 ### Writing files
 
@@ -306,12 +306,12 @@ writeXlsb(workbook, 'out.xlsb');
 
 | API | Description |
 |---|---|
-| `writeXlsx(workbook, path)` / `writeXlsxBuffer(workbook)` | `.xlsx` / `.xlsm` including styles, charts, pivots, tables, images, shapes, comments. |
+| `writeXlsx(workbook, path)` / `writeXlsxBuffer(workbook)` / `writeXlsxAsync(workbook, path)` | `.xlsx` / `.xlsm` including styles, charts, pivots, tables, images, shapes, comments. |
 | `writeOds(workbook, path)` / `writeOdsBuffer(workbook)` | `.ods`. |
 | `writeXls(workbook, path)` / `writeXlsBuffer(workbook)` | `.xls` (BIFF8 + Ptg). |
-| `writeXlsb(workbook, path)` / `writeXlsbBuffer(workbook)` | `.xlsb`. |
+| `writeXlsb(workbook, path)` / `writeXlsbBuffer(workbook)` | `.xlsb` (values and formulas). |
 | `XlsxStreamWriter` | Write many rows to `.xlsx` without holding them in memory. |
-| `toCsv(rows, options?)` / `sheetToCsv(sheet, range, options?)` | CSV writing. |
+| `toCsv(rows, options?)` / `sheetToCsv(sheet, range, options?)` / `writeCsvAsync(rows, path)` | CSV writing. |
 
 ### Exports
 
@@ -427,7 +427,7 @@ verifyXlsxSignature(signed, publicKeyPem); // boolean
 ### What-If data tables
 
 ```ts
-import { whatIf, whatIf2D } from 'xlcompat';
+import { whatIf, whatIf2D, FUNCTIONS } from 'xlcompat';
 
 const oneVar = whatIf(workbook, 'Sheet1!B2', 'Sheet1!A2', [1, 2, 3], FUNCTIONS);
 const twoVar = whatIf2D(workbook, 'Sheet1!B2', 'Sheet1!A2', [1, 2], 'Sheet1!A3', [10, 20], FUNCTIONS);
@@ -449,7 +449,7 @@ Supported locales: `en-US`, `ja-JP`. This affects locale-dependent function beha
 | API | Description |
 |---|---|
 | `excelFormulaToOdf(formula)` | Convert an Excel formula to ODF syntax. |
-| `encodePtgs(node, valueMode?)` | BIFF8 Ptg encoding (used by the `.xls` writer). `decodePtgs` exists in `src/xls-ptg.ts` but is not part of the public package export. |
+| `encodePtgs(node, valueMode?)` | BIFF8 Ptg encoding (used by the `.xls` writer). `decodePtgs` exists in `src/xls-ptg.ts` but is not re-exported by the package. |
 
 ### Error handling
 

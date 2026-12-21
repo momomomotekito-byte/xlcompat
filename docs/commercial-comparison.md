@@ -3,7 +3,7 @@
 A one-by-one check of the features listed in Aspose.Cells (commercial) official documentation and package description against what xlcompat implements.
 `Yes` = implemented, `Partial` = partial, `No` = not supported.
 
-> Note: this document is an earlier comparison snapshot. Current measured status is in [tool-comparison.md](tool-comparison.md) and [feature-gaps.md](feature-gaps.md).
+> Note: this document is an earlier comparison snapshot. Current measured status is in [tool-comparison.md](tool-comparison.md) and [feature-gaps.md](feature-gaps.md). The commercial feature checklist now passes **43/43** checks (`scripts/verify-commercial.ts`).
 
 ## File formats
 

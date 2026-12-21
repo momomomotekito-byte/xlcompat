@@ -6,11 +6,12 @@ It invokes the Node CLI (`bin/xlcompat.ts`) via `subprocess`. No external packag
 ## Requirements
 
 - Python 3.10 or later
-- Node.js 22.6 or later (`node` must be on PATH)
+- Node.js 22.6 or later (`node` must be on PATH; direct TypeScript execution is enabled by default from 22.18)
 
 ## Installation
 
-To use it inside the repository, either put `bindings/python` on `PYTHONPATH` as-is, or run it as follows without `pip install -e`:
+There is no packaging metadata, so `pip install` is not used. Put `bindings/python`
+on `PYTHONPATH` and import the package:
 
 ```powershell
 $env:PYTHONPATH = "C:\path\to\xlcompat\bindings\python"
@@ -76,6 +77,9 @@ You can specify the CLI through the arguments of `XlCompat(node=..., cli=...)` o
 cd bindings/python
 python -m unittest -v
 ```
+
+The tests call the real CLI, so `node` must be on `PATH`; otherwise the CLI-dependent
+tests are skipped.
 
 ## Methods
 

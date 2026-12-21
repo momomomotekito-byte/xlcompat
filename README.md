@@ -36,6 +36,7 @@ It reads and writes `.xlsx` / `.xlsm` / `.xlsb` / `.xls` / `.ods` / `.csv`, and 
 - [Limitations](#limitations)
 - [License](#license)
 - [Contributing](#contributing)
+- [Donations](#donations)
 
 ## Why xlcompat
 
@@ -121,7 +122,7 @@ import { recalc, readXlsx, writeXlsx } from 'xlcompat';
 The examples assume this prelude unless stated otherwise:
 
 ```ts
-import { Sheet, Workbook, FUNCTIONS, writeXlsxBuffer } from 'xlcompat';
+import { Sheet, Workbook, FUNCTIONS, writeXlsxBuffer, writeXlsBuffer, writeXlsbBuffer, writeOdsBuffer } from 'xlcompat';
 
 const s = new Sheet('Sheet1');
 s.set('A1', 10);
@@ -166,7 +167,7 @@ FUNCTIONS.size;       // 466
 
 #### `Sheet`
 
-A set of cells, optionally with a name. Values, formulas, number formats, fonts, fills, borders, alignment, merges, column widths, row heights, hidden state, freeze panes, tab color, comments, hyperlinks, conditional formats and data validations live on a sheet.
+A set of cells with a name (default `Sheet1`). Values, formulas, number formats, fonts, fills, borders, alignment, merges, column widths, row heights, hidden state, freeze panes, tab color, comments, hyperlinks, conditional formats and data validations live on a sheet.
 
 ```ts
 const s = new Sheet('Sheet1');
@@ -180,7 +181,7 @@ s.getRange('A1', 'A2'); // [[10], [20]]
 
 #### `Workbook`
 
-Multiple sheets, named ranges, external values, document properties, a theme, the `date1904` flag, and chart / pivot / table / image / shape definitions.
+Holds multiple sheets, named ranges, external values, document properties, a theme, the `date1904` flag, and chart / pivot / table / image / shape definitions.
 
 ```ts
 const wb = new Workbook();
@@ -191,7 +192,7 @@ wb.sheetNames(); // ['Sheet1']
 
 #### `WorkbookEvaluator`
 
-Recalculator with circular-reference detection.
+Recalculates a workbook and detects circular references.
 
 ```ts
 const ev = new WorkbookEvaluator(wb, FUNCTIONS);
@@ -244,7 +245,7 @@ recalcWorkbook(wb); // { errors: 0 }
 
 #### `readXlsx`
 
-Read `.xlsx` / `.xlsm` into `{ workbook, sheet, formulas, styleIds, vbaProject? }`. `sheet` is the first sheet, `formulas` maps cell references to formulas, and `styleIds` maps them to style indices.
+Read `.xlsx` / `.xlsm` into `{ workbook, sheet, formulas, styleIds, vbaProject? }`. `sheet` is the first sheet, `formulas` maps cell references on that sheet (`'A3'`) to formulas, and `styleIds` maps `'Sheet1!A1'`-style keys to style indices. For `.xlsm` files, `vbaProject` holds the VBA project binary when present.
 
 ```ts
 const { workbook, sheet, formulas } = readXlsx('book.xlsx');
@@ -261,7 +262,7 @@ const wb2 = readXlsxBuffer(buf).workbook;
 
 #### `readXlsxStream`
 
-Stream a large `.xlsx` cell by cell. Memory use is about 1/125 of a normal read. The callback receives `{ sheet, ref, value, formula }`.
+Stream a large `.xlsx` cell by cell. Memory use is about 1/125 of a normal read. The callback receives `{ sheet, ref, value, formula }`; `formula` is `null` for non-formula cells.
 
 ```ts
 readXlsxStream('book.xlsx', (cell) => {
@@ -269,9 +270,9 @@ readXlsxStream('book.xlsx', (cell) => {
 });
 ```
 
-#### `readXlsxAsync`
+#### Async file I/O
 
-Promise-based wrappers around file I/O (backed by `node:fs/promises`): `readXlsxAsync`, `writeXlsxAsync`, `readXlsxStreamAsync`, `readCsvAsync`, `writeCsvAsync`. The calculation engine itself is synchronous.
+Promise-based wrappers around file I/O (backed by `node:fs/promises`): `readXlsxAsync`, `writeXlsxAsync`, `readXlsxStreamAsync`, `readCsvAsync`, `writeCsvAsync`. `readXlsxStreamAsync(path, onCell)` takes the same per-cell callback as `readXlsxStream`. The calculation engine itself is synchronous.
 
 ```ts
 const { workbook } = await readXlsxAsync('book.xlsx');
@@ -281,6 +282,7 @@ await writeXlsxAsync(workbook, 'out.xlsx');
 #### `readXls`
 
 Read `.xls` (BIFF8) into `{ workbook, sheet, formulas }`.
+
 ```ts
 const xls = readXls('book.xls');
 ```
@@ -290,7 +292,7 @@ const xls = readXls('book.xls');
 Same as `readXls`, from a `Buffer`.
 
 ```ts
-const xls = readXlsBuffer(xlsBuf);
+const xls = readXlsBuffer(writeXlsBuffer(wb));
 ```
 
 #### `readXlsb`
@@ -306,7 +308,7 @@ const xlsb = readXlsb('book.xlsb');
 Same as `readXlsb`, from a `Buffer`.
 
 ```ts
-const xlsb = readXlsbBuffer(xlsbBuf);
+const xlsb = readXlsbBuffer(writeXlsbBuffer(wb));
 ```
 
 #### `readOds`
@@ -322,7 +324,7 @@ const ods = readOds('book.ods');
 Same as `readOds`, from a `Buffer`.
 
 ```ts
-const ods = readOdsBuffer(odsBuf);
+const ods = readOdsBuffer(writeOdsBuffer(wb));
 ```
 
 #### `readStyledXlsx`
@@ -355,7 +357,7 @@ parseCsv('a;1\nb;2', { delimiter: ';' }); // [['a',1],['b',2]]
 
 #### `sheetFromCsv`
 
-Build a `Sheet` (default name `Sheet1`) from CSV text.
+Build a `Sheet` (default name `Sheet1`) from CSV text. An optional name and the `parseCsv` options can be passed as the second and third arguments.
 
 ```ts
 const csvSheet = sheetFromCsv('x,y\n1,2');
@@ -442,7 +444,7 @@ sw.close();
 
 #### `toHtml`
 
-Render a workbook as a standalone HTML document. Options: `sheet`.
+Render a workbook as a standalone HTML document. Options: `sheet` (limit to one sheet) and `table` (set to `false` for bare `<tr>`/`<td>` rows without the document wrapper).
 
 ```ts
 toHtml(wb, { sheet: 'Sheet1' }).startsWith('<!DOCTYPE html>'); // true
@@ -450,26 +452,26 @@ toHtml(wb, { sheet: 'Sheet1' }).startsWith('<!DOCTYPE html>'); // true
 
 #### `toJson`
 
-Render a workbook as JSON, keyed by sheet and then by cell reference.
+Render a workbook as JSON, keyed by sheet and then by cell reference. Options: `sheet`, `pretty`.
 
 ```ts
-toJson(wb); // '{"Sheet1":{"A1":1,"A2":2}}'
+toJson(wb); // '{"Sheet1":{"A1":1,"A2":2,"A3":3}}'
 ```
 
 #### `toMarkdown`
 
-Render a workbook as Markdown tables, one section per sheet.
+Render a workbook as Markdown tables, one section per sheet. Options: `sheet`.
 
 ```ts
-toMarkdown(wb); // '## Sheet1\n\n| 1 |\n| --- |\n| 2 |\n|  |'
+toMarkdown(wb); // '## Sheet1\n\n| 1 |\n| --- |\n| 2 |\n| 3 |'
 ```
 
 #### `toTsv`
 
-Render a workbook as tab-separated rows.
+Render a workbook as tab-separated rows. Options: `sheet`.
 
 ```ts
-toTsv(wb); // '1\r\n2\r\n'
+toTsv(wb); // '1\r\n2\r\n3'
 ```
 
 #### `toSpreadsheetML`
@@ -482,7 +484,7 @@ toSpreadsheetML(wb).startsWith('<?xml version="1.0"?>'); // true
 
 #### `toMhtml`
 
-Render a workbook as MHTML (MIME HTML).
+Render a workbook as MHTML (MIME HTML). Options: `sheet`.
 
 ```ts
 toMhtml(wb).startsWith('MIME-Version: 1.0'); // true
@@ -498,7 +500,7 @@ const pdf = sheetToPdf(wb);
 
 #### `sheetToPdfJa`
 
-Render a workbook as a PDF `Buffer` with an embedded Japanese font. Options: `sheet`, `fontPath`, `landscape`.
+Render a workbook as a PDF `Buffer` with an embedded Japanese font. Options: `sheet`, `fontPath`, `landscape`. If no Japanese font can be found, it falls back to the ASCII renderer.
 
 ```ts
 const pdfJa = sheetToPdfJa(wb);
@@ -522,7 +524,7 @@ toCsv([[1, 2]], { delimiter: ';' }); // '1;2'
 
 #### `sheetToCsv`
 
-Serialize a range of one sheet as CSV.
+Serialize a range of one sheet as CSV. Options: `delimiter`, `eol` (same as `toCsv`).
 
 ```ts
 sheetToCsv(csvSheet, { from: 'A1', to: 'B2' }); // 'x,y\r\n1,2'
@@ -597,7 +599,7 @@ dirtyCells(plan, ['Sheet1!A1']); // ['Sheet1!B1']
 
 #### `computePivot`
 
-Aggregate a 2-D data range by a pivot definition. Each field has `sourceIndex`, `name`, `area` (`row` / `column` / `page` / `data` / `hidden`) and, for data fields, `function` (`sum`, `count`, `counta`, `average`, `min`, `max`, `stdev`, `var`). Options: `grandTotals`, page selections. Returns `{ header, rows }`.
+Aggregate a 2-D data range by a pivot definition. Each field has `sourceIndex`, `name`, `area` (`row` / `column` / `page` / `data` / `hidden`) and, for data fields, `function` (`sum`, `count`, `counta`, `average`, `min`, `max`, `stdev`, `var`). Options: `grandTotals` (add total row/column) and `pageSelections` (filter page fields by name and value). Returns `{ header, rows }`.
 
 ```ts
 const data = [['Region', 'Amount'], ['East', 100], ['West', 200], ['East', 50]];
@@ -824,7 +826,7 @@ verifyXlsxSignature(signed, publicKeyPem); // true
 
 #### `whatIf`
 
-One-variable What-If data table. For each value, substitute it into `inputCell`, recalculate `formulaCell`, and return the results.
+One-variable What-If data table. For each value, substitute it into `inputCell`, recalculate `formulaCell`, and return the results. The input cell is left holding the last value.
 
 ```ts
 whatIf(wb, { sheet: 'Sheet1', ref: 'A3' }, { sheet: 'Sheet1', ref: 'A1' }, [10, 20, 30], FUNCTIONS);
@@ -833,7 +835,7 @@ whatIf(wb, { sheet: 'Sheet1', ref: 'A3' }, { sheet: 'Sheet1', ref: 'A1' }, [10, 
 
 #### `whatIf2D`
 
-Two-variable What-If data table. Row values go into `rowInput`, column values into `colInput`, and the result is a 2-D array.
+Two-variable What-If data table. Row values go into `rowInput`, column values into `colInput`, and the result is a 2-D array. The input cells are left holding their last values.
 
 ```ts
 whatIf2D(wb, { sheet: 'Sheet1', ref: 'A3' }, { sheet: 'Sheet1', ref: 'A1' }, [10, 20], { sheet: 'Sheet1', ref: 'A2' }, [1, 2], FUNCTIONS);
@@ -919,7 +921,7 @@ These type-only exports describe the API. They are erased at runtime.
 | `FunctionImpl` | `(args: ArgValue[], meta?: ArgMeta[]) => ExcelValue` |
 | `ArgValue` | Scalar or 2-D range/array argument |
 | `ArgMeta` | Argument origin (`fromRef`, `ref?`) |
-| `EvalContext` | `{ sheet, functions, workbook?, locals? }` |
+| `EvalContext` | `{ sheet, functions, workbook?, locals?, localLambdas? }` |
 | `Locale` | `'en-US' \| 'ja-JP'` |
 | `CellAddress` | `{ sheet, ref }` |
 | `DocumentProperties` | Workbook document metadata |
@@ -958,7 +960,7 @@ Invocation:
 xlcompat [--locale <en-US|ja-JP>] <command> [options]
 ```
 
-Global options may appear before or after the command.
+`--locale` may appear before or after the command; the other options go after the command name.
 
 | Option | Meaning |
 |---|---|
@@ -981,7 +983,7 @@ xlcompat recalc book.xlsx --out recalculated.csv
 
 | Option | Meaning |
 |---|---|
-| `--out <path>` | Save in the format implied by the extension (`xlsx`, `ods`, `xls`, `xlsb`, `csv`, `html`, `mhtml`, `json`, `md`, `tsv`, `xml`, `pdf`, `xps`). |
+| `--out <path>` | Save in the format implied by the extension (`xlsx`, `xlsm`, `ods`, `xls`, `xlsb`, `csv`, `html`/`htm`, `mhtml`/`mht`, `json`, `md`/`markdown`, `tsv`, `xml`, `pdf`, `xps`). |
 
 Without `--out`, cells are printed as `Sheet1!A1 = 123`.
 
@@ -996,7 +998,7 @@ xlcompat convert in.csv out.xlsx
 ```
 
 - **Input:** `xlsx`, `xlsm`, `ods`, `xls`, `xlsb`, `csv`
-- **Output:** `xlsx`, `ods`, `xls`, `xlsb`, `csv`, `html`, `htm`, `mhtml`, `json`, `md`, `tsv`, `xml` (SpreadsheetML), `pdf`, `xps`
+- **Output:** `xlsx`, `xlsm`, `ods`, `xls`, `xlsb`, `csv`, `html`/`htm`, `mhtml`/`mht`, `json`, `md`/`markdown`, `tsv`, `xml` (SpreadsheetML), `pdf`, `xps`
 
 ### `eval`
 
@@ -1088,7 +1090,7 @@ xlcompat inspect book.xlsx Sheet1 B5 --json
 
 ### `pivot`
 
-Pivot the first sheet's data (row 1 must be the header row). Output is tab-separated.
+Pivot the first sheet's data (row 1 must be the header row). Text output is tab-separated; `--json` prints a JSON array of rows.
 
 ```bash
 xlcompat pivot sales.xlsx --row Region --value Amount --func sum
@@ -1115,7 +1117,7 @@ Evaluate a one-variable What-If data table.
 xlcompat whatif model.xlsx --formula Sheet1!B2 --input Sheet1!A2 --values "1,2,3,4"
 ```
 
-Prints `input -> result`, one line per value. `<ref>` is `Sheet1!B2` or `B2` (first sheet).
+Prints `input -> result`, one line per value. `<ref>` is `Sheet1!B2` or `B2` (first sheet). `--values` is comma-separated; numbers, `TRUE`/`FALSE` and quoted strings are parsed.
 
 ### `encrypt` / `decrypt`
 
@@ -1147,7 +1149,7 @@ Output lines look like `Sheet1!B5: 10 -> 12`, `Sheet1!C1: (only in a) 5` or `She
 
 ### `styles`
 
-Show number-format codes, bold flags and colors per cell.
+Show number-format codes, bold/italic flags and font/fill colors per cell.
 
 ```bash
 xlcompat styles book.xlsx
@@ -1168,7 +1170,7 @@ Build a workbook from a JSON specification and save it.
 xlcompat build spec.json out.xlsx
 ```
 
-The spec can describe everything the API exposes. Top-level fields:
+The spec covers the workbook model. Top-level fields:
 
 | Field | Meaning |
 |---|---|
@@ -1251,10 +1253,10 @@ xlcompat chart render chart.json
 
 | Area | What you get |
 |---|---|
-| Calculation | 466 functions, cross-sheet references, named ranges, recalculation graph, circular-reference detection, spill, `LET` `LAMBDA` `MAP` `REDUCE`, structured table references, external links |
+| Calculation | 466 functions, cross-sheet references, named ranges, recalculation graph, circular-reference detection, spill, `LET`/`LAMBDA` and higher-order `MAP`/`REDUCE`, structured table references, external links |
 | Workbook | Multiple sheets, recalculation plan, incremental (dirty-cell) recalculation, pivot aggregation, What-If data tables |
 | Formatting | Number formats, fonts and colors, fills, borders, alignment and wrapping, column widths and row heights, merged cells |
-| Objects | Charts (all types), pivots, tables, images, shapes, comments, hyperlinks, conditional formatting, data validation, protection |
+| Objects | Charts (bar, column, line, pie, scatter, area), pivots, tables, images, shapes, comments, hyperlinks, conditional formatting, data validation, protection |
 | Security | Password encryption (AES-256, Agile Encryption), digital signatures (XMLDSig) |
 
 ## Multi-language bindings
@@ -1293,7 +1295,7 @@ npm run bench
 |---|---|---|---|---|
 | License | Apache-2.0 | Commercial | GPL/commercial | MIT |
 | Formula calculation | 466 functions | Many | A large part of Excel is unimplemented | No calculation |
-| Read/write all formats | Yes | Yes | Calculation only | Mostly write |
+| Read/write all formats | Yes (xlsx, xlsm, xlsb, xls, ods, csv) | Yes | Calculation only | Mostly write |
 | Open source | Yes | No | Yes | Yes |
 
 Full comparison: [docs/tool-comparison.md](docs/tool-comparison.md) and [docs/commercial-comparison.md](docs/commercial-comparison.md).
