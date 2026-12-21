@@ -1,0 +1,228 @@
+﻿[
+    {
+        "formula":  "=LOOKUP(2,A1:A3,B1:B3)",
+        "cells":  {
+                      "A1":  1,
+                      "A2":  2,
+                      "A3":  3,
+                      "B1":  10,
+                      "B2":  20,
+                      "B3":  30
+                  },
+        "value":  20
+    },
+    {
+        "formula":  "=PERCENTRANK.EXC(A1:A5,3)",
+        "cells":  {
+                      "A1":  1,
+                      "A2":  2,
+                      "A3":  3,
+                      "A4":  4,
+                      "A5":  5
+                  },
+        "value":  0.5
+    },
+    {
+        "formula":  "=STDEVA(A1:A3)",
+        "cells":  {
+                      "A1":  1,
+                      "A2":  2,
+                      "A3":  3
+                  },
+        "value":  1
+    },
+    {
+        "formula":  "=VARA(A1:A3)",
+        "cells":  {
+                      "A1":  1,
+                      "A2":  2,
+                      "A3":  3
+                  },
+        "value":  1
+    },
+    {
+        "formula":  "=QUARTILE.EXC(A1:A5,1)",
+        "cells":  {
+                      "A1":  1,
+                      "A2":  2,
+                      "A3":  3,
+                      "A4":  4,
+                      "A5":  5
+                  },
+        "value":  1.5
+    },
+    {
+        "formula":  "=MODE.MULT(A1:A5)",
+        "cells":  {
+                      "A1":  1,
+                      "A2":  2,
+                      "A3":  2,
+                      "A4":  3,
+                      "A5":  3
+                  },
+        "value":  2
+    },
+    {
+        "formula":  "=FREQUENCY(A1:A5,B1:B2)",
+        "cells":  {
+                      "A1":  1,
+                      "A2":  2,
+                      "A3":  3,
+                      "A4":  4,
+                      "A5":  5,
+                      "B1":  2,
+                      "B2":  4
+                  },
+        "value":  2
+    },
+    {
+        "formula":  "=TREND(A1:A3,B1:B3,4)",
+        "cells":  {
+                      "A1":  2,
+                      "A2":  4,
+                      "A3":  6,
+                      "B1":  1,
+                      "B2":  2,
+                      "B3":  3
+                  },
+        "value":  8
+    },
+    {
+        "formula":  "=GROWTH(A1:A3,B1:B3,4)",
+        "cells":  {
+                      "A1":  2,
+                      "A2":  4,
+                      "A3":  8,
+                      "B1":  1,
+                      "B2":  2,
+                      "B3":  3
+                  },
+        "value":  15.999999999999998
+    },
+    {
+        "formula":  "=INDEX(LINEST(A1:A3,B1:B3),1,1)",
+        "cells":  {
+                      "A1":  2,
+                      "A2":  4,
+                      "A3":  6,
+                      "B1":  1,
+                      "B2":  2,
+                      "B3":  3
+                  },
+        "value":  2
+    },
+    {
+        "formula":  "=INDEX(LOGEST(A1:A3,B1:B3),1,1)",
+        "cells":  {
+                      "A1":  2,
+                      "A2":  4,
+                      "A3":  8,
+                      "B1":  1,
+                      "B2":  2,
+                      "B3":  3
+                  },
+        "value":  2
+    },
+    {
+        "formula":  "=F.TEST(A1:A3,B1:B3)",
+        "cells":  {
+                      "A1":  3,
+                      "A2":  4,
+                      "A3":  5,
+                      "B1":  2,
+                      "B2":  3,
+                      "B3":  4
+                  },
+        "value":  1
+    },
+    {
+        "formula":  "=SKEW.P(A1:A5)",
+        "cells":  {
+                      "A1":  1,
+                      "A2":  2,
+                      "A3":  3,
+                      "A4":  4,
+                      "A5":  10
+                  },
+        "value":  1.1384199576606164
+    },
+    {
+        "formula":  "=VDB(1000,100,5,1,2)",
+        "cells":  {
+
+                  },
+        "value":  240
+    },
+    {
+        "formula":  "=YIELDDISC(DATE(2024,1,1),DATE(2024,7,1),95,100)",
+        "cells":  {
+
+                  },
+        "value":  0.10526315789473684
+    },
+    {
+        "formula":  "=ACCRINTM(DATE(2024,1,1),DATE(2024,7,1),0.05,1000)",
+        "cells":  {
+
+                  },
+        "value":  25
+    },
+    {
+        "formula":  "=AMORDEGRC(2000,DATE(2024,1,1),DATE(2024,3,1),100,1,0.15)",
+        "cells":  {
+
+                  },
+        "value":  703
+    },
+    {
+        "formula":  "=AMORLINC(2000,DATE(2024,1,1),DATE(2024,3,1),100,1,0.15)",
+        "cells":  {
+
+                  },
+        "value":  300
+    },
+    {
+        "formula":  "=PDURATION(0.05,1000,2000)",
+        "cells":  {
+
+                  },
+        "value":  14.206699082890463
+    },
+    {
+        "formula":  "=RRI(10,1000,2000)",
+        "cells":  {
+
+                  },
+        "value":  0.071773462536293131
+    },
+    {
+        "formula":  "=ISPMT(0.05,1,10,1000)",
+        "cells":  {
+
+                  },
+        "value":  -45
+    },
+    {
+        "formula":  "=FVSCHEDULE(1000,A1:A3)",
+        "cells":  {
+                      "A1":  1.05,
+                      "A2":  1.02,
+                      "A3":  1.03
+                  },
+        "value":  8406.2300000000014
+    },
+    {
+        "formula":  "=TBILLEQ(DATE(2008,3,31),DATE(2008,6,1),0.09)",
+        "cells":  {
+
+                  },
+        "value":  0.092686642965972579
+    },
+    {
+        "formula":  "=COUPNUM(DATE(2024,1,1),DATE(2026,1,1),2)",
+        "cells":  {
+
+                  },
+        "value":  4
+    }
+]

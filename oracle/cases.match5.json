@@ -1,0 +1,20 @@
+[
+  { "cells": { "A1": 2, "A2": 2, "A3": 2 }, "formula": "=MATCH(2,A1:A3,0)" },
+  { "cells": { "A1": 2, "A2": 2, "A3": 2 }, "formula": "=MATCH(2,A1:A3,1)" },
+  { "cells": { "A1": 2, "A2": 2, "A3": 2 }, "formula": "=MATCH(2,A1:A3,-1)" },
+  { "cells": { "A1": 1, "A2": 2, "A3": 2 }, "formula": "=MATCH(2,A1:A3,0)" },
+  { "cells": { "A1": 1, "A2": 2, "A3": 2 }, "formula": "=MATCH(2,A1:A3,1)" },
+  { "cells": { "A1": 1, "A2": 2, "A3": 2 }, "formula": "=MATCH(2,A1:A3,-1)" },
+  { "cells": { "A1": 2, "A2": 2, "A3": 1 }, "formula": "=MATCH(2,A1:A3,0)" },
+  { "cells": { "A1": 2, "A2": 2, "A3": 1 }, "formula": "=MATCH(2,A1:A3,1)" },
+  { "cells": { "A1": 2, "A2": 2, "A3": 1 }, "formula": "=MATCH(2,A1:A3,-1)" },
+  { "cells": { "A1": 2, "A2": 1, "A3": 2 }, "formula": "=MATCH(2,A1:A3,0)" },
+  { "cells": { "A1": 2, "A2": 1, "A3": 2 }, "formula": "=MATCH(2,A1:A3,1)" },
+  { "cells": { "A1": 2, "A2": 1, "A3": 2 }, "formula": "=MATCH(2,A1:A3,-1)" },
+  { "cells": { "A1": 2, "A3": 2 }, "formula": "=MATCH(2,A1:A3,0)" },
+  { "cells": { "A1": 2, "A3": 2 }, "formula": "=MATCH(2,A1:A3,1)" },
+  { "cells": { "A1": 2, "A3": 2 }, "formula": "=MATCH(2,A1:A3,-1)" },
+  { "cells": { "A1": 2, "A2": 3, "A3": 2 }, "formula": "=MATCH(2,A1:A3,0)" },
+  { "cells": { "A1": 2, "A2": 3, "A3": 2 }, "formula": "=MATCH(2,A1:A3,1)" },
+  { "cells": { "A1": 2, "A2": 3, "A3": 2 }, "formula": "=MATCH(2,A1:A3,-1)" }
+]

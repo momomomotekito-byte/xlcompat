@@ -1,0 +1,9 @@
+[
+  { "cells": { "A1": 1, "A2": 2, "A3": 3 }, "formula": "=DROP(A1:A3,1)" },
+  { "cells": { "A1": 1, "A2": 2, "A3": 3 }, "formula": "=TRANSPOSE(A1:A3)" },
+  { "cells": { "A1": 1, "A2": 2, "A3": 3 }, "formula": "=TAKE(A1:A3,2)" },
+  { "cells": { "A1": 1, "A2": 2, "A3": 3 }, "formula": "=SEQUENCE(2)" },
+  { "cells": { "A1": 1, "A2": 2, "A3": 3 }, "formula": "=INDEX(DROP(A1:A3,1),1)" },
+  { "cells": { "A1": 1, "A2": 2, "A3": 3 }, "formula": "=SUM(DROP(A1:A3,1))" },
+  { "cells": { "A1": 1, "A2": 2, "A3": 3 }, "formula": "=SUM(TRANSPOSE(A1:A3))" }
+]

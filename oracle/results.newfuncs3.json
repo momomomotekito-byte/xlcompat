@@ -1,0 +1,329 @@
+﻿[
+    {
+        "formula":  "=HLOOKUP(2,A1:C2,2,FALSE)",
+        "cells":  {
+                      "A1":  1,
+                      "B1":  2,
+                      "C1":  3,
+                      "A2":  10,
+                      "B2":  20,
+                      "C2":  30
+                  },
+        "value":  20
+    },
+    {
+        "formula":  "=CHOOSE(2,\"a\",\"b\",\"c\")",
+        "cells":  {
+
+                  },
+        "value":  "b"
+    },
+    {
+        "formula":  "=INDEX(A1:B3,2,2)",
+        "cells":  {
+                      "A1":  1,
+                      "A2":  2,
+                      "A3":  3,
+                      "B1":  10,
+                      "B2":  20,
+                      "B3":  30
+                  },
+        "value":  20
+    },
+    {
+        "formula":  "=OFFSET(A1,1,0)",
+        "cells":  {
+                      "A1":  1,
+                      "A2":  2,
+                      "A3":  3
+                  },
+        "value":  2
+    },
+    {
+        "formula":  "=SUM(OFFSET(A1:A2,1,0))",
+        "cells":  {
+                      "A1":  1,
+                      "A2":  2,
+                      "A3":  3
+                  },
+        "value":  5
+    },
+    {
+        "formula":  "=LEN(\"日本語\")",
+        "cells":  {
+
+                  },
+        "value":  3
+    },
+    {
+        "formula":  "=LENB(\"日本語\")",
+        "cells":  {
+
+                  },
+        "value":  9
+    },
+    {
+        "formula":  "=LEFT(\"日本語\",2)",
+        "cells":  {
+
+                  },
+        "value":  "日本"
+    },
+    {
+        "formula":  "=FINDB(\"語\",\"日本語\")",
+        "cells":  {
+
+                  },
+        "value":  5
+    },
+    {
+        "formula":  "=DATEVALUE(\"2024/1/15\")",
+        "cells":  {
+
+                  },
+        "value":  45306
+    },
+    {
+        "formula":  "=TIME(13,30,0)",
+        "cells":  {
+
+                  },
+        "value":  0.5625
+    },
+    {
+        "formula":  "=HOUR(0.5625)",
+        "cells":  {
+
+                  },
+        "value":  13
+    },
+    {
+        "formula":  "=WEEKNUM(DATE(2024,1,15))",
+        "cells":  {
+
+                  },
+        "value":  3
+    },
+    {
+        "formula":  "=YEARFRAC(DATE(2024,1,1),DATE(2024,7,1),0)",
+        "cells":  {
+
+                  },
+        "value":  0.5
+    },
+    {
+        "formula":  "=DATEDIF(DATE(2020,1,15),DATE(2024,3,10),\"Y\")",
+        "cells":  {
+
+                  },
+        "value":  4
+    },
+    {
+        "formula":  "=IPMT(0.05,1,10,1000)",
+        "cells":  {
+
+                  },
+        "value":  -50
+    },
+    {
+        "formula":  "=PPMT(0.05,1,10,1000)",
+        "cells":  {
+
+                  },
+        "value":  -79.504574965456669
+    },
+    {
+        "formula":  "=NPV(0.1,-100,50,80)",
+        "cells":  {
+
+                  },
+        "value":  10.51840721262208
+    },
+    {
+        "formula":  "=IRR(A1:A3)",
+        "cells":  {
+                      "A1":  -100,
+                      "A2":  50,
+                      "A3":  80
+                  },
+        "value":  0.178708781049715
+    },
+    {
+        "formula":  "=RATE(10,-100,1000)",
+        "cells":  {
+
+                  },
+        "value":  -1.9633517072925619E-10
+    },
+    {
+        "formula":  "=COUNTBLANK(A1:A3)",
+        "cells":  {
+                      "A2":  5
+                  },
+        "value":  2
+    },
+    {
+        "formula":  "=COUNTA(A1:A3)",
+        "cells":  {
+                      "A1":  1,
+                      "A2":  5
+                  },
+        "value":  2
+    },
+    {
+        "formula":  "=ISBLANK(A1)",
+        "cells":  {
+
+                  },
+        "value":  true
+    },
+    {
+        "formula":  "=ERROR.TYPE(1/0)",
+        "cells":  {
+
+                  },
+        "value":  2
+    },
+    {
+        "formula":  "=TYPE(\"a\")",
+        "cells":  {
+
+                  },
+        "value":  2
+    },
+    {
+        "formula":  "=VLOOKUP(2,A1:B3,2,TRUE)",
+        "cells":  {
+                      "A1":  1,
+                      "A2":  2,
+                      "A3":  3,
+                      "B1":  10,
+                      "B2":  20,
+                      "B3":  30
+                  },
+        "value":  20
+    },
+    {
+        "formula":  "=XLOOKUP(2,A1:A3,B1:B3,,,-1)",
+        "cells":  {
+                      "A1":  1,
+                      "A2":  2,
+                      "A3":  3,
+                      "B1":  10,
+                      "B2":  20,
+                      "B3":  30
+                  },
+        "value":  20
+    },
+    {
+        "formula":  "=FILTER(A1:A3,A1:A3\u003e1)",
+        "cells":  {
+                      "A1":  1,
+                      "A2":  2,
+                      "A3":  3
+                  },
+        "value":  2
+    },
+    {
+        "formula":  "=SORT(A1:A3,1,-1)",
+        "cells":  {
+                      "A1":  1,
+                      "A2":  2,
+                      "A3":  3
+                  },
+        "value":  3
+    },
+    {
+        "formula":  "=UNIQUE(A1:A3)",
+        "cells":  {
+                      "A1":  1,
+                      "A2":  1,
+                      "A3":  2
+                  },
+        "value":  1
+    },
+    {
+        "formula":  "=SEQUENCE(2,2)",
+        "cells":  {
+
+                  },
+        "value":  1
+    },
+    {
+        "formula":  "=MAXIFS(B1:B3,A1:A3,\"\u003e1\")",
+        "cells":  {
+                      "A1":  1,
+                      "A2":  2,
+                      "A3":  3,
+                      "B1":  10,
+                      "B2":  20,
+                      "B3":  30
+                  },
+        "value":  30
+    },
+    {
+        "formula":  "=TEXTSPLIT(\"a,b;c,d\",\",\",\";\")",
+        "cells":  {
+
+                  },
+        "value":  "a"
+    },
+    {
+        "formula":  "=WRAPROWS(A1:A5,2)",
+        "cells":  {
+                      "A1":  1,
+                      "A2":  2,
+                      "A3":  3,
+                      "A4":  4,
+                      "A5":  5
+                  },
+        "value":  1
+    },
+    {
+        "formula":  "=TRANSPOSE(A1:B2)",
+        "cells":  {
+                      "A1":  1,
+                      "A2":  2,
+                      "B1":  3,
+                      "B2":  4
+                  },
+        "value":  "#VALUE!"
+    },
+    {
+        "formula":  "=CONCAT(A1:A3)",
+        "cells":  {
+                      "A1":  1,
+                      "A2":  2,
+                      "A3":  3
+                  },
+        "value":  "123"
+    },
+    {
+        "formula":  "=TEXTJOIN(\",\",TRUE,A1:A3)",
+        "cells":  {
+                      "A1":  1,
+                      "A2":  2,
+                      "A3":  3
+                  },
+        "value":  "1,2,3"
+    },
+    {
+        "formula":  "=SUMPRODUCT(A1:A3,B1:B3)",
+        "cells":  {
+
+                  },
+        "value":  0
+    },
+    {
+        "formula":  "=SUMPRODUCT(A1:A3,B1:B3)",
+        "cells":  {
+                      "A1":  1,
+                      "A2":  2,
+                      "A3":  3,
+                      "B1":  4,
+                      "B2":  5,
+                      "B3":  6
+                  },
+        "value":  32
+    }
+]

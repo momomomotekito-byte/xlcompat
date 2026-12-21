@@ -1,0 +1,9 @@
+[package]
+name = "xlcompat"
+version = "0.1.0"
+edition = "2021"
+description = "Rust binding for the xlcompat Excel-compatible formula engine (spawns the Node CLI)."
+license = "Apache-2.0"
+readme = "README.md"
+
+[dependencies]

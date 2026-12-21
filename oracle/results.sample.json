@@ -1,0 +1,325 @@
+﻿[
+    {
+        "formula":  "=1+2*3",
+        "cells":  {
+
+                  },
+        "value":  7
+    },
+    {
+        "formula":  "=2^3^2",
+        "cells":  {
+
+                  },
+        "value":  64
+    },
+    {
+        "formula":  "=-2^2",
+        "cells":  {
+
+                  },
+        "value":  4
+    },
+    {
+        "formula":  "=2^-1",
+        "cells":  {
+
+                  },
+        "value":  0.5
+    },
+    {
+        "formula":  "=10/4",
+        "cells":  {
+
+                  },
+        "value":  2.5
+    },
+    {
+        "formula":  "=1/0",
+        "cells":  {
+
+                  },
+        "value":  "#DIV/0!"
+    },
+    {
+        "formula":  "=\"a\"\u0026\"b\"",
+        "cells":  {
+
+                  },
+        "value":  "ab"
+    },
+    {
+        "formula":  "=1\u003c\"a\"",
+        "cells":  {
+
+                  },
+        "value":  true
+    },
+    {
+        "formula":  "=\"abc\"=\"ABC\"",
+        "cells":  {
+
+                  },
+        "value":  true
+    },
+    {
+        "formula":  "=1=TRUE",
+        "cells":  {
+
+                  },
+        "value":  false
+    },
+    {
+        "formula":  "=\"1\"+1",
+        "cells":  {
+
+                  },
+        "value":  2
+    },
+    {
+        "formula":  "=TRUE+1",
+        "cells":  {
+
+                  },
+        "value":  2
+    },
+    {
+        "formula":  "=1/3",
+        "cells":  {
+
+                  },
+        "value":  0.33333333333333331
+    },
+    {
+        "formula":  "=0.1+0.2",
+        "cells":  {
+
+                  },
+        "value":  0.30000000000000004
+    },
+    {
+        "formula":  "=SUM(1,2,3)",
+        "cells":  {
+
+                  },
+        "value":  6
+    },
+    {
+        "formula":  "=SUM(A1:A3)",
+        "cells":  {
+                      "A1":  1,
+                      "A2":  2,
+                      "A3":  3
+                  },
+        "value":  6
+    },
+    {
+        "formula":  "=SUM(A1:A3,10)",
+        "cells":  {
+                      "A1":  1,
+                      "A2":  2,
+                      "A3":  3
+                  },
+        "value":  16
+    },
+    {
+        "formula":  "=AVERAGE(1,2,3)",
+        "cells":  {
+                      "A1":  1,
+                      "A2":  2,
+                      "A3":  3
+                  },
+        "value":  2
+    },
+    {
+        "formula":  "=MAX(A1:A3)",
+        "cells":  {
+                      "A1":  1,
+                      "A2":  2,
+                      "A3":  3
+                  },
+        "value":  3
+    },
+    {
+        "formula":  "=ROUND(2.5,0)",
+        "cells":  {
+
+                  },
+        "value":  3
+    },
+    {
+        "formula":  "=ROUND(-2.5,0)",
+        "cells":  {
+
+                  },
+        "value":  -3
+    },
+    {
+        "formula":  "=ROUND(1.2345,2)",
+        "cells":  {
+
+                  },
+        "value":  1.23
+    },
+    {
+        "formula":  "=MOD(-7,3)",
+        "cells":  {
+
+                  },
+        "value":  2
+    },
+    {
+        "formula":  "=INT(-1.5)",
+        "cells":  {
+
+                  },
+        "value":  -2
+    },
+    {
+        "formula":  "=SQRT(-1)",
+        "cells":  {
+
+                  },
+        "value":  "#NUM!"
+    },
+    {
+        "formula":  "=IF(1\u003e0,\"yes\",\"no\")",
+        "cells":  {
+
+                  },
+        "value":  "yes"
+    },
+    {
+        "formula":  "=AND(TRUE,1)",
+        "cells":  {
+
+                  },
+        "value":  true
+    },
+    {
+        "formula":  "=OR(FALSE,0)",
+        "cells":  {
+
+                  },
+        "value":  false
+    },
+    {
+        "formula":  "=IFERROR(1/0,42)",
+        "cells":  {
+
+                  },
+        "value":  42
+    },
+    {
+        "formula":  "=VLOOKUP(\"y\",A1:B3,2,FALSE)",
+        "cells":  {
+                      "A1":  "x",
+                      "B1":  10,
+                      "A2":  "y",
+                      "B2":  20,
+                      "A3":  "z",
+                      "B3":  30
+                  },
+        "value":  20
+    },
+    {
+        "formula":  "=VLOOKUP(\"q\",A1:B3,2,FALSE)",
+        "cells":  {
+                      "A1":  "x",
+                      "B1":  10,
+                      "A2":  "y",
+                      "B2":  20,
+                      "A3":  "z",
+                      "B3":  30
+                  },
+        "value":  "#N/A"
+    },
+    {
+        "formula":  "=MATCH(\"z\",A1:A3,0)",
+        "cells":  {
+                      "A1":  "x",
+                      "A2":  "y",
+                      "A3":  "z"
+                  },
+        "value":  3
+    },
+    {
+        "formula":  "=INDEX(B1:B3,2)",
+        "cells":  {
+                      "B1":  10,
+                      "B2":  20,
+                      "B3":  30
+                  },
+        "value":  20
+    },
+    {
+        "formula":  "=DATE(1900,2,29)",
+        "cells":  {
+
+                  },
+        "value":  60
+    },
+    {
+        "formula":  "=DATE(1900,3,1)",
+        "cells":  {
+
+                  },
+        "value":  61
+    },
+    {
+        "formula":  "=DATE(2024,1,1)",
+        "cells":  {
+
+                  },
+        "value":  45292
+    },
+    {
+        "formula":  "=YEAR(45292)",
+        "cells":  {
+
+                  },
+        "value":  2024
+    },
+    {
+        "formula":  "=TEXT(1234.5,\"#,##0.00\")",
+        "cells":  {
+
+                  },
+        "value":  "1,234.50"
+    },
+    {
+        "formula":  "=TEXT(0.5,\"0%\")",
+        "cells":  {
+
+                  },
+        "value":  "50%"
+    },
+    {
+        "formula":  "=LEN(\"abc\")",
+        "cells":  {
+
+                  },
+        "value":  3
+    },
+    {
+        "formula":  "=LEFT(\"hello\",2)",
+        "cells":  {
+
+                  },
+        "value":  "he"
+    },
+    {
+        "formula":  "=MID(\"hello\",2,3)",
+        "cells":  {
+
+                  },
+        "value":  "ell"
+    },
+    {
+        "formula":  "=CONCATENATE(\"a\",1,TRUE)",
+        "cells":  {
+
+                  },
+        "value":  "a1TRUE"
+    }
+]

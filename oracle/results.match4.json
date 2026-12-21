@@ -1,0 +1,156 @@
+﻿[
+    {
+        "formula":  "=MATCH(1,A1:A1,1)",
+        "cells":  {
+
+                  },
+        "value":  "#N/A"
+    },
+    {
+        "formula":  "=MATCH(1,A1:A1,-1)",
+        "cells":  {
+
+                  },
+        "value":  "#N/A"
+    },
+    {
+        "formula":  "=MATCH(B1,A1:A1,1)",
+        "cells":  {
+
+                  },
+        "value":  "#N/A"
+    },
+    {
+        "formula":  "=MATCH(B1,A1:A1,-1)",
+        "cells":  {
+
+                  },
+        "value":  "#N/A"
+    },
+    {
+        "formula":  "=MATCH(5,A1:A2,1)",
+        "cells":  {
+                      "A1":  5
+                  },
+        "value":  1
+    },
+    {
+        "formula":  "=MATCH(5,A1:A2,-1)",
+        "cells":  {
+                      "A1":  5
+                  },
+        "value":  1
+    },
+    {
+        "formula":  "=MATCH(5,A1:A2,1)",
+        "cells":  {
+                      "A2":  5
+                  },
+        "value":  2
+    },
+    {
+        "formula":  "=MATCH(5,A1:A2,-1)",
+        "cells":  {
+                      "A2":  5
+                  },
+        "value":  2
+    },
+    {
+        "formula":  "=MATCH(3,A1:A2,1)",
+        "cells":  {
+                      "A1":  5
+                  },
+        "value":  "#N/A"
+    },
+    {
+        "formula":  "=MATCH(3,A1:A2,-1)",
+        "cells":  {
+                      "A1":  5
+                  },
+        "value":  1
+    },
+    {
+        "formula":  "=MATCH(3,A1:A2,1)",
+        "cells":  {
+                      "A2":  5
+                  },
+        "value":  "#N/A"
+    },
+    {
+        "formula":  "=MATCH(3,A1:A2,-1)",
+        "cells":  {
+                      "A2":  5
+                  },
+        "value":  2
+    },
+    {
+        "formula":  "=MATCH(10,A1:A2,1)",
+        "cells":  {
+                      "A1":  5
+                  },
+        "value":  1
+    },
+    {
+        "formula":  "=MATCH(10,A1:A2,-1)",
+        "cells":  {
+                      "A1":  5
+                  },
+        "value":  "#N/A"
+    },
+    {
+        "formula":  "=MATCH(10,A1:A2,1)",
+        "cells":  {
+                      "A2":  5
+                  },
+        "value":  2
+    },
+    {
+        "formula":  "=MATCH(10,A1:A2,-1)",
+        "cells":  {
+                      "A2":  5
+                  },
+        "value":  "#N/A"
+    },
+    {
+        "formula":  "=MATCH(2,A1:A2,1)",
+        "cells":  {
+                      "A1":  2,
+                      "A2":  2
+                  },
+        "value":  2
+    },
+    {
+        "formula":  "=MATCH(2,A1:A2,-1)",
+        "cells":  {
+                      "A1":  2,
+                      "A2":  2
+                  },
+        "value":  1
+    },
+    {
+        "formula":  "=MATCH(2,A1:A2,0)",
+        "cells":  {
+                      "A1":  2,
+                      "A2":  2
+                  },
+        "value":  1
+    },
+    {
+        "formula":  "=MATCH(2,A1:A3,1)",
+        "cells":  {
+                      "A1":  2,
+                      "A2":  3,
+                      "A3":  2
+                  },
+        "value":  1
+    },
+    {
+        "formula":  "=MATCH(2,A1:A3,-1)",
+        "cells":  {
+                      "A1":  2,
+                      "A2":  3,
+                      "A3":  2
+                  },
+        "value":  1
+    }
+]

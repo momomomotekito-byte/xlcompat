@@ -1,0 +1,14 @@
+[
+  { "cells": {}, "formula": "=AND(TRUE,\"2\")" },
+  { "cells": {}, "formula": "=AND(1,\"2\")" },
+  { "cells": {}, "formula": "=AND(\"2\")" },
+  { "cells": { "A1": "x" }, "formula": "=AND(A1,\"2\")" },
+  { "cells": { "A1": 1 }, "formula": "=AND(A1,\"2\")" },
+  { "cells": {}, "formula": "=AND(\"2\",\"3\")" },
+  { "cells": {}, "formula": "=AND(\"TRUE\",TRUE)" },
+  { "cells": {}, "formula": "=NOT(\"2\")" },
+  { "cells": {}, "formula": "=OR(\"2\",FALSE)" },
+  { "cells": {}, "formula": "=OR(\"x\",FALSE)" },
+  { "cells": { "A1": "x" }, "formula": "=OR(A1,FALSE)" },
+  { "cells": {}, "formula": "=AND(TRUE,\"x\")" }
+]

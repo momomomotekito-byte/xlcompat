@@ -1,0 +1,576 @@
+﻿[
+    {
+        "formula":  "=ACOS(0.5)",
+        "cells":  {
+
+                  },
+        "value":  1.0471975511965976
+    },
+    {
+        "formula":  "=ATAN(1)",
+        "cells":  {
+
+                  },
+        "value":  0.78539816339744828
+    },
+    {
+        "formula":  "=ATAN2(1,1)",
+        "cells":  {
+
+                  },
+        "value":  0.78539816339744828
+    },
+    {
+        "formula":  "=COS(1)",
+        "cells":  {
+
+                  },
+        "value":  0.54030230586813977
+    },
+    {
+        "formula":  "=COSH(1)",
+        "cells":  {
+
+                  },
+        "value":  1.5430806348152437
+    },
+    {
+        "formula":  "=TANH(1)",
+        "cells":  {
+
+                  },
+        "value":  0.76159415595576485
+    },
+    {
+        "formula":  "=RADIANS(180)",
+        "cells":  {
+
+                  },
+        "value":  3.1415926535897931
+    },
+    {
+        "formula":  "=DEGREES(PI())",
+        "cells":  {
+
+                  },
+        "value":  180
+    },
+    {
+        "formula":  "=SIGN(-3)",
+        "cells":  {
+
+                  },
+        "value":  -1
+    },
+    {
+        "formula":  "=TRUNC(1.9)",
+        "cells":  {
+
+                  },
+        "value":  1
+    },
+    {
+        "formula":  "=AVEDEV(A1:A5)",
+        "cells":  {
+                      "A1":  3,
+                      "A2":  1,
+                      "A3":  4,
+                      "A4":  1,
+                      "A5":  5
+                  },
+        "value":  1.44
+    },
+    {
+        "formula":  "=DEVSQ(A1:A3)",
+        "cells":  {
+                      "A1":  3,
+                      "A2":  1,
+                      "A3":  4
+                  },
+        "value":  4.6666666666666661
+    },
+    {
+        "formula":  "=GEOMEAN(A1:A3)",
+        "cells":  {
+                      "A1":  3,
+                      "A2":  1,
+                      "A3":  4
+                  },
+        "value":  2.2894284851066637
+    },
+    {
+        "formula":  "=KURT(A1:A5)",
+        "cells":  {
+                      "A1":  3,
+                      "A2":  1,
+                      "A3":  4,
+                      "A4":  1,
+                      "A5":  5
+                  },
+        "value":  -2.3242187499999982
+    },
+    {
+        "formula":  "=MAXA(A1:A3)",
+        "cells":  {
+                      "A1":  3,
+                      "A2":  "x",
+                      "A3":  4
+                  },
+        "value":  4
+    },
+    {
+        "formula":  "=MINA(A1:A3)",
+        "cells":  {
+                      "A1":  3,
+                      "A2":  "x",
+                      "A3":  4
+                  },
+        "value":  0
+    },
+    {
+        "formula":  "=STDEV.P(A1:A3)",
+        "cells":  {
+                      "A1":  3,
+                      "A2":  1,
+                      "A3":  4
+                  },
+        "value":  1.247219128924647
+    },
+    {
+        "formula":  "=VAR.S(A1:A3)",
+        "cells":  {
+                      "A1":  3,
+                      "A2":  1,
+                      "A3":  4
+                  },
+        "value":  2.3333333333333339
+    },
+    {
+        "formula":  "=VAR.P(A1:A3)",
+        "cells":  {
+                      "A1":  3,
+                      "A2":  1,
+                      "A3":  4
+                  },
+        "value":  1.5555555555555556
+    },
+    {
+        "formula":  "=SMALL(A1:A3,2)",
+        "cells":  {
+                      "A1":  3,
+                      "A2":  1,
+                      "A3":  4
+                  },
+        "value":  3
+    },
+    {
+        "formula":  "=PERCENTILE.INC(A1:A5,0.5)",
+        "cells":  {
+                      "A1":  3,
+                      "A2":  1,
+                      "A3":  4,
+                      "A4":  1,
+                      "A5":  5
+                  },
+        "value":  3
+    },
+    {
+        "formula":  "=QUARTILE.INC(A1:A5,2)",
+        "cells":  {
+                      "A1":  3,
+                      "A2":  1,
+                      "A3":  4,
+                      "A4":  1,
+                      "A5":  5
+                  },
+        "value":  3
+    },
+    {
+        "formula":  "=RANK.EQ(3,A1:A3)",
+        "cells":  {
+                      "A1":  3,
+                      "A2":  1,
+                      "A3":  4
+                  },
+        "value":  2
+    },
+    {
+        "formula":  "=MODE.SNGL(A1:A5)",
+        "cells":  {
+                      "A1":  3,
+                      "A2":  1,
+                      "A3":  4,
+                      "A4":  1,
+                      "A5":  5
+                  },
+        "value":  1
+    },
+    {
+        "formula":  "=STANDARDIZE(2,1,1)",
+        "cells":  {
+
+                  },
+        "value":  1
+    },
+    {
+        "formula":  "=RSQ(A1:A3,B1:B3)",
+        "cells":  {
+                      "A1":  3,
+                      "A2":  1,
+                      "A3":  4,
+                      "B1":  2,
+                      "B2":  5,
+                      "B3":  1
+                  },
+        "value":  0.99175824175824157
+    },
+    {
+        "formula":  "=ISERR(1/0)",
+        "cells":  {
+
+                  },
+        "value":  true
+    },
+    {
+        "formula":  "=ISERROR(1/0)",
+        "cells":  {
+
+                  },
+        "value":  true
+    },
+    {
+        "formula":  "=ISEVEN(4)",
+        "cells":  {
+
+                  },
+        "value":  true
+    },
+    {
+        "formula":  "=ISLOGICAL(TRUE)",
+        "cells":  {
+
+                  },
+        "value":  true
+    },
+    {
+        "formula":  "=ISNA(NA())",
+        "cells":  {
+
+                  },
+        "value":  true
+    },
+    {
+        "formula":  "=ISNONTEXT(1)",
+        "cells":  {
+
+                  },
+        "value":  true
+    },
+    {
+        "formula":  "=ISNUMBER(1)",
+        "cells":  {
+
+                  },
+        "value":  true
+    },
+    {
+        "formula":  "=ISODD(3)",
+        "cells":  {
+
+                  },
+        "value":  true
+    },
+    {
+        "formula":  "=ISREF(A1)",
+        "cells":  {
+                      "A1":  5
+                  },
+        "value":  true
+    },
+    {
+        "formula":  "=ISTEXT(\"a\")",
+        "cells":  {
+
+                  },
+        "value":  true
+    },
+    {
+        "formula":  "=IFNA(NA(),7)",
+        "cells":  {
+
+                  },
+        "value":  7
+    },
+    {
+        "formula":  "=CEILING.PRECISE(-4.3)",
+        "cells":  {
+
+                  },
+        "value":  -4
+    },
+    {
+        "formula":  "=FLOOR.PRECISE(-4.3)",
+        "cells":  {
+
+                  },
+        "value":  -5
+    },
+    {
+        "formula":  "=ISO.CEILING(4.3)",
+        "cells":  {
+
+                  },
+        "value":  5
+    },
+    {
+        "formula":  "=FLOOR.MATH(-4.3)",
+        "cells":  {
+
+                  },
+        "value":  -5
+    },
+    {
+        "formula":  "=SUMSQ(A1:A3)",
+        "cells":  {
+                      "A1":  3,
+                      "A2":  1,
+                      "A3":  4
+                  },
+        "value":  26
+    },
+    {
+        "formula":  "=SUMX2MY2(A1:A3,B1:B3)",
+        "cells":  {
+                      "A1":  3,
+                      "A2":  1,
+                      "A3":  4,
+                      "B1":  2,
+                      "B2":  5,
+                      "B3":  1
+                  },
+        "value":  -4
+    },
+    {
+        "formula":  "=CLEAN(\"a\"\u0026CHAR(9)\u0026\"b\")",
+        "cells":  {
+
+                  },
+        "value":  "ab"
+    },
+    {
+        "formula":  "=LOWER(\"ABC\")",
+        "cells":  {
+
+                  },
+        "value":  "abc"
+    },
+    {
+        "formula":  "=MIDB(\"日本語\",2,2)",
+        "cells":  {
+
+                  },
+        "value":  "  "
+    },
+    {
+        "formula":  "=LEFTB(\"日本語\",3)",
+        "cells":  {
+
+                  },
+        "value":  "日 "
+    },
+    {
+        "formula":  "=RIGHTB(\"日本語\",3)",
+        "cells":  {
+
+                  },
+        "value":  " 語"
+    },
+    {
+        "formula":  "=RIGHT(\"abc\",2)",
+        "cells":  {
+
+                  },
+        "value":  "bc"
+    },
+    {
+        "formula":  "=REPLACEB(\"日本語\",2,2,\"X\")",
+        "cells":  {
+
+                  },
+        "value":  " X 語"
+    },
+    {
+        "formula":  "=SEARCHB(\"語\",\"日本語\")",
+        "cells":  {
+
+                  },
+        "value":  5
+    },
+    {
+        "formula":  "=COLUMNS(A1:B3)",
+        "cells":  {
+                      "A1":  1,
+                      "B1":  2,
+                      "A2":  3,
+                      "B2":  4,
+                      "A3":  5,
+                      "B3":  6
+                  },
+        "value":  2
+    },
+    {
+        "formula":  "=AREAS(A1:B2)",
+        "cells":  {
+                      "A1":  1,
+                      "B1":  2
+                  },
+        "value":  1
+    },
+    {
+        "formula":  "=CHOOSECOLS(A1:B2,2)",
+        "cells":  {
+                      "A1":  1,
+                      "B1":  2,
+                      "A2":  3,
+                      "B2":  4
+                  },
+        "value":  2
+    },
+    {
+        "formula":  "=TAKE(A1:A3,2)",
+        "cells":  {
+                      "A1":  1,
+                      "A2":  2,
+                      "A3":  3
+                  },
+        "value":  1
+    },
+    {
+        "formula":  "=DROP(A1:A3,1)",
+        "cells":  {
+                      "A1":  1,
+                      "A2":  2,
+                      "A3":  3
+                  },
+        "value":  "#VALUE!"
+    },
+    {
+        "formula":  "=TOCOL(A1:B2)",
+        "cells":  {
+                      "A1":  1,
+                      "B1":  2,
+                      "A2":  3,
+                      "B2":  4
+                  },
+        "value":  1
+    },
+    {
+        "formula":  "=TOROW(A1:B2)",
+        "cells":  {
+                      "A1":  1,
+                      "B1":  2,
+                      "A2":  3,
+                      "B2":  4
+                  },
+        "value":  1
+    },
+    {
+        "formula":  "=WRAPCOLS(A1:A4,2)",
+        "cells":  {
+                      "A1":  1,
+                      "A2":  2,
+                      "A3":  3,
+                      "A4":  4
+                  },
+        "value":  1
+    },
+    {
+        "formula":  "=SORTBY(A1:A3,B1:B3)",
+        "cells":  {
+                      "A1":  3,
+                      "A2":  1,
+                      "A3":  4,
+                      "B1":  2,
+                      "B2":  5,
+                      "B3":  1
+                  },
+        "value":  4
+    },
+    {
+        "formula":  "=ISOMITTED(A1)",
+        "cells":  {
+                      "A1":  1
+                  },
+        "value":  false
+    },
+    {
+        "formula":  "=ERF.PRECISE(1)",
+        "cells":  {
+
+                  },
+        "value":  0.84270079294971489
+    },
+    {
+        "formula":  "=ERFC(1)",
+        "cells":  {
+
+                  },
+        "value":  0.15729920705028513
+    },
+    {
+        "formula":  "=BESSELI(2,1)",
+        "cells":  {
+
+                  },
+        "value":  1.5906368572633083
+    },
+    {
+        "formula":  "=BESSELY(2,1)",
+        "cells":  {
+
+                  },
+        "value":  -0.10703243164803811
+    },
+    {
+        "formula":  "=BIN2HEX(10)",
+        "cells":  {
+
+                  },
+        "value":  "2"
+    },
+    {
+        "formula":  "=DEC2HEX(255)",
+        "cells":  {
+
+                  },
+        "value":  "FF"
+    },
+    {
+        "formula":  "=HEX2OCT(\"F\")",
+        "cells":  {
+
+                  },
+        "value":  "17"
+    },
+    {
+        "formula":  "=BITRSHIFT(8,2)",
+        "cells":  {
+
+                  },
+        "value":  2
+    },
+    {
+        "formula":  "=WEEKDAY(DATE(2024,1,15))",
+        "cells":  {
+
+                  },
+        "value":  2
+    },
+    {
+        "formula":  "=MINUTE(0.5625)",
+        "cells":  {
+
+                  },
+        "value":  30
+    }
+]

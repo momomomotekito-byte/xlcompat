@@ -1,0 +1,214 @@
+﻿[
+    {
+        "formula":  "=MATCH(-8.88,A1:A2,-1)",
+        "cells":  {
+                      "A1":  -8.88,
+                      "A2":  11.27
+                  },
+        "value":  1
+    },
+    {
+        "formula":  "=MATCH(-8.88,A1:A2,-1)",
+        "cells":  {
+                      "A1":  11.27,
+                      "A2":  -8.88
+                  },
+        "value":  2
+    },
+    {
+        "formula":  "=MATCH(-8.88,A1:A2,-1)",
+        "cells":  {
+                      "A1":  -8.88,
+                      "A2":  -8.88
+                  },
+        "value":  1
+    },
+    {
+        "formula":  "=MATCH(5,A1:A2,-1)",
+        "cells":  {
+                      "A1":  5,
+                      "A2":  5
+                  },
+        "value":  1
+    },
+    {
+        "formula":  "=MATCH(1,A1:A2,-1)",
+        "cells":  {
+                      "A1":  1,
+                      "A2":  2
+                  },
+        "value":  1
+    },
+    {
+        "formula":  "=MATCH(1,A1:A2,-1)",
+        "cells":  {
+                      "A1":  2,
+                      "A2":  1
+                  },
+        "value":  2
+    },
+    {
+        "formula":  "=MATCH(2,A1:A2,-1)",
+        "cells":  {
+                      "A1":  1,
+                      "A2":  2
+                  },
+        "value":  "#N/A"
+    },
+    {
+        "formula":  "=MATCH(2,A1:A2,-1)",
+        "cells":  {
+                      "A1":  2,
+                      "A2":  1
+                  },
+        "value":  1
+    },
+    {
+        "formula":  "=MATCH(3,A1:A2,-1)",
+        "cells":  {
+                      "A1":  1,
+                      "A2":  2
+                  },
+        "value":  "#N/A"
+    },
+    {
+        "formula":  "=MATCH(3,A1:A2,-1)",
+        "cells":  {
+                      "A1":  2,
+                      "A2":  1
+                  },
+        "value":  "#N/A"
+    },
+    {
+        "formula":  "=MATCH(2,A1:A3,-1)",
+        "cells":  {
+                      "A1":  1,
+                      "A2":  2,
+                      "A3":  3
+                  },
+        "value":  "#N/A"
+    },
+    {
+        "formula":  "=MATCH(2,A1:A3,-1)",
+        "cells":  {
+                      "A1":  3,
+                      "A2":  2,
+                      "A3":  1
+                  },
+        "value":  2
+    },
+    {
+        "formula":  "=MATCH(2,A1:A3,-1)",
+        "cells":  {
+                      "A1":  2,
+                      "A2":  1,
+                      "A3":  3
+                  },
+        "value":  1
+    },
+    {
+        "formula":  "=MATCH(2,A1:A3,-1)",
+        "cells":  {
+                      "A1":  3,
+                      "A2":  1,
+                      "A3":  2
+                  },
+        "value":  1
+    },
+    {
+        "formula":  "=MATCH(2,A1:A3,-1)",
+        "cells":  {
+                      "A1":  1,
+                      "A2":  3,
+                      "A3":  2
+                  },
+        "value":  "#N/A"
+    },
+    {
+        "formula":  "=MATCH(2,A1:A3,-1)",
+        "cells":  {
+                      "A1":  2,
+                      "A2":  3,
+                      "A3":  1
+                  },
+        "value":  1
+    },
+    {
+        "formula":  "=MATCH(-8.88,A1:A3,1)",
+        "cells":  {
+                      "A1":  11.27,
+                      "A2":  -8.88
+                  },
+        "value":  2
+    },
+    {
+        "formula":  "=MATCH(-8.88,A1:A3,-1)",
+        "cells":  {
+                      "A1":  11.27,
+                      "A2":  -8.88
+                  },
+        "value":  2
+    },
+    {
+        "formula":  "=MATCH(-8.88,A1:A3,1)",
+        "cells":  {
+                      "A1":  11.27,
+                      "A3":  -8.88
+                  },
+        "value":  3
+    },
+    {
+        "formula":  "=MATCH(-8.88,A1:A3,-1)",
+        "cells":  {
+                      "A1":  11.27,
+                      "A3":  -8.88
+                  },
+        "value":  3
+    },
+    {
+        "formula":  "=MATCH(-8.88,A1:A3,1)",
+        "cells":  {
+                      "A2":  -8.88
+                  },
+        "value":  2
+    },
+    {
+        "formula":  "=MATCH(-8.88,A1:A3,-1)",
+        "cells":  {
+                      "A2":  -8.88
+                  },
+        "value":  2
+    },
+    {
+        "formula":  "=MATCH(2,A1:A2,1)",
+        "cells":  {
+                      "A1":  1,
+                      "A2":  2
+                  },
+        "value":  2
+    },
+    {
+        "formula":  "=MATCH(2,A1:A2,1)",
+        "cells":  {
+                      "A1":  2,
+                      "A2":  1
+                  },
+        "value":  1
+    },
+    {
+        "formula":  "=MATCH(1,A1:A2,1)",
+        "cells":  {
+                      "A1":  1,
+                      "A2":  2
+                  },
+        "value":  1
+    },
+    {
+        "formula":  "=MATCH(1,A1:A2,1)",
+        "cells":  {
+                      "A1":  2,
+                      "A2":  1
+                  },
+        "value":  "#N/A"
+    }
+]

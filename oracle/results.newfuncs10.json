@@ -1,0 +1,382 @@
+﻿[
+    {
+        "formula":  "=ARRAYTOTEXT(A1:A3)",
+        "cells":  {
+                      "A1":  1,
+                      "A2":  2,
+                      "A3":  3
+                  },
+        "value":  "1, 2, 3"
+    },
+    {
+        "formula":  "=VALUETOTEXT(1)",
+        "cells":  {
+
+                  },
+        "value":  "1"
+    },
+    {
+        "formula":  "=BINOM.DIST.RANGE(10,0.5,3,5)",
+        "cells":  {
+
+                  },
+        "value":  0.568359375
+    },
+    {
+        "formula":  "=BINOM.INV(10,0.5,0.5)",
+        "cells":  {
+
+                  },
+        "value":  5
+    },
+    {
+        "formula":  "=COTH(1)",
+        "cells":  {
+
+                  },
+        "value":  1.3130352854993315
+    },
+    {
+        "formula":  "=COVARIANCE.P(A1:A3,B1:B3)",
+        "cells":  {
+                      "A1":  3,
+                      "A2":  1,
+                      "A3":  4,
+                      "B1":  2,
+                      "B2":  5,
+                      "B3":  1
+                  },
+        "value":  -2.1111111111111112
+    },
+    {
+        "formula":  "=COVARIANCE.S(A1:A3,B1:B3)",
+        "cells":  {
+                      "A1":  3,
+                      "A2":  1,
+                      "A3":  4,
+                      "B1":  2,
+                      "B2":  5,
+                      "B3":  1
+                  },
+        "value":  -3.1666666666666665
+    },
+    {
+        "formula":  "=DSUM(A1:D4,\"Profit\",F1:G2)",
+        "cells":  {
+                      "A1":  "Tree",
+                      "B1":  "Height",
+                      "C1":  "Yield",
+                      "D1":  "Profit",
+                      "A2":  "Apple",
+                      "B2":  18,
+                      "C2":  20,
+                      "D2":  105,
+                      "A3":  "Pear",
+                      "B3":  12,
+                      "C3":  10,
+                      "D3":  96,
+                      "A4":  "Cherry",
+                      "B4":  13,
+                      "C4":  14,
+                      "D4":  105,
+                      "F1":  "Tree",
+                      "G1":  "Height",
+                      "F2":  "Apple",
+                      "G2":  "\u003e10"
+                  },
+        "value":  105
+    },
+    {
+        "formula":  "=DCOUNT(A1:D4,\"Profit\",F1:F2)",
+        "cells":  {
+                      "A1":  "Tree",
+                      "B1":  "Height",
+                      "C1":  "Yield",
+                      "D1":  "Profit",
+                      "A2":  "Apple",
+                      "B2":  18,
+                      "C2":  20,
+                      "D2":  105,
+                      "A3":  "Pear",
+                      "B3":  12,
+                      "C3":  10,
+                      "D3":  96,
+                      "A4":  "Cherry",
+                      "B4":  13,
+                      "C4":  14,
+                      "D4":  105,
+                      "F1":  "Height",
+                      "F2":  "\u003e10"
+                  },
+        "value":  3
+    },
+    {
+        "formula":  "=DCOUNTA(A1:D4,\"Profit\",F1:F2)",
+        "cells":  {
+                      "A1":  "Tree",
+                      "B1":  "Height",
+                      "C1":  "Yield",
+                      "D1":  "Profit",
+                      "A2":  "Apple",
+                      "B2":  18,
+                      "C2":  20,
+                      "D2":  105,
+                      "A3":  "Pear",
+                      "B3":  12,
+                      "C3":  10,
+                      "D3":  96,
+                      "A4":  "Cherry",
+                      "B4":  13,
+                      "C4":  14,
+                      "D4":  105,
+                      "F1":  "Height",
+                      "F2":  "\u003e10"
+                  },
+        "value":  3
+    },
+    {
+        "formula":  "=DGET(A1:D4,\"Profit\",F1:F2)",
+        "cells":  {
+                      "A1":  "Tree",
+                      "B1":  "Height",
+                      "C1":  "Yield",
+                      "D1":  "Profit",
+                      "A2":  "Apple",
+                      "B2":  18,
+                      "C2":  20,
+                      "D2":  105,
+                      "A3":  "Pear",
+                      "B3":  12,
+                      "C3":  10,
+                      "D3":  96,
+                      "A4":  "Cherry",
+                      "B4":  13,
+                      "C4":  14,
+                      "D4":  105,
+                      "F1":  "Tree",
+                      "F2":  "Apple"
+                  },
+        "value":  105
+    },
+    {
+        "formula":  "=DMAX(A1:D4,\"Profit\",F1:F2)",
+        "cells":  {
+                      "A1":  "Tree",
+                      "B1":  "Height",
+                      "C1":  "Yield",
+                      "D1":  "Profit",
+                      "A2":  "Apple",
+                      "B2":  18,
+                      "C2":  20,
+                      "D2":  105,
+                      "A3":  "Pear",
+                      "B3":  12,
+                      "C3":  10,
+                      "D3":  96,
+                      "A4":  "Cherry",
+                      "B4":  13,
+                      "C4":  14,
+                      "D4":  105,
+                      "F1":  "Height",
+                      "F2":  "\u003e10"
+                  },
+        "value":  105
+    },
+    {
+        "formula":  "=DMIN(A1:D4,\"Profit\",F1:F2)",
+        "cells":  {
+                      "A1":  "Tree",
+                      "B1":  "Height",
+                      "C1":  "Yield",
+                      "D1":  "Profit",
+                      "A2":  "Apple",
+                      "B2":  18,
+                      "C2":  20,
+                      "D2":  105,
+                      "A3":  "Pear",
+                      "B3":  12,
+                      "C3":  10,
+                      "D3":  96,
+                      "A4":  "Cherry",
+                      "B4":  13,
+                      "C4":  14,
+                      "D4":  105,
+                      "F1":  "Height",
+                      "F2":  "\u003e10"
+                  },
+        "value":  96
+    },
+    {
+        "formula":  "=DAVERAGE(A1:D3,\"Profit\",F1:F2)",
+        "cells":  {
+                      "A1":  "Tree",
+                      "B1":  "Height",
+                      "C1":  "Yield",
+                      "D1":  "Profit",
+                      "A2":  "Apple",
+                      "B2":  18,
+                      "C2":  20,
+                      "D2":  105,
+                      "A3":  "Pear",
+                      "B3":  12,
+                      "C3":  10,
+                      "D3":  96,
+                      "F1":  "Height",
+                      "F2":  "\u003e10"
+                  },
+        "value":  100.5
+    },
+    {
+        "formula":  "=DPRODUCT(A1:D3,\"Profit\",F1:F2)",
+        "cells":  {
+                      "A1":  "Tree",
+                      "B1":  "Height",
+                      "C1":  "Yield",
+                      "D1":  "Profit",
+                      "A2":  "Apple",
+                      "B2":  18,
+                      "C2":  20,
+                      "D2":  2,
+                      "A3":  "Pear",
+                      "B3":  12,
+                      "C3":  10,
+                      "D3":  3,
+                      "F1":  "Height",
+                      "F2":  "\u003e10"
+                  },
+        "value":  6
+    },
+    {
+        "formula":  "=DBCS(\"ABC\")",
+        "cells":  {
+
+                  },
+        "value":  "ＡＢＣ"
+    },
+    {
+        "formula":  "=EXACT(\"a\",\"A\")",
+        "cells":  {
+
+                  },
+        "value":  false
+    },
+    {
+        "formula":  "=HSTACK(A1:A2,B1:B2)",
+        "cells":  {
+                      "A1":  1,
+                      "B1":  2,
+                      "A2":  3,
+                      "B2":  4
+                  },
+        "value":  1
+    },
+    {
+        "formula":  "=VSTACK(A1:A2,A3)",
+        "cells":  {
+                      "A1":  1,
+                      "A2":  2,
+                      "A3":  3
+                  },
+        "value":  1
+    },
+    {
+        "formula":  "=ISFORMULA(A1)",
+        "cells":  {
+                      "A1":  5
+                  },
+        "value":  false
+    },
+    {
+        "formula":  "=MINIFS(A1:A3,B1:B3,\"\u003e1\")",
+        "cells":  {
+                      "A1":  1,
+                      "A2":  2,
+                      "A3":  3,
+                      "B1":  3,
+                      "B2":  1,
+                      "B3":  2
+                  },
+        "value":  1
+    },
+    {
+        "formula":  "=PERCENTRANK.INC(A1:A5,3)",
+        "cells":  {
+                      "A1":  1,
+                      "A2":  2,
+                      "A3":  3,
+                      "A4":  4,
+                      "A5":  5
+                  },
+        "value":  0.5
+    },
+    {
+        "formula":  "=SHEET()",
+        "cells":  {
+
+                  },
+        "value":  8
+    },
+    {
+        "formula":  "=SHEETS()",
+        "cells":  {
+
+                  },
+        "value":  30
+    },
+    {
+        "formula":  "=STDEVPA(A1:A3)",
+        "cells":  {
+                      "A1":  1,
+                      "A2":  2,
+                      "A3":  3
+                  },
+        "value":  0.816496580927726
+    },
+    {
+        "formula":  "=VARPA(A1:A3)",
+        "cells":  {
+                      "A1":  1,
+                      "A2":  2,
+                      "A3":  3
+                  },
+        "value":  0.66666666666666663
+    },
+    {
+        "formula":  "=SUMX2PY2(A1:A3,B1:B3)",
+        "cells":  {
+                      "A1":  3,
+                      "A2":  1,
+                      "A3":  4,
+                      "B1":  2,
+                      "B2":  5,
+                      "B3":  1
+                  },
+        "value":  56
+    },
+    {
+        "formula":  "=SUMXMY2(A1:A3,B1:B3)",
+        "cells":  {
+                      "A1":  3,
+                      "A2":  1,
+                      "A3":  4,
+                      "B1":  2,
+                      "B2":  5,
+                      "B3":  1
+                  },
+        "value":  26
+    },
+    {
+        "formula":  "=ROUNDDOWN(1.9,0)",
+        "cells":  {
+
+                  },
+        "value":  1
+    },
+    {
+        "formula":  "=ROUNDUP(1.1,0)",
+        "cells":  {
+
+                  },
+        "value":  2
+    }
+]

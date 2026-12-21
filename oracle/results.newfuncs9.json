@@ -1,0 +1,478 @@
+﻿[
+    {
+        "formula":  "=BETADIST(0.5,2,3)",
+        "cells":  {
+
+                  },
+        "value":  0.6875
+    },
+    {
+        "formula":  "=BETAINV(0.5,2,3)",
+        "cells":  {
+
+                  },
+        "value":  0.38572756813238951
+    },
+    {
+        "formula":  "=CHIDIST(3,5)",
+        "cells":  {
+
+                  },
+        "value":  0.6999858358786275
+    },
+    {
+        "formula":  "=CHIINV(0.05,10)",
+        "cells":  {
+
+                  },
+        "value":  18.307038053275146
+    },
+    {
+        "formula":  "=CHISQ.DIST.RT(3,5)",
+        "cells":  {
+
+                  },
+        "value":  0.6999858358786275
+    },
+    {
+        "formula":  "=CHISQ.INV.RT(0.05,10)",
+        "cells":  {
+
+                  },
+        "value":  18.307038053275146
+    },
+    {
+        "formula":  "=FDIST(2,5,10)",
+        "cells":  {
+
+                  },
+        "value":  0.16419495089973879
+    },
+    {
+        "formula":  "=FINV(0.95,5,10)",
+        "cells":  {
+
+                  },
+        "value":  0.21119042878234498
+    },
+    {
+        "formula":  "=F.INV.RT(0.95,5,10)",
+        "cells":  {
+
+                  },
+        "value":  0.21119042878234498
+    },
+    {
+        "formula":  "=GAMMADIST(2,3,1,TRUE)",
+        "cells":  {
+
+                  },
+        "value":  0.3233235838169366
+    },
+    {
+        "formula":  "=GAMMAINV(0.5,3,1)",
+        "cells":  {
+
+                  },
+        "value":  2.6740603137235608
+    },
+    {
+        "formula":  "=NORMDIST(1,0,1,TRUE)",
+        "cells":  {
+
+                  },
+        "value":  0.841344746068543
+    },
+    {
+        "formula":  "=NORMINV(0.975,0,1)",
+        "cells":  {
+
+                  },
+        "value":  1.9599639845400536
+    },
+    {
+        "formula":  "=NORMSDIST(1.96)",
+        "cells":  {
+
+                  },
+        "value":  0.97500210485177952
+    },
+    {
+        "formula":  "=NORMSINV(0.975)",
+        "cells":  {
+
+                  },
+        "value":  1.9599639845400536
+    },
+    {
+        "formula":  "=NORM.S.INV(0.975)",
+        "cells":  {
+
+                  },
+        "value":  1.9599639845400536
+    },
+    {
+        "formula":  "=EXPONDIST(2,0.5,TRUE)",
+        "cells":  {
+
+                  },
+        "value":  0.63212055882855767
+    },
+    {
+        "formula":  "=LOGINV(0.5,0,1)",
+        "cells":  {
+
+                  },
+        "value":  1
+    },
+    {
+        "formula":  "=LOGNORMDIST(2,0,1)",
+        "cells":  {
+
+                  },
+        "value":  0.75589140421441736
+    },
+    {
+        "formula":  "=NEGBINOMDIST(3,2,0.5)",
+        "cells":  {
+
+                  },
+        "value":  0.12499999999999996
+    },
+    {
+        "formula":  "=HYPGEOMDIST(1,4,8,20)",
+        "cells":  {
+
+                  },
+        "value":  0.36326109391124861
+    },
+    {
+        "formula":  "=TDIST(2,10,2)",
+        "cells":  {
+
+                  },
+        "value":  0.0733880347707404
+    },
+    {
+        "formula":  "=TINV(0.05,10)",
+        "cells":  {
+
+                  },
+        "value":  2.2281388519862744
+    },
+    {
+        "formula":  "=T.DIST.2T(2,10)",
+        "cells":  {
+
+                  },
+        "value":  0.0733880347707404
+    },
+    {
+        "formula":  "=T.INV.2T(0.05,10)",
+        "cells":  {
+
+                  },
+        "value":  2.2281388519862744
+    },
+    {
+        "formula":  "=BESSELK(2,1)",
+        "cells":  {
+
+                  },
+        "value":  0.13986588
+    },
+    {
+        "formula":  "=ERFC.PRECISE(1)",
+        "cells":  {
+
+                  },
+        "value":  0.15729920705028513
+    },
+    {
+        "formula":  "=BIN2OCT(10)",
+        "cells":  {
+
+                  },
+        "value":  "2"
+    },
+    {
+        "formula":  "=DEC2OCT(255)",
+        "cells":  {
+
+                  },
+        "value":  "377"
+    },
+    {
+        "formula":  "=HEX2BIN(\"F\")",
+        "cells":  {
+
+                  },
+        "value":  "1111"
+    },
+    {
+        "formula":  "=OCT2BIN(7)",
+        "cells":  {
+
+                  },
+        "value":  "111"
+    },
+    {
+        "formula":  "=OCT2DEC(777)",
+        "cells":  {
+
+                  },
+        "value":  511
+    },
+    {
+        "formula":  "=IMCOS(\"1+i\")",
+        "cells":  {
+
+                  },
+        "value":  "0.833730025131149-0.988897705762865i"
+    },
+    {
+        "formula":  "=IMCOSH(\"1+i\")",
+        "cells":  {
+
+                  },
+        "value":  "0.833730025131149+0.988897705762865i"
+    },
+    {
+        "formula":  "=IMCOT(\"1+i\")",
+        "cells":  {
+
+                  },
+        "value":  "0.217621561854403-0.868014142895925i"
+    },
+    {
+        "formula":  "=IMCSC(\"1+i\")",
+        "cells":  {
+
+                  },
+        "value":  "0.621518017170428-0.303931001628427i"
+    },
+    {
+        "formula":  "=IMCSCH(\"1+i\")",
+        "cells":  {
+
+                  },
+        "value":  "0.303931001628426-0.621518017170429i"
+    },
+    {
+        "formula":  "=IMLOG2(\"4\")",
+        "cells":  {
+
+                  },
+        "value":  "2"
+    },
+    {
+        "formula":  "=IMSEC(\"1+i\")",
+        "cells":  {
+
+                  },
+        "value":  "0.498337030555187+0.591083841721045i"
+    },
+    {
+        "formula":  "=IMSECH(\"1+i\")",
+        "cells":  {
+
+                  },
+        "value":  "0.498337030555187-0.591083841721045i"
+    },
+    {
+        "formula":  "=IMSINH(\"1+i\")",
+        "cells":  {
+
+                  },
+        "value":  "0.634963914784736+1.29845758141598i"
+    },
+    {
+        "formula":  "=IMTAN(\"1+i\")",
+        "cells":  {
+
+                  },
+        "value":  "0.271752585319512+1.08392332733869i"
+    },
+    {
+        "formula":  "=GAUSS(1)",
+        "cells":  {
+
+                  },
+        "value":  0.34134474606854304
+    },
+    {
+        "formula":  "=PHI(1)",
+        "cells":  {
+
+                  },
+        "value":  0.24197072451914337
+    },
+    {
+        "formula":  "=PERMUTATIONA(3,2)",
+        "cells":  {
+
+                  },
+        "value":  9
+    },
+    {
+        "formula":  "=HYPERLINK(\"https://x\",\"y\")",
+        "cells":  {
+
+                  },
+        "value":  "y"
+    },
+    {
+        "formula":  "=INFO(\"recalc\")",
+        "cells":  {
+
+                  },
+        "value":  "自動"
+    },
+    {
+        "formula":  "=ACOSH(2)",
+        "cells":  {
+
+                  },
+        "value":  1.3169578969248166
+    },
+    {
+        "formula":  "=ATANH(0.5)",
+        "cells":  {
+
+                  },
+        "value":  0.54930614433405489
+    },
+    {
+        "formula":  "=SECH(1)",
+        "cells":  {
+
+                  },
+        "value":  0.64805427366388546
+    },
+    {
+        "formula":  "=COUPDAYBS(DATE(2024,1,15),DATE(2026,1,1),2)",
+        "cells":  {
+
+                  },
+        "value":  14
+    },
+    {
+        "formula":  "=COUPDAYS(DATE(2024,1,15),DATE(2026,1,1),2)",
+        "cells":  {
+
+                  },
+        "value":  180
+    },
+    {
+        "formula":  "=COUPDAYSNC(DATE(2024,1,15),DATE(2026,1,1),2)",
+        "cells":  {
+
+                  },
+        "value":  166
+    },
+    {
+        "formula":  "=COUPNCD(DATE(2024,1,15),DATE(2026,1,1),2)",
+        "cells":  {
+
+                  },
+        "value":  45474
+    },
+    {
+        "formula":  "=COUPPCD(DATE(2024,1,15),DATE(2026,1,1),2)",
+        "cells":  {
+
+                  },
+        "value":  45292
+    },
+    {
+        "formula":  "=CUMPRINC(0.09/12,30*12,125000,13,24,0)",
+        "cells":  {
+
+                  },
+        "value":  -934.10712342089789
+    },
+    {
+        "formula":  "=EFFECT(0.05,4)",
+        "cells":  {
+
+                  },
+        "value":  0.050945336914062445
+    },
+    {
+        "formula":  "=NOMINAL(0.050945,4)",
+        "cells":  {
+
+                  },
+        "value":  0.049999675410777655
+    },
+    {
+        "formula":  "=NPER(0.05,-100,1000)",
+        "cells":  {
+
+                  },
+        "value":  14.206699082890461
+    },
+    {
+        "formula":  "=SLN(1000,100,5)",
+        "cells":  {
+
+                  },
+        "value":  180
+    },
+    {
+        "formula":  "=INTRATE(DATE(2024,1,1),DATE(2024,7,1),950,1000)",
+        "cells":  {
+
+                  },
+        "value":  0.10526315789473684
+    },
+    {
+        "formula":  "=RECEIVED(DATE(2024,1,1),DATE(2024,7,1),950,0.05)",
+        "cells":  {
+
+                  },
+        "value":  974.35897435897436
+    },
+    {
+        "formula":  "=MDURATION(DATE(2018,7,1),DATE(2048,1,1),0.08,0.09,2,1)",
+        "cells":  {
+
+                  },
+        "value":  10.448942853198021
+    },
+    {
+        "formula":  "=XIRR(A1:A4,B1:B4)",
+        "cells":  {
+                      "A1":  -1000,
+                      "A2":  300,
+                      "A3":  400,
+                      "A4":  500,
+                      "B1":  45292,
+                      "B2":  45658,
+                      "B3":  46023,
+                      "B4":  46388
+                  },
+        "value":  0.088843151926994338
+    },
+    {
+        "formula":  "=XNPV(0.1,A1:A4,B1:B4)",
+        "cells":  {
+                      "A1":  -1000,
+                      "A2":  300,
+                      "A3":  400,
+                      "A4":  500,
+                      "B1":  45292,
+                      "B2":  45658,
+                      "B3":  46023,
+                      "B4":  46388
+                  },
+        "value":  -21.292411620317012
+    },
+    {
+        "formula":  "=YIELDMAT(DATE(2024,1,15),DATE(2026,1,1),DATE(2023,11,1),0.05,98)",
+        "cells":  {
+
+                  },
+        "value":  0.060789307438942515
+    }
+]

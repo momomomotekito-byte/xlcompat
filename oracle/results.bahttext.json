@@ -1,0 +1,51 @@
+﻿[
+    {
+        "formula":  "=BAHTTEXT(123)",
+        "cells":  {
+
+                  },
+        "value":  "หนึ่งร้อยยี่สิบสามบาทถ้วน"
+    },
+    {
+        "formula":  "=BAHTTEXT(0)",
+        "cells":  {
+
+                  },
+        "value":  "ศูนย์บาทถ้วน"
+    },
+    {
+        "formula":  "=BAHTTEXT(21)",
+        "cells":  {
+
+                  },
+        "value":  "ยี่สิบเอ็ดบาทถ้วน"
+    },
+    {
+        "formula":  "=BAHTTEXT(1000001)",
+        "cells":  {
+
+                  },
+        "value":  "หนึ่งล้านเอ็ดบาทถ้วน"
+    },
+    {
+        "formula":  "=BAHTTEXT(11)",
+        "cells":  {
+
+                  },
+        "value":  "สิบเอ็ดบาทถ้วน"
+    },
+    {
+        "formula":  "=BAHTTEXT(100)",
+        "cells":  {
+
+                  },
+        "value":  "หนึ่งร้อยบาทถ้วน"
+    },
+    {
+        "formula":  "=BAHTTEXT(1000000)",
+        "cells":  {
+
+                  },
+        "value":  "หนึ่งล้านบาทถ้วน"
+    }
+]

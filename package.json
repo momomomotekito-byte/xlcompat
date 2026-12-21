@@ -1,0 +1,53 @@
+{
+  "name": "xlcompat",
+  "version": "0.1.0",
+  "description": "Headless Excel-compatible formula engine: parse and evaluate .xlsx formulas with Excel semantics.",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "license": "Apache-2.0",
+  "author": "",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/example/xlcompat.git"
+  },
+  "bugs": {
+    "url": "https://github.com/example/xlcompat/issues"
+  },
+  "homepage": "https://github.com/example/xlcompat#readme",
+  "engines": {
+    "node": ">=22.6"
+  },
+  "bin": {
+    "xlcompat": "bin/xlcompat.ts"
+  },
+  "files": [
+    "src",
+    "bin",
+    "README.md",
+    "LICENSE",
+    "docs"
+  ],
+  "scripts": {
+    "test": "node --test \"test/**/*.test.ts\"",
+    "compat": "node scripts/compat.ts oracle/results.generated.json",
+    "bench": "node bench/bench.ts",
+    "oracle": "node oracle/gen-cases.ts",
+    "cli": "node bin/xlcompat.ts",
+    "audit": "node scripts/verify-commercial.ts"
+  },
+  "keywords": [
+    "excel",
+    "xlsx",
+    "formula",
+    "spreadsheet",
+    "evaluator",
+    "oracle"
+  ]
+}

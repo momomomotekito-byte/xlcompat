@@ -1,0 +1,345 @@
+﻿[
+    {
+        "formula":  "=BETA.INV(0.5,2,3)",
+        "cells":  {
+
+                  },
+        "value":  0.38572756813238951
+    },
+    {
+        "formula":  "=CHISQ.DIST(3,5,TRUE)",
+        "cells":  {
+
+                  },
+        "value":  0.3000141641213725
+    },
+    {
+        "formula":  "=T.DIST(2,10,TRUE)",
+        "cells":  {
+
+                  },
+        "value":  0.96330598261462974
+    },
+    {
+        "formula":  "=F.DIST(2,5,10,TRUE)",
+        "cells":  {
+
+                  },
+        "value":  0.83580504910026121
+    },
+    {
+        "formula":  "=GAMMA.DIST(2,3,1,TRUE)",
+        "cells":  {
+
+                  },
+        "value":  0.3233235838169366
+    },
+    {
+        "formula":  "=LOGNORM.DIST(2,0,1,TRUE)",
+        "cells":  {
+
+                  },
+        "value":  0.75589140421441736
+    },
+    {
+        "formula":  "=WEIBULL.DIST(2,1.5,1,TRUE)",
+        "cells":  {
+
+                  },
+        "value":  0.94089425343804378
+    },
+    {
+        "formula":  "=HYPGEOM.DIST(1,4,8,20,TRUE)",
+        "cells":  {
+
+                  },
+        "value":  0.46542827657378727
+    },
+    {
+        "formula":  "=NEGBINOM.DIST(3,2,0.5,TRUE)",
+        "cells":  {
+
+                  },
+        "value":  0.8125
+    },
+    {
+        "formula":  "=CONFIDENCE.NORM(0.05,2,100)",
+        "cells":  {
+
+                  },
+        "value":  0.39199279690801075
+    },
+    {
+        "formula":  "=PRICE(DATE(2008,2,15),DATE(2017,11,15),0.0575,0.065,100,2,0)",
+        "cells":  {
+
+                  },
+        "value":  94.634361621322128
+    },
+    {
+        "formula":  "=YIELD(DATE(2008,2,15),DATE(2016,11,15),0.0575,95.04287,100,2,0)",
+        "cells":  {
+
+                  },
+        "value":  0.065000006880731431
+    },
+    {
+        "formula":  "=DURATION(DATE(2018,7,1),DATE(2048,1,1),0.08,0.09,2,1)",
+        "cells":  {
+
+                  },
+        "value":  10.919145281591932
+    },
+    {
+        "formula":  "=CUMIPMT(0.09/12,30*12,125000,13,24,0)",
+        "cells":  {
+
+                  },
+        "value":  -11135.232130750841
+    },
+    {
+        "formula":  "=DOLLARDE(1.02,16)",
+        "cells":  {
+
+                  },
+        "value":  1.125
+    },
+    {
+        "formula":  "=DOLLARFR(1.125,16)",
+        "cells":  {
+
+                  },
+        "value":  1.02
+    },
+    {
+        "formula":  "=TBILLPRICE(DATE(2008,3,31),DATE(2008,6,1),0.09)",
+        "cells":  {
+
+                  },
+        "value":  98.45
+    },
+    {
+        "formula":  "=TBILLYIELD(DATE(2008,3,31),DATE(2008,6,1),98.45)",
+        "cells":  {
+
+                  },
+        "value":  0.09141696292534264
+    },
+    {
+        "formula":  "=NETWORKDAYS.INTL(DATE(2024,1,1),DATE(2024,1,31),7)",
+        "cells":  {
+
+                  },
+        "value":  23
+    },
+    {
+        "formula":  "=WORKDAY.INTL(DATE(2024,1,1),10,7)",
+        "cells":  {
+
+                  },
+        "value":  45306
+    },
+    {
+        "formula":  "=YEARFRAC(DATE(2024,1,1),DATE(2024,7,1),1)",
+        "cells":  {
+
+                  },
+        "value":  0.49726775956284153
+    },
+    {
+        "formula":  "=DAYS360(DATE(2024,1,1),DATE(2024,7,1))",
+        "cells":  {
+
+                  },
+        "value":  180
+    },
+    {
+        "formula":  "=TIMEVALUE(\"14:30:00\")",
+        "cells":  {
+
+                  },
+        "value":  0.60416666666666663
+    },
+    {
+        "formula":  "=MDETERM(A1:B2)",
+        "cells":  {
+                      "A1":  1,
+                      "A2":  2,
+                      "B1":  3,
+                      "B2":  4
+                  },
+        "value":  -2
+    },
+    {
+        "formula":  "=INDEX(MINVERSE(A1:B2),1,1)",
+        "cells":  {
+                      "A1":  1,
+                      "A2":  2,
+                      "B1":  3,
+                      "B2":  4
+                  },
+        "value":  -2
+    },
+    {
+        "formula":  "=SUMIFS(B1:B3,A1:A3,\"\u003e1\",A1:A3,\"\u003c3\")",
+        "cells":  {
+                      "A1":  1,
+                      "A2":  2,
+                      "A3":  3,
+                      "B1":  10,
+                      "B2":  20,
+                      "B3":  30
+                  },
+        "value":  20
+    },
+    {
+        "formula":  "=AVERAGEIFS(B1:B3,A1:A3,\"\u003e1\")",
+        "cells":  {
+                      "A1":  1,
+                      "A2":  2,
+                      "A3":  3,
+                      "B1":  10,
+                      "B2":  20,
+                      "B3":  30
+                  },
+        "value":  25
+    },
+    {
+        "formula":  "=MAXIFS(B1:B3,A1:A3,\"\u003e1\")",
+        "cells":  {
+                      "A1":  1,
+                      "A2":  2,
+                      "A3":  3,
+                      "B1":  10,
+                      "B2":  20,
+                      "B3":  30
+                  },
+        "value":  30
+    },
+    {
+        "formula":  "=PROB(A1:A3,B1:B3,2)",
+        "cells":  {
+                      "A1":  1,
+                      "A2":  2,
+                      "A3":  3,
+                      "B1":  0.2,
+                      "B2":  0.3,
+                      "B3":  0.5
+                  },
+        "value":  0.3
+    },
+    {
+        "formula":  "=SLOPE(A1:A3,B1:B3)",
+        "cells":  {
+                      "A1":  1,
+                      "A2":  2,
+                      "A3":  3,
+                      "B1":  3,
+                      "B2":  2,
+                      "B3":  1
+                  },
+        "value":  -1
+    },
+    {
+        "formula":  "=INTERCEPT(A1:A3,B1:B3)",
+        "cells":  {
+                      "A1":  1,
+                      "A2":  2,
+                      "A3":  3,
+                      "B1":  3,
+                      "B2":  2,
+                      "B3":  1
+                  },
+        "value":  4
+    },
+    {
+        "formula":  "=FORECAST.LINEAR(4,A1:A3,B1:B3)",
+        "cells":  {
+                      "A1":  2,
+                      "A2":  4,
+                      "A3":  6,
+                      "B1":  1,
+                      "B2":  2,
+                      "B3":  3
+                  },
+        "value":  8
+    },
+    {
+        "formula":  "=TRIMMEAN(A1:A5,0.4)",
+        "cells":  {
+                      "A1":  1,
+                      "A2":  2,
+                      "A3":  3,
+                      "A4":  4,
+                      "A5":  5
+                  },
+        "value":  3
+    },
+    {
+        "formula":  "=HARMEAN(A1:A3)",
+        "cells":  {
+                      "A1":  1,
+                      "A2":  2,
+                      "A3":  4
+                  },
+        "value":  1.7142857142857142
+    },
+    {
+        "formula":  "=RANK.AVG(2,A1:A3)",
+        "cells":  {
+                      "A1":  1,
+                      "A2":  2,
+                      "A3":  3
+                  },
+        "value":  2
+    },
+    {
+        "formula":  "=PERCENTILE.EXC(A1:A5,0.5)",
+        "cells":  {
+                      "A1":  1,
+                      "A2":  2,
+                      "A3":  3,
+                      "A4":  4,
+                      "A5":  5
+                  },
+        "value":  3
+    },
+    {
+        "formula":  "=T.TEST(A1:A3,B1:B3,2,1)",
+        "cells":  {
+                      "A1":  3,
+                      "A2":  4,
+                      "A3":  5,
+                      "B1":  2,
+                      "B2":  3,
+                      "B3":  4
+                  },
+        "value":  "#DIV/0!"
+    },
+    {
+        "formula":  "=CHISQ.TEST(A1:B2,A1:B2)",
+        "cells":  {
+                      "A1":  58,
+                      "A2":  11,
+                      "B1":  35,
+                      "B2":  25
+                  },
+        "value":  1
+    },
+    {
+        "formula":  "=SERIESSUM(2,1,1,A1:A3)",
+        "cells":  {
+
+                  },
+        "value":  0
+    },
+    {
+        "formula":  "=SERIESSUM(2,1,1,A1:A3)",
+        "cells":  {
+                      "A1":  1,
+                      "A2":  2,
+                      "A3":  3
+                  },
+        "value":  34
+    }
+]

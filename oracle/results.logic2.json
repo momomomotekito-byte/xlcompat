@@ -1,0 +1,86 @@
+﻿[
+    {
+        "formula":  "=AND(TRUE,\"2\")",
+        "cells":  {
+
+                  },
+        "value":  true
+    },
+    {
+        "formula":  "=AND(1,\"2\")",
+        "cells":  {
+
+                  },
+        "value":  true
+    },
+    {
+        "formula":  "=AND(\"2\")",
+        "cells":  {
+
+                  },
+        "value":  "#VALUE!"
+    },
+    {
+        "formula":  "=AND(A1,\"2\")",
+        "cells":  {
+                      "A1":  "x"
+                  },
+        "value":  "#VALUE!"
+    },
+    {
+        "formula":  "=AND(A1,\"2\")",
+        "cells":  {
+                      "A1":  1
+                  },
+        "value":  true
+    },
+    {
+        "formula":  "=AND(\"2\",\"3\")",
+        "cells":  {
+
+                  },
+        "value":  "#VALUE!"
+    },
+    {
+        "formula":  "=AND(\"TRUE\",TRUE)",
+        "cells":  {
+
+                  },
+        "value":  true
+    },
+    {
+        "formula":  "=NOT(\"2\")",
+        "cells":  {
+
+                  },
+        "value":  "#VALUE!"
+    },
+    {
+        "formula":  "=OR(\"2\",FALSE)",
+        "cells":  {
+
+                  },
+        "value":  false
+    },
+    {
+        "formula":  "=OR(\"x\",FALSE)",
+        "cells":  {
+
+                  },
+        "value":  false
+    },
+    {
+        "formula":  "=OR(A1,FALSE)",
+        "cells":  {
+                      "A1":  "x"
+                  },
+        "value":  false
+    },
+    {
+        "formula":  "=AND(TRUE,\"x\")",
+        "cells":  {
+
+                  },
+        "value":  true
+    }
+]

@@ -1,0 +1,12 @@
+[
+  { "cells": { "A1": 1, "A2": 2, "A3": 3 }, "formula": "=LAMBDA(x,x*2)(5)" },
+  { "cells": { "A1": 1, "A2": 2, "A3": 3 }, "formula": "=LAMBDA(x,y,x+y)(1,2)" },
+  { "cells": { "A1": 1, "A2": 2, "A3": 3 }, "formula": "=MAP(A1:A3,LAMBDA(x,x*2))" },
+  { "cells": { "A1": 1, "A2": 2, "A3": 3 }, "formula": "=REDUCE(0,A1:A3,LAMBDA(acc,x,acc+x))" },
+  { "cells": { "A1": 1, "A2": 2, "A3": 3 }, "formula": "=BYROW(A1:A3,LAMBDA(r,SUM(r)))" },
+  { "cells": { "A1": 1, "A2": 2, "A3": 3 }, "formula": "=BYCOL(A1:A3,LAMBDA(c,SUM(c)))" },
+  { "cells": { "A1": 1, "A2": 2, "A3": 3 }, "formula": "=LET(f,LAMBDA(x,x+1),f(10))" },
+  { "cells": { "A1": 1, "A2": 2, "A3": 3 }, "formula": "=SCAN(0,A1:A3,LAMBDA(acc,x,acc+x))" },
+  { "cells": { "A1": 1, "A2": 2, "A3": 3 }, "formula": "=MAKEARRAY(2,3,LAMBDA(r,c,r*c))" },
+  { "cells": { "A1": 1, "A2": 2, "A3": 3 }, "formula": "=LET(x,10,y,x*2,x+y)" }
+]

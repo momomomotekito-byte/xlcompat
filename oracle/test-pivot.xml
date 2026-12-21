@@ -1,0 +1,1 @@
+<pivotTableDefinition xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" dataCaption="Values"><pivotFields count="2"><pivotField axis="axisRow" showAll="1"/><pivotField dataField="1"/></pivotFields><rowFields count="1"><field x="0"/></rowFields><dataFields count="1"><dataField name="Sum of Amount" fld="1" subtotal="sum"/></dataFields></pivotTableDefinition>

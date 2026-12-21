@@ -1,0 +1,409 @@
+﻿[
+    {
+        "formula":  "=SUBTOTAL(9,A1:A3)",
+        "cells":  {
+                      "A1":  1,
+                      "A2":  2,
+                      "A3":  3
+                  },
+        "value":  6
+    },
+    {
+        "formula":  "=SUBTOTAL(1,A1:A3)",
+        "cells":  {
+                      "A1":  1,
+                      "A2":  2,
+                      "A3":  3
+                  },
+        "value":  2
+    },
+    {
+        "formula":  "=AGGREGATE(9,6,A1:A3)",
+        "cells":  {
+                      "A1":  1,
+                      "A2":  2,
+                      "A3":  3
+                  },
+        "value":  6
+    },
+    {
+        "formula":  "=TRIMMEAN(A1:A5,0.4)",
+        "cells":  {
+                      "A1":  1,
+                      "A2":  2,
+                      "A3":  3,
+                      "A4":  4,
+                      "A5":  100
+                  },
+        "value":  3
+    },
+    {
+        "formula":  "=PEARSON(A1:A3,B1:B3)",
+        "cells":  {
+                      "A1":  1,
+                      "A2":  2,
+                      "A3":  3,
+                      "B1":  3,
+                      "B2":  2,
+                      "B3":  1
+                  },
+        "value":  -1
+    },
+    {
+        "formula":  "=STEYX(A1:A3,B1:B3)",
+        "cells":  {
+                      "A1":  1,
+                      "A2":  2,
+                      "A3":  3,
+                      "B1":  3,
+                      "B2":  2,
+                      "B3":  1
+                  },
+        "value":  0
+    },
+    {
+        "formula":  "=Z.TEST(A1:A3,2)",
+        "cells":  {
+                      "A1":  1,
+                      "A2":  2,
+                      "A3":  3
+                  },
+        "value":  0.5
+    },
+    {
+        "formula":  "=RANK.AVG(2,A1:A3)",
+        "cells":  {
+                      "A1":  1,
+                      "A2":  2,
+                      "A3":  3
+                  },
+        "value":  2
+    },
+    {
+        "formula":  "=PERCENTILE.EXC(A1:A5,0.5)",
+        "cells":  {
+                      "A1":  1,
+                      "A2":  2,
+                      "A3":  3,
+                      "A4":  4,
+                      "A5":  5
+                  },
+        "value":  3
+    },
+    {
+        "formula":  "=HARMEAN(A1:A3)",
+        "cells":  {
+                      "A1":  1,
+                      "A2":  2,
+                      "A3":  4
+                  },
+        "value":  1.7142857142857142
+    },
+    {
+        "formula":  "=MDETERM(A1:B2)",
+        "cells":  {
+                      "A1":  1,
+                      "A2":  2,
+                      "B1":  3,
+                      "B2":  4
+                  },
+        "value":  -2
+    },
+    {
+        "formula":  "=MMULT(A1:B2,A1:B2)",
+        "cells":  {
+                      "A1":  1,
+                      "A2":  2,
+                      "B1":  3,
+                      "B2":  4
+                  },
+        "value":  7
+    },
+    {
+        "formula":  "=CONVERT(1,\"mi\",\"km\")",
+        "cells":  {
+
+                  },
+        "value":  1.609344
+    },
+    {
+        "formula":  "=CONVERT(100,\"C\",\"F\")",
+        "cells":  {
+
+                  },
+        "value":  212
+    },
+    {
+        "formula":  "=IMABS(\"3+4i\")",
+        "cells":  {
+
+                  },
+        "value":  5
+    },
+    {
+        "formula":  "=IMPRODUCT(\"1+2i\",\"3+4i\")",
+        "cells":  {
+
+                  },
+        "value":  "-5+10i"
+    },
+    {
+        "formula":  "=CEILING(-2.5,-2)",
+        "cells":  {
+
+                  },
+        "value":  -4
+    },
+    {
+        "formula":  "=FLOOR(-2.5,2)",
+        "cells":  {
+
+                  },
+        "value":  -4
+    },
+    {
+        "formula":  "=MULTINOMIAL(2,3,4)",
+        "cells":  {
+
+                  },
+        "value":  1259.9999999999991
+    },
+    {
+        "formula":  "=COMBINA(4,3)",
+        "cells":  {
+
+                  },
+        "value":  20
+    },
+    {
+        "formula":  "=ROW(A5)",
+        "cells":  {
+
+                  },
+        "value":  5
+    },
+    {
+        "formula":  "=COLUMN(C1)",
+        "cells":  {
+
+                  },
+        "value":  3
+    },
+    {
+        "formula":  "=ADDRESS(2,3)",
+        "cells":  {
+
+                  },
+        "value":  "$C$2"
+    },
+    {
+        "formula":  "=DATEVALUE(\"2024-01-15\")",
+        "cells":  {
+
+                  },
+        "value":  45306
+    },
+    {
+        "formula":  "=SEC(1)",
+        "cells":  {
+
+                  },
+        "value":  1.8508157176809255
+    },
+    {
+        "formula":  "=CSC(1)",
+        "cells":  {
+
+                  },
+        "value":  1.1883951057781212
+    },
+    {
+        "formula":  "=COT(1)",
+        "cells":  {
+
+                  },
+        "value":  0.64209261593433065
+    },
+    {
+        "formula":  "=ASINH(1)",
+        "cells":  {
+
+                  },
+        "value":  0.88137358701954294
+    },
+    {
+        "formula":  "=ERF(1)",
+        "cells":  {
+
+                  },
+        "value":  0.84270079294971489
+    },
+    {
+        "formula":  "=BESSELJ(2,1)",
+        "cells":  {
+
+                  },
+        "value":  0.57672480789629377
+    },
+    {
+        "formula":  "=F.DIST.RT(3.325834,5,10)",
+        "cells":  {
+
+                  },
+        "value":  0.050000021527473751
+    },
+    {
+        "formula":  "=T.DIST.RT(2,10)",
+        "cells":  {
+
+                  },
+        "value":  0.0366940173853702
+    },
+    {
+        "formula":  "=GAMMALN.PRECISE(5)",
+        "cells":  {
+
+                  },
+        "value":  3.1780538303479458
+    },
+    {
+        "formula":  "=MIRR(A1:A3,0.1,0.12)",
+        "cells":  {
+                      "A1":  -100,
+                      "A2":  50,
+                      "A3":  80
+                  },
+        "value":  0.16619037896906019
+    },
+    {
+        "formula":  "=SYD(1000,100,5,2)",
+        "cells":  {
+
+                  },
+        "value":  240
+    },
+    {
+        "formula":  "=BITLSHIFT(4,2)",
+        "cells":  {
+
+                  },
+        "value":  16
+    },
+    {
+        "formula":  "=UNICHAR(12354)",
+        "cells":  {
+
+                  },
+        "value":  "あ"
+    },
+    {
+        "formula":  "=UNICODE(\"あ\")",
+        "cells":  {
+
+                  },
+        "value":  12354
+    },
+    {
+        "formula":  "=PROPER(\"2-way\")",
+        "cells":  {
+
+                  },
+        "value":  "2-Way"
+    },
+    {
+        "formula":  "=TEXTJOIN(\"-\",TRUE,A1:A3)",
+        "cells":  {
+                      "A1":  "a",
+                      "A2":  "b",
+                      "A3":  "c"
+                  },
+        "value":  "a-b-c"
+    },
+    {
+        "formula":  "=REPLACE(\"abcdef\",2,3,\"XY\")",
+        "cells":  {
+
+                  },
+        "value":  "aXYef"
+    },
+    {
+        "formula":  "=SUBSTITUTE(\"a-b-c\",\"-\",\"+\",2)",
+        "cells":  {
+
+                  },
+        "value":  "a-b+c"
+    },
+    {
+        "formula":  "=REPT(\"ab\",3)",
+        "cells":  {
+
+                  },
+        "value":  "ababab"
+    },
+    {
+        "formula":  "=FIND(\"b\",\"abc\")",
+        "cells":  {
+
+                  },
+        "value":  2
+    },
+    {
+        "formula":  "=SEARCH(\"B\",\"abc\")",
+        "cells":  {
+
+                  },
+        "value":  2
+    },
+    {
+        "formula":  "=VALUE(\"1,234\")",
+        "cells":  {
+
+                  },
+        "value":  1234
+    },
+    {
+        "formula":  "=FIXED(1234.567,1)",
+        "cells":  {
+
+                  },
+        "value":  "1,234.6"
+    },
+    {
+        "formula":  "=DOLLAR(1234.567,2)",
+        "cells":  {
+
+                  },
+        "value":  "¥1,234.57"
+    },
+    {
+        "formula":  "=NUMBERVALUE(\"1.234,5\",\",\",\".\")",
+        "cells":  {
+
+                  },
+        "value":  1234.5
+    },
+    {
+        "formula":  "=TEXTBEFORE(\"a-b-c\",\"-\",-1)",
+        "cells":  {
+
+                  },
+        "value":  "a-b"
+    },
+    {
+        "formula":  "=EXPAND(A1:A2,3,2,0)",
+        "cells":  {
+                      "A1":  1,
+                      "A2":  2
+                  },
+        "value":  1
+    },
+    {
+        "formula":  "=CHOOSEROWS(A1:A3,2)",
+        "cells":  {
+                      "A1":  1,
+                      "A2":  2,
+                      "A3":  3
+                  },
+        "value":  2
+    }
+]

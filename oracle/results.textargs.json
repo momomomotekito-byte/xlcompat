@@ -1,0 +1,142 @@
+﻿[
+    {
+        "formula":  "=SUM(\"x\",1)",
+        "cells":  {
+
+                  },
+        "value":  "#VALUE!"
+    },
+    {
+        "formula":  "=SUM(\"2\",1)",
+        "cells":  {
+
+                  },
+        "value":  3
+    },
+    {
+        "formula":  "=AVERAGE(\"x\",1)",
+        "cells":  {
+
+                  },
+        "value":  "#VALUE!"
+    },
+    {
+        "formula":  "=AVERAGE(\"2\",4)",
+        "cells":  {
+
+                  },
+        "value":  3
+    },
+    {
+        "formula":  "=AVERAGE(A1,\"z\")",
+        "cells":  {
+                      "A1":  10
+                  },
+        "value":  "#VALUE!"
+    },
+    {
+        "formula":  "=AVERAGE(A1,2)",
+        "cells":  {
+                      "A1":  "x"
+                  },
+        "value":  2
+    },
+    {
+        "formula":  "=MIN(\"x\",1)",
+        "cells":  {
+
+                  },
+        "value":  "#VALUE!"
+    },
+    {
+        "formula":  "=MAX(\"x\",1)",
+        "cells":  {
+
+                  },
+        "value":  "#VALUE!"
+    },
+    {
+        "formula":  "=MAX(A1,-2.5)",
+        "cells":  {
+                      "A1":  "x"
+                  },
+        "value":  -2.5
+    },
+    {
+        "formula":  "=MIN(A1,5)",
+        "cells":  {
+                      "A1":  "x"
+                  },
+        "value":  5
+    },
+    {
+        "formula":  "=AND(\"x\",TRUE)",
+        "cells":  {
+
+                  },
+        "value":  true
+    },
+    {
+        "formula":  "=AND(A1,\"2\")",
+        "cells":  {
+                      "A1":  "x"
+                  },
+        "value":  "#VALUE!"
+    },
+    {
+        "formula":  "=AND(A1,TRUE)",
+        "cells":  {
+                      "A1":  "x"
+                  },
+        "value":  true
+    },
+    {
+        "formula":  "=OR(\"x\",0.1)",
+        "cells":  {
+
+                  },
+        "value":  true
+    },
+    {
+        "formula":  "=OR(\"a b\",0.1)",
+        "cells":  {
+
+                  },
+        "value":  true
+    },
+    {
+        "formula":  "=NOT(\"x\")",
+        "cells":  {
+
+                  },
+        "value":  "#VALUE!"
+    },
+    {
+        "formula":  "=NOT(A1)",
+        "cells":  {
+                      "A1":  "x"
+                  },
+        "value":  "#VALUE!"
+    },
+    {
+        "formula":  "=PRODUCT(\"x\",2)",
+        "cells":  {
+
+                  },
+        "value":  "#VALUE!"
+    },
+    {
+        "formula":  "=COUNTA(\"x\",1)",
+        "cells":  {
+
+                  },
+        "value":  2
+    },
+    {
+        "formula":  "=SUM(A1,1)",
+        "cells":  {
+                      "A1":  "x"
+                  },
+        "value":  1
+    }
+]

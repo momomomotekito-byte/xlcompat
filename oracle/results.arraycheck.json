@@ -1,0 +1,65 @@
+﻿[
+    {
+        "formula":  "=DROP(A1:A3,1)",
+        "cells":  {
+                      "A1":  1,
+                      "A2":  2,
+                      "A3":  3
+                  },
+        "value":  "#VALUE!"
+    },
+    {
+        "formula":  "=TRANSPOSE(A1:A3)",
+        "cells":  {
+                      "A1":  1,
+                      "A2":  2,
+                      "A3":  3
+                  },
+        "value":  1
+    },
+    {
+        "formula":  "=TAKE(A1:A3,2)",
+        "cells":  {
+                      "A1":  1,
+                      "A2":  2,
+                      "A3":  3
+                  },
+        "value":  1
+    },
+    {
+        "formula":  "=SEQUENCE(2)",
+        "cells":  {
+                      "A1":  1,
+                      "A2":  2,
+                      "A3":  3
+                  },
+        "value":  1
+    },
+    {
+        "formula":  "=INDEX(DROP(A1:A3,1),1)",
+        "cells":  {
+                      "A1":  1,
+                      "A2":  2,
+                      "A3":  3
+                  },
+        "value":  2
+    },
+    {
+        "formula":  "=SUM(DROP(A1:A3,1))",
+        "cells":  {
+                      "A1":  1,
+                      "A2":  2,
+                      "A3":  3
+                  },
+        "value":  5
+    },
+    {
+        "formula":  "=SUM(TRANSPOSE(A1:A3))",
+        "cells":  {
+                      "A1":  1,
+                      "A2":  2,
+                      "A3":  3
+                  },
+        "value":  1
+    }
+]

@@ -1,0 +1,9 @@
+node_modules/
+*.log
+
+# build artifacts
+bindings/rust/target/
+bindings/dotnet/**/bin/
+bindings/dotnet/**/obj/
+bindings/java/out/
+out/

@@ -1,0 +1,285 @@
+﻿[
+    {
+        "formula":  "=XLOOKUP(2,A1:A3,B1:B3)",
+        "cells":  {
+                      "A1":  1,
+                      "A2":  2,
+                      "A3":  3,
+                      "B1":  10,
+                      "B2":  20,
+                      "B3":  30
+                  },
+        "value":  20
+    },
+    {
+        "formula":  "=XLOOKUP(99,A1:A3,B1:B3,\"none\")",
+        "cells":  {
+                      "A1":  1,
+                      "A2":  2,
+                      "A3":  3,
+                      "B1":  10,
+                      "B2":  20,
+                      "B3":  30
+                  },
+        "value":  "none"
+    },
+    {
+        "formula":  "=XMATCH(2,A1:A3)",
+        "cells":  {
+                      "A1":  1,
+                      "A2":  2,
+                      "A3":  3,
+                      "B1":  10,
+                      "B2":  20,
+                      "B3":  30
+                  },
+        "value":  2
+    },
+    {
+        "formula":  "=SUMIF(A1:A3,\"\u003e1\",B1:B3)",
+        "cells":  {
+                      "A1":  1,
+                      "A2":  2,
+                      "A3":  3,
+                      "B1":  10,
+                      "B2":  20,
+                      "B3":  30
+                  },
+        "value":  50
+    },
+    {
+        "formula":  "=SUMIFS(B1:B3,A1:A3,\"\u003e1\")",
+        "cells":  {
+                      "A1":  1,
+                      "A2":  2,
+                      "A3":  3,
+                      "B1":  10,
+                      "B2":  20,
+                      "B3":  30
+                  },
+        "value":  50
+    },
+    {
+        "formula":  "=COUNTIFS(A1:A3,\"\u003e=2\")",
+        "cells":  {
+                      "A1":  1,
+                      "A2":  2,
+                      "A3":  3
+                  },
+        "value":  2
+    },
+    {
+        "formula":  "=EDATE(DATE(2024,1,31),1)",
+        "cells":  {
+
+                  },
+        "value":  45351
+    },
+    {
+        "formula":  "=EOMONTH(DATE(2024,1,15),1)",
+        "cells":  {
+
+                  },
+        "value":  45351
+    },
+    {
+        "formula":  "=NETWORKDAYS(DATE(2024,1,1),DATE(2024,1,31))",
+        "cells":  {
+
+                  },
+        "value":  23
+    },
+    {
+        "formula":  "=WORKDAY(DATE(2024,1,1),10)",
+        "cells":  {
+
+                  },
+        "value":  45306
+    },
+    {
+        "formula":  "=TEXTBEFORE(\"a-b-c\",\"-\",2)",
+        "cells":  {
+
+                  },
+        "value":  "a-b"
+    },
+    {
+        "formula":  "=TEXTAFTER(\"a-b-c\",\"-\",2)",
+        "cells":  {
+
+                  },
+        "value":  "c"
+    },
+    {
+        "formula":  "=MEDIAN(A1:A3)",
+        "cells":  {
+                      "A1":  1,
+                      "A2":  2,
+                      "A3":  3
+                  },
+        "value":  2
+    },
+    {
+        "formula":  "=STDEV.S(A1:A3)",
+        "cells":  {
+                      "A1":  1,
+                      "A2":  2,
+                      "A3":  3
+                  },
+        "value":  1
+    },
+    {
+        "formula":  "=LARGE(A1:A3,2)",
+        "cells":  {
+                      "A1":  1,
+                      "A2":  2,
+                      "A3":  3
+                  },
+        "value":  2
+    },
+    {
+        "formula":  "=CORREL(A1:A3,B1:B3)",
+        "cells":  {
+                      "A1":  1,
+                      "A2":  2,
+                      "A3":  3,
+                      "B1":  3,
+                      "B2":  2,
+                      "B3":  1
+                  },
+        "value":  -1
+    },
+    {
+        "formula":  "=NORM.S.DIST(1.96,TRUE)",
+        "cells":  {
+
+                  },
+        "value":  0.97500210485177952
+    },
+    {
+        "formula":  "=NORM.INV(0.975,0,1)",
+        "cells":  {
+
+                  },
+        "value":  1.9599639845400536
+    },
+    {
+        "formula":  "=T.DIST(2,10,TRUE)",
+        "cells":  {
+
+                  },
+        "value":  0.96330598261462974
+    },
+    {
+        "formula":  "=BETA.DIST(0.5,2,3,TRUE)",
+        "cells":  {
+
+                  },
+        "value":  0.6875
+    },
+    {
+        "formula":  "=PROPER(\"hello world\")",
+        "cells":  {
+
+                  },
+        "value":  "Hello World"
+    },
+    {
+        "formula":  "=ASC(\"ＡＢＣ１２３\")",
+        "cells":  {
+
+                  },
+        "value":  "ABC123"
+    },
+    {
+        "formula":  "=JIS(\"ABC123\")",
+        "cells":  {
+
+                  },
+        "value":  "#NAME?"
+    },
+    {
+        "formula":  "=LET(x,5,x*2)",
+        "cells":  {
+
+                  },
+        "value":  10
+    },
+    {
+        "formula":  "=LAMBDA(x,x+1)(5)",
+        "cells":  {
+
+                  },
+        "value":  6
+    },
+    {
+        "formula":  "=SWITCH(2,1,\"a\",2,\"b\")",
+        "cells":  {
+
+                  },
+        "value":  "b"
+    },
+    {
+        "formula":  "=IFS(A1\u003e10,\"big\",A1\u003e0,\"pos\",TRUE,\"other\")",
+        "cells":  {
+                      "A1":  5
+                  },
+        "value":  "pos"
+    },
+    {
+        "formula":  "=CONVERT(1,\"km\",\"m\")",
+        "cells":  {
+
+                  },
+        "value":  1000
+    },
+    {
+        "formula":  "=COMPLEX(3,4)",
+        "cells":  {
+
+                  },
+        "value":  "3+4i"
+    },
+    {
+        "formula":  "=IMSUM(\"3+4i\",\"1-2i\")",
+        "cells":  {
+
+                  },
+        "value":  "4+2i"
+    },
+    {
+        "formula":  "=BASE(255,16)",
+        "cells":  {
+
+                  },
+        "value":  "FF"
+    },
+    {
+        "formula":  "=DECIMAL(\"FF\",16)",
+        "cells":  {
+
+                  },
+        "value":  255
+    },
+    {
+        "formula":  "=BITAND(13,7)",
+        "cells":  {
+
+                  },
+        "value":  5
+    },
+    {
+        "formula":  "=ARABIC(\"MCMXCIV\")",
+        "cells":  {
+
+                  },
+        "value":  1994
+    },
+    {
+        "formula":  "=ROMAN(1994)",
+        "cells":  {
+
+                  },
+        "value":  "MCMXCIV"
+    }
+]

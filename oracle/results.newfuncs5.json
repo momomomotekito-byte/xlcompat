@@ -1,0 +1,313 @@
+﻿[
+    {
+        "formula":  "=INDEX(MUNIT(2),2,2)",
+        "cells":  {
+                      "A1":  1,
+                      "A2":  2,
+                      "B1":  3,
+                      "B2":  4
+                  },
+        "value":  1
+    },
+    {
+        "formula":  "=BITOR(5,3)",
+        "cells":  {
+
+                  },
+        "value":  7
+    },
+    {
+        "formula":  "=BITXOR(5,3)",
+        "cells":  {
+
+                  },
+        "value":  6
+    },
+    {
+        "formula":  "=IMSUB(\"3+4i\",\"1-2i\")",
+        "cells":  {
+
+                  },
+        "value":  "2+6i"
+    },
+    {
+        "formula":  "=IMDIV(\"1+2i\",\"3+4i\")",
+        "cells":  {
+
+                  },
+        "value":  "0.44+0.08i"
+    },
+    {
+        "formula":  "=IMARGUMENT(\"3+4i\")",
+        "cells":  {
+
+                  },
+        "value":  0.92729521800161219
+    },
+    {
+        "formula":  "=IMPOWER(\"1+i\",2)",
+        "cells":  {
+
+                  },
+        "value":  "1.22514845490862E-16+2i"
+    },
+    {
+        "formula":  "=IMSQRT(\"-1\")",
+        "cells":  {
+
+                  },
+        "value":  "6.1257422745431E-17+i"
+    },
+    {
+        "formula":  "=IMEXP(\"1+i\")",
+        "cells":  {
+
+                  },
+        "value":  "1.46869393991589+2.28735528717884i"
+    },
+    {
+        "formula":  "=IMLN(\"1+i\")",
+        "cells":  {
+
+                  },
+        "value":  "0.346573590279973+0.785398163397448i"
+    },
+    {
+        "formula":  "=IMSIN(\"1+i\")",
+        "cells":  {
+
+                  },
+        "value":  "1.29845758141598+0.634963914784736i"
+    },
+    {
+        "formula":  "=ROMAN(49)",
+        "cells":  {
+
+                  },
+        "value":  "XLIX"
+    },
+    {
+        "formula":  "=ARABIC(\"XLIX\")",
+        "cells":  {
+
+                  },
+        "value":  49
+    },
+    {
+        "formula":  "=BASE(100,2)",
+        "cells":  {
+
+                  },
+        "value":  "1100100"
+    },
+    {
+        "formula":  "=DECIMAL(\"1100100\",2)",
+        "cells":  {
+
+                  },
+        "value":  100
+    },
+    {
+        "formula":  "=QUOTIENT(10,3)",
+        "cells":  {
+
+                  },
+        "value":  3
+    },
+    {
+        "formula":  "=MROUND(10,3)",
+        "cells":  {
+
+                  },
+        "value":  9
+    },
+    {
+        "formula":  "=GCD(24,36)",
+        "cells":  {
+
+                  },
+        "value":  12
+    },
+    {
+        "formula":  "=LCM(4,6)",
+        "cells":  {
+
+                  },
+        "value":  12
+    },
+    {
+        "formula":  "=FACT(6)",
+        "cells":  {
+
+                  },
+        "value":  720
+    },
+    {
+        "formula":  "=COMBIN(6,2)",
+        "cells":  {
+
+                  },
+        "value":  15
+    },
+    {
+        "formula":  "=PERMUT(6,2)",
+        "cells":  {
+
+                  },
+        "value":  30
+    },
+    {
+        "formula":  "=CEILING.MATH(-4.3,2,2)",
+        "cells":  {
+
+                  },
+        "value":  -6
+    },
+    {
+        "formula":  "=SQRTPI(4)",
+        "cells":  {
+
+                  },
+        "value":  3.5449077018110318
+    },
+    {
+        "formula":  "=FILTERXML(\"\u003ca\u003e\u003cb\u003e1\u003c/b\u003e\u003cb\u003e2\u003c/b\u003e\u003c/a\u003e\",\"//b\")",
+        "cells":  {
+
+                  },
+        "value":  1
+    },
+    {
+        "formula":  "=ENCODEURL(\"a b\u0026c\")",
+        "cells":  {
+
+                  },
+        "value":  "a%20b%26c"
+    },
+    {
+        "formula":  "=REGEXTEST(\"abc123\",\"\\d+\")",
+        "cells":  {
+
+                  },
+        "value":  "#NAME?"
+    },
+    {
+        "formula":  "=REGEXEXTRACT(\"abc123\",\"(\\d+)\",1)",
+        "cells":  {
+
+                  },
+        "value":  "#NAME?"
+    },
+    {
+        "formula":  "=REGEXREPLACE(\"abc123\",\"\\d+\",\"#\")",
+        "cells":  {
+
+                  },
+        "value":  "#NAME?"
+    },
+    {
+        "formula":  "=TEXTBEFORE(\"a-b-c\",\"-\",-1)",
+        "cells":  {
+
+                  },
+        "value":  "a-b"
+    },
+    {
+        "formula":  "=NUMBERSTRING(123,1)",
+        "cells":  {
+
+                  },
+        "value":  "百二十三"
+    },
+    {
+        "formula":  "=YEN(1234.5,1)",
+        "cells":  {
+
+                  },
+        "value":  "#NAME?"
+    },
+    {
+        "formula":  "=WORKDAY.INTL(DATE(2024,1,1),10,\"0000011\")",
+        "cells":  {
+
+                  },
+        "value":  45306
+    },
+    {
+        "formula":  "=NETWORKDAYS.INTL(DATE(2024,1,1),DATE(2024,1,31),\"0000011\")",
+        "cells":  {
+
+                  },
+        "value":  23
+    },
+    {
+        "formula":  "=ISOWEEKNUM(DATE(2024,1,15))",
+        "cells":  {
+
+                  },
+        "value":  3
+    },
+    {
+        "formula":  "=TIME(25,0,0)",
+        "cells":  {
+
+                  },
+        "value":  0.041666666666666741
+    },
+    {
+        "formula":  "=SECOND(0.5)",
+        "cells":  {
+
+                  },
+        "value":  0
+    },
+    {
+        "formula":  "=HYPGEOM.DIST(1,4,8,20,FALSE)",
+        "cells":  {
+
+                  },
+        "value":  0.36326109391124861
+    },
+    {
+        "formula":  "=BINOM.DIST(3,10,0.5,TRUE)",
+        "cells":  {
+
+                  },
+        "value":  0.17187500000000006
+    },
+    {
+        "formula":  "=POISSON.DIST(2,3,TRUE)",
+        "cells":  {
+
+                  },
+        "value":  0.42319008112684342
+    },
+    {
+        "formula":  "=EXPON.DIST(2,0.5,TRUE)",
+        "cells":  {
+
+                  },
+        "value":  0.63212055882855767
+    },
+    {
+        "formula":  "=FISHER(0.5)",
+        "cells":  {
+
+                  },
+        "value":  0.54930614433405489
+    },
+    {
+        "formula":  "=FISHERINV(0.5)",
+        "cells":  {
+
+                  },
+        "value":  0.46211715726000974
+    },
+    {
+        "formula":  "=GAMMA(5)",
+        "cells":  {
+
+                  },
+        "value":  24
+    }
+]

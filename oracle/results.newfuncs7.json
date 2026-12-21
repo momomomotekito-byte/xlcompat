@@ -1,0 +1,257 @@
+﻿[
+    {
+        "formula":  "=MDETERM(A1:B2)",
+        "cells":  {
+                      "A1":  1,
+                      "A2":  2,
+                      "B1":  3,
+                      "B2":  4
+                  },
+        "value":  -2
+    },
+    {
+        "formula":  "=INDEX(MINVERSE(A1:B2),1,1)",
+        "cells":  {
+                      "A1":  1,
+                      "A2":  2,
+                      "B1":  3,
+                      "B2":  4
+                  },
+        "value":  -2
+    },
+    {
+        "formula":  "=INDEX(MMULT(A1:B2,A1:B2),2,2)",
+        "cells":  {
+                      "A1":  1,
+                      "A2":  2,
+                      "B1":  3,
+                      "B2":  4
+                  },
+        "value":  22
+    },
+    {
+        "formula":  "=INDEX(MUNIT(3),2,2)",
+        "cells":  {
+
+                  },
+        "value":  1
+    },
+    {
+        "formula":  "=BETA.INV(0.5,2,3)",
+        "cells":  {
+
+                  },
+        "value":  0.38572756813238951
+    },
+    {
+        "formula":  "=CHISQ.INV(0.05,10)",
+        "cells":  {
+
+                  },
+        "value":  3.9402991361190596
+    },
+    {
+        "formula":  "=F.INV(0.95,5,10)",
+        "cells":  {
+
+                  },
+        "value":  3.3258345304130126
+    },
+    {
+        "formula":  "=T.INV(0.975,10)",
+        "cells":  {
+
+                  },
+        "value":  2.2281388519862744
+    },
+    {
+        "formula":  "=GAMMA.INV(0.5,3,1)",
+        "cells":  {
+
+                  },
+        "value":  2.6740603137235608
+    },
+    {
+        "formula":  "=LOGNORM.INV(0.5,0,1)",
+        "cells":  {
+
+                  },
+        "value":  1
+    },
+    {
+        "formula":  "=CONFIDENCE.T(0.05,2,100)",
+        "cells":  {
+
+                  },
+        "value":  0.39684339031728333
+    },
+    {
+        "formula":  "=FORECAST.ETS(5.5,A1:A4,B1:B4)",
+        "cells":  {
+                      "A1":  10,
+                      "A2":  20,
+                      "A3":  30,
+                      "A4":  40,
+                      "B1":  1,
+                      "B2":  2,
+                      "B3":  3,
+                      "B4":  4
+                  },
+        "value":  55
+    },
+    {
+        "formula":  "=ROW(A1)",
+        "cells":  {
+
+                  },
+        "value":  1
+    },
+    {
+        "formula":  "=COLUMN(C3)",
+        "cells":  {
+
+                  },
+        "value":  3
+    },
+    {
+        "formula":  "=ADDRESS(3,2,4)",
+        "cells":  {
+
+                  },
+        "value":  "B3"
+    },
+    {
+        "formula":  "=CELL(\"row\",A5:B6)",
+        "cells":  {
+                      "A5":  9,
+                      "B6":  8
+                  },
+        "value":  5
+    },
+    {
+        "formula":  "=CONVERT(1,\"day\",\"hr\")",
+        "cells":  {
+
+                  },
+        "value":  24
+    },
+    {
+        "formula":  "=CONVERT(1,\"lbm\",\"kg\")",
+        "cells":  {
+
+                  },
+        "value":  0.45359237
+    },
+    {
+        "formula":  "=DELTA(1,1)",
+        "cells":  {
+
+                  },
+        "value":  1
+    },
+    {
+        "formula":  "=GESTEP(5,4)",
+        "cells":  {
+
+                  },
+        "value":  1
+    },
+    {
+        "formula":  "=DEC2BIN(-5)",
+        "cells":  {
+
+                  },
+        "value":  "1111111011"
+    },
+    {
+        "formula":  "=HEX2DEC(\"FFFFFFFFFF\")",
+        "cells":  {
+
+                  },
+        "value":  -1
+    },
+    {
+        "formula":  "=OCT2HEX(777)",
+        "cells":  {
+
+                  },
+        "value":  "1FF"
+    },
+    {
+        "formula":  "=BIN2DEC(\"1111111111\")",
+        "cells":  {
+
+                  },
+        "value":  -1
+    },
+    {
+        "formula":  "=IMREAL(\"3+4i\")",
+        "cells":  {
+
+                  },
+        "value":  3
+    },
+    {
+        "formula":  "=IMAGINARY(\"3+4i\")",
+        "cells":  {
+
+                  },
+        "value":  4
+    },
+    {
+        "formula":  "=IMCONJUGATE(\"3+4i\")",
+        "cells":  {
+
+                  },
+        "value":  "3-4i"
+    },
+    {
+        "formula":  "=IMLOG10(\"100\")",
+        "cells":  {
+
+                  },
+        "value":  "2"
+    },
+    {
+        "formula":  "=IMSQRT(\"4\")",
+        "cells":  {
+
+                  },
+        "value":  "2"
+    },
+    {
+        "formula":  "=COMPLEX(0,1)",
+        "cells":  {
+
+                  },
+        "value":  "i"
+    },
+    {
+        "formula":  "=GCD(0,5)",
+        "cells":  {
+
+                  },
+        "value":  5
+    },
+    {
+        "formula":  "=LCM(0,5)",
+        "cells":  {
+
+                  },
+        "value":  0
+    },
+    {
+        "formula":  "=FACTDOUBLE(6)",
+        "cells":  {
+
+                  },
+        "value":  48
+    },
+    {
+        "formula":  "=COMBIN(0,0)",
+        "cells":  {
+
+                  },
+        "value":  1
+    }
+]

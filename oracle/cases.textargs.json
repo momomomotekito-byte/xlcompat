@@ -1,0 +1,22 @@
+[
+  { "cells": {}, "formula": "=SUM(\"x\",1)" },
+  { "cells": {}, "formula": "=SUM(\"2\",1)" },
+  { "cells": {}, "formula": "=AVERAGE(\"x\",1)" },
+  { "cells": {}, "formula": "=AVERAGE(\"2\",4)" },
+  { "cells": { "A1": 10 }, "formula": "=AVERAGE(A1,\"z\")" },
+  { "cells": { "A1": "x" }, "formula": "=AVERAGE(A1,2)" },
+  { "cells": {}, "formula": "=MIN(\"x\",1)" },
+  { "cells": {}, "formula": "=MAX(\"x\",1)" },
+  { "cells": { "A1": "x" }, "formula": "=MAX(A1,-2.5)" },
+  { "cells": { "A1": "x" }, "formula": "=MIN(A1,5)" },
+  { "cells": {}, "formula": "=AND(\"x\",TRUE)" },
+  { "cells": { "A1": "x" }, "formula": "=AND(A1,\"2\")" },
+  { "cells": { "A1": "x" }, "formula": "=AND(A1,TRUE)" },
+  { "cells": {}, "formula": "=OR(\"x\",0.1)" },
+  { "cells": {}, "formula": "=OR(\"a b\",0.1)" },
+  { "cells": {}, "formula": "=NOT(\"x\")" },
+  { "cells": { "A1": "x" }, "formula": "=NOT(A1)" },
+  { "cells": {}, "formula": "=PRODUCT(\"x\",2)" },
+  { "cells": {}, "formula": "=COUNTA(\"x\",1)" },
+  { "cells": { "A1": "x" }, "formula": "=SUM(A1,1)" }
+]

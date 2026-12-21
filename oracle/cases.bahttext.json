@@ -1,0 +1,9 @@
+[
+  { "cells": {}, "formula": "=BAHTTEXT(123)" },
+  { "cells": {}, "formula": "=BAHTTEXT(0)" },
+  { "cells": {}, "formula": "=BAHTTEXT(21)" },
+  { "cells": {}, "formula": "=BAHTTEXT(1000001)" },
+  { "cells": {}, "formula": "=BAHTTEXT(11)" },
+  { "cells": {}, "formula": "=BAHTTEXT(100)" },
+  { "cells": {}, "formula": "=BAHTTEXT(1000000)" }
+]

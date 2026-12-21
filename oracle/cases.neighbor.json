@@ -1,0 +1,14 @@
+[
+  { "cells": { "A1": 5, "A3": 5 }, "formula": "=MATCH(3,A1:A3,1)" },
+  { "cells": { "A1": 1, "A3": 5 }, "formula": "=MATCH(3,A1:A3,1)" },
+  { "cells": { "A1": 5, "A3": 1 }, "formula": "=MATCH(3,A1:A3,1)" },
+  { "cells": { "A1": 5, "A3": 5 }, "formula": "=MATCH(7,A1:A3,1)" },
+  { "cells": { "A1": 1, "A3": 5 }, "formula": "=MATCH(7,A1:A3,1)" },
+  { "cells": { "A1": 5, "A3": 1 }, "formula": "=MATCH(7,A1:A3,1)" },
+  { "cells": { "A1": 5, "A3": 5 }, "formula": "=MATCH(3,A1:A3,-1)" },
+  { "cells": { "A1": 1, "A3": 5 }, "formula": "=MATCH(3,A1:A3,-1)" },
+  { "cells": { "A1": 5, "A3": 1 }, "formula": "=MATCH(3,A1:A3,-1)" },
+  { "cells": { "A1": 5, "A3": 5 }, "formula": "=MATCH(7,A1:A3,-1)" },
+  { "cells": { "A1": 5, "A2": 5, "A3": 5 }, "formula": "=MATCH(5,A1:A3,1)" },
+  { "cells": { "A1": 1, "A2": 5, "A3": 9 }, "formula": "=MATCH(5,A1:A3,1)" }
+]

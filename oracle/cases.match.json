@@ -1,0 +1,1814 @@
+[
+  {
+    "cells": {
+      "A1": 1,
+      "A2": 2,
+      "A3": 3
+    },
+    "formula": "=MATCH(2.5,A1:A3,1)"
+  },
+  {
+    "cells": {
+      "A1": 1,
+      "A2": 2,
+      "A3": 3
+    },
+    "formula": "=MATCH(2.5,A1:A3,0)"
+  },
+  {
+    "cells": {
+      "A1": 1,
+      "A2": 2,
+      "A3": 3
+    },
+    "formula": "=MATCH(2.5,A1:A3,-1)"
+  },
+  {
+    "cells": {
+      "A1": 1,
+      "A2": 2,
+      "A3": 3
+    },
+    "formula": "=MATCH(0,A1:A3,1)"
+  },
+  {
+    "cells": {
+      "A1": 1,
+      "A2": 2,
+      "A3": 3
+    },
+    "formula": "=MATCH(0,A1:A3,0)"
+  },
+  {
+    "cells": {
+      "A1": 1,
+      "A2": 2,
+      "A3": 3
+    },
+    "formula": "=MATCH(0,A1:A3,-1)"
+  },
+  {
+    "cells": {
+      "A1": 1,
+      "A2": 2,
+      "A3": 3
+    },
+    "formula": "=MATCH(\"y\",A1:A3,1)"
+  },
+  {
+    "cells": {
+      "A1": 1,
+      "A2": 2,
+      "A3": 3
+    },
+    "formula": "=MATCH(\"y\",A1:A3,0)"
+  },
+  {
+    "cells": {
+      "A1": 1,
+      "A2": 2,
+      "A3": 3
+    },
+    "formula": "=MATCH(\"y\",A1:A3,-1)"
+  },
+  {
+    "cells": {
+      "A1": 1,
+      "A2": 2,
+      "A3": 3
+    },
+    "formula": "=MATCH(TRUE,A1:A3,1)"
+  },
+  {
+    "cells": {
+      "A1": 1,
+      "A2": 2,
+      "A3": 3
+    },
+    "formula": "=MATCH(TRUE,A1:A3,0)"
+  },
+  {
+    "cells": {
+      "A1": 1,
+      "A2": 2,
+      "A3": 3
+    },
+    "formula": "=MATCH(TRUE,A1:A3,-1)"
+  },
+  {
+    "cells": {
+      "A1": 1,
+      "A2": 2,
+      "A3": 3
+    },
+    "formula": "=MATCH(B1,A1:A3,1)"
+  },
+  {
+    "cells": {
+      "A1": 1,
+      "A2": 2,
+      "A3": 3
+    },
+    "formula": "=MATCH(B1,A1:A3,0)"
+  },
+  {
+    "cells": {
+      "A1": 1,
+      "A2": 2,
+      "A3": 3
+    },
+    "formula": "=MATCH(B1,A1:A3,-1)"
+  },
+  {
+    "cells": {
+      "A1": 1,
+      "A2": 2,
+      "A3": 3
+    },
+    "formula": "=MATCH(\"\",A1:A3,1)"
+  },
+  {
+    "cells": {
+      "A1": 1,
+      "A2": 2,
+      "A3": 3
+    },
+    "formula": "=MATCH(\"\",A1:A3,0)"
+  },
+  {
+    "cells": {
+      "A1": 1,
+      "A2": 2,
+      "A3": 3
+    },
+    "formula": "=MATCH(\"\",A1:A3,-1)"
+  },
+  {
+    "cells": {
+      "A1": 3,
+      "A2": 2,
+      "A3": 1
+    },
+    "formula": "=MATCH(2.5,A1:A3,1)"
+  },
+  {
+    "cells": {
+      "A1": 3,
+      "A2": 2,
+      "A3": 1
+    },
+    "formula": "=MATCH(2.5,A1:A3,0)"
+  },
+  {
+    "cells": {
+      "A1": 3,
+      "A2": 2,
+      "A3": 1
+    },
+    "formula": "=MATCH(2.5,A1:A3,-1)"
+  },
+  {
+    "cells": {
+      "A1": 3,
+      "A2": 2,
+      "A3": 1
+    },
+    "formula": "=MATCH(0,A1:A3,1)"
+  },
+  {
+    "cells": {
+      "A1": 3,
+      "A2": 2,
+      "A3": 1
+    },
+    "formula": "=MATCH(0,A1:A3,0)"
+  },
+  {
+    "cells": {
+      "A1": 3,
+      "A2": 2,
+      "A3": 1
+    },
+    "formula": "=MATCH(0,A1:A3,-1)"
+  },
+  {
+    "cells": {
+      "A1": 3,
+      "A2": 2,
+      "A3": 1
+    },
+    "formula": "=MATCH(\"y\",A1:A3,1)"
+  },
+  {
+    "cells": {
+      "A1": 3,
+      "A2": 2,
+      "A3": 1
+    },
+    "formula": "=MATCH(\"y\",A1:A3,0)"
+  },
+  {
+    "cells": {
+      "A1": 3,
+      "A2": 2,
+      "A3": 1
+    },
+    "formula": "=MATCH(\"y\",A1:A3,-1)"
+  },
+  {
+    "cells": {
+      "A1": 3,
+      "A2": 2,
+      "A3": 1
+    },
+    "formula": "=MATCH(TRUE,A1:A3,1)"
+  },
+  {
+    "cells": {
+      "A1": 3,
+      "A2": 2,
+      "A3": 1
+    },
+    "formula": "=MATCH(TRUE,A1:A3,0)"
+  },
+  {
+    "cells": {
+      "A1": 3,
+      "A2": 2,
+      "A3": 1
+    },
+    "formula": "=MATCH(TRUE,A1:A3,-1)"
+  },
+  {
+    "cells": {
+      "A1": 3,
+      "A2": 2,
+      "A3": 1
+    },
+    "formula": "=MATCH(B1,A1:A3,1)"
+  },
+  {
+    "cells": {
+      "A1": 3,
+      "A2": 2,
+      "A3": 1
+    },
+    "formula": "=MATCH(B1,A1:A3,0)"
+  },
+  {
+    "cells": {
+      "A1": 3,
+      "A2": 2,
+      "A3": 1
+    },
+    "formula": "=MATCH(B1,A1:A3,-1)"
+  },
+  {
+    "cells": {
+      "A1": 3,
+      "A2": 2,
+      "A3": 1
+    },
+    "formula": "=MATCH(\"\",A1:A3,1)"
+  },
+  {
+    "cells": {
+      "A1": 3,
+      "A2": 2,
+      "A3": 1
+    },
+    "formula": "=MATCH(\"\",A1:A3,0)"
+  },
+  {
+    "cells": {
+      "A1": 3,
+      "A2": 2,
+      "A3": 1
+    },
+    "formula": "=MATCH(\"\",A1:A3,-1)"
+  },
+  {
+    "cells": {
+      "A1": 1,
+      "A2": "y",
+      "A3": 3
+    },
+    "formula": "=MATCH(2.5,A1:A3,1)"
+  },
+  {
+    "cells": {
+      "A1": 1,
+      "A2": "y",
+      "A3": 3
+    },
+    "formula": "=MATCH(2.5,A1:A3,0)"
+  },
+  {
+    "cells": {
+      "A1": 1,
+      "A2": "y",
+      "A3": 3
+    },
+    "formula": "=MATCH(2.5,A1:A3,-1)"
+  },
+  {
+    "cells": {
+      "A1": 1,
+      "A2": "y",
+      "A3": 3
+    },
+    "formula": "=MATCH(0,A1:A3,1)"
+  },
+  {
+    "cells": {
+      "A1": 1,
+      "A2": "y",
+      "A3": 3
+    },
+    "formula": "=MATCH(0,A1:A3,0)"
+  },
+  {
+    "cells": {
+      "A1": 1,
+      "A2": "y",
+      "A3": 3
+    },
+    "formula": "=MATCH(0,A1:A3,-1)"
+  },
+  {
+    "cells": {
+      "A1": 1,
+      "A2": "y",
+      "A3": 3
+    },
+    "formula": "=MATCH(\"y\",A1:A3,1)"
+  },
+  {
+    "cells": {
+      "A1": 1,
+      "A2": "y",
+      "A3": 3
+    },
+    "formula": "=MATCH(\"y\",A1:A3,0)"
+  },
+  {
+    "cells": {
+      "A1": 1,
+      "A2": "y",
+      "A3": 3
+    },
+    "formula": "=MATCH(\"y\",A1:A3,-1)"
+  },
+  {
+    "cells": {
+      "A1": 1,
+      "A2": "y",
+      "A3": 3
+    },
+    "formula": "=MATCH(TRUE,A1:A3,1)"
+  },
+  {
+    "cells": {
+      "A1": 1,
+      "A2": "y",
+      "A3": 3
+    },
+    "formula": "=MATCH(TRUE,A1:A3,0)"
+  },
+  {
+    "cells": {
+      "A1": 1,
+      "A2": "y",
+      "A3": 3
+    },
+    "formula": "=MATCH(TRUE,A1:A3,-1)"
+  },
+  {
+    "cells": {
+      "A1": 1,
+      "A2": "y",
+      "A3": 3
+    },
+    "formula": "=MATCH(B1,A1:A3,1)"
+  },
+  {
+    "cells": {
+      "A1": 1,
+      "A2": "y",
+      "A3": 3
+    },
+    "formula": "=MATCH(B1,A1:A3,0)"
+  },
+  {
+    "cells": {
+      "A1": 1,
+      "A2": "y",
+      "A3": 3
+    },
+    "formula": "=MATCH(B1,A1:A3,-1)"
+  },
+  {
+    "cells": {
+      "A1": 1,
+      "A2": "y",
+      "A3": 3
+    },
+    "formula": "=MATCH(\"\",A1:A3,1)"
+  },
+  {
+    "cells": {
+      "A1": 1,
+      "A2": "y",
+      "A3": 3
+    },
+    "formula": "=MATCH(\"\",A1:A3,0)"
+  },
+  {
+    "cells": {
+      "A1": 1,
+      "A2": "y",
+      "A3": 3
+    },
+    "formula": "=MATCH(\"\",A1:A3,-1)"
+  },
+  {
+    "cells": {
+      "A1": "y",
+      "A2": 2,
+      "A3": 3
+    },
+    "formula": "=MATCH(2.5,A1:A3,1)"
+  },
+  {
+    "cells": {
+      "A1": "y",
+      "A2": 2,
+      "A3": 3
+    },
+    "formula": "=MATCH(2.5,A1:A3,0)"
+  },
+  {
+    "cells": {
+      "A1": "y",
+      "A2": 2,
+      "A3": 3
+    },
+    "formula": "=MATCH(2.5,A1:A3,-1)"
+  },
+  {
+    "cells": {
+      "A1": "y",
+      "A2": 2,
+      "A3": 3
+    },
+    "formula": "=MATCH(0,A1:A3,1)"
+  },
+  {
+    "cells": {
+      "A1": "y",
+      "A2": 2,
+      "A3": 3
+    },
+    "formula": "=MATCH(0,A1:A3,0)"
+  },
+  {
+    "cells": {
+      "A1": "y",
+      "A2": 2,
+      "A3": 3
+    },
+    "formula": "=MATCH(0,A1:A3,-1)"
+  },
+  {
+    "cells": {
+      "A1": "y",
+      "A2": 2,
+      "A3": 3
+    },
+    "formula": "=MATCH(\"y\",A1:A3,1)"
+  },
+  {
+    "cells": {
+      "A1": "y",
+      "A2": 2,
+      "A3": 3
+    },
+    "formula": "=MATCH(\"y\",A1:A3,0)"
+  },
+  {
+    "cells": {
+      "A1": "y",
+      "A2": 2,
+      "A3": 3
+    },
+    "formula": "=MATCH(\"y\",A1:A3,-1)"
+  },
+  {
+    "cells": {
+      "A1": "y",
+      "A2": 2,
+      "A3": 3
+    },
+    "formula": "=MATCH(TRUE,A1:A3,1)"
+  },
+  {
+    "cells": {
+      "A1": "y",
+      "A2": 2,
+      "A3": 3
+    },
+    "formula": "=MATCH(TRUE,A1:A3,0)"
+  },
+  {
+    "cells": {
+      "A1": "y",
+      "A2": 2,
+      "A3": 3
+    },
+    "formula": "=MATCH(TRUE,A1:A3,-1)"
+  },
+  {
+    "cells": {
+      "A1": "y",
+      "A2": 2,
+      "A3": 3
+    },
+    "formula": "=MATCH(B1,A1:A3,1)"
+  },
+  {
+    "cells": {
+      "A1": "y",
+      "A2": 2,
+      "A3": 3
+    },
+    "formula": "=MATCH(B1,A1:A3,0)"
+  },
+  {
+    "cells": {
+      "A1": "y",
+      "A2": 2,
+      "A3": 3
+    },
+    "formula": "=MATCH(B1,A1:A3,-1)"
+  },
+  {
+    "cells": {
+      "A1": "y",
+      "A2": 2,
+      "A3": 3
+    },
+    "formula": "=MATCH(\"\",A1:A3,1)"
+  },
+  {
+    "cells": {
+      "A1": "y",
+      "A2": 2,
+      "A3": 3
+    },
+    "formula": "=MATCH(\"\",A1:A3,0)"
+  },
+  {
+    "cells": {
+      "A1": "y",
+      "A2": 2,
+      "A3": 3
+    },
+    "formula": "=MATCH(\"\",A1:A3,-1)"
+  },
+  {
+    "cells": {
+      "A2": 2,
+      "A3": 3
+    },
+    "formula": "=MATCH(2.5,A1:A3,1)"
+  },
+  {
+    "cells": {
+      "A2": 2,
+      "A3": 3
+    },
+    "formula": "=MATCH(2.5,A1:A3,0)"
+  },
+  {
+    "cells": {
+      "A2": 2,
+      "A3": 3
+    },
+    "formula": "=MATCH(2.5,A1:A3,-1)"
+  },
+  {
+    "cells": {
+      "A2": 2,
+      "A3": 3
+    },
+    "formula": "=MATCH(0,A1:A3,1)"
+  },
+  {
+    "cells": {
+      "A2": 2,
+      "A3": 3
+    },
+    "formula": "=MATCH(0,A1:A3,0)"
+  },
+  {
+    "cells": {
+      "A2": 2,
+      "A3": 3
+    },
+    "formula": "=MATCH(0,A1:A3,-1)"
+  },
+  {
+    "cells": {
+      "A2": 2,
+      "A3": 3
+    },
+    "formula": "=MATCH(\"y\",A1:A3,1)"
+  },
+  {
+    "cells": {
+      "A2": 2,
+      "A3": 3
+    },
+    "formula": "=MATCH(\"y\",A1:A3,0)"
+  },
+  {
+    "cells": {
+      "A2": 2,
+      "A3": 3
+    },
+    "formula": "=MATCH(\"y\",A1:A3,-1)"
+  },
+  {
+    "cells": {
+      "A2": 2,
+      "A3": 3
+    },
+    "formula": "=MATCH(TRUE,A1:A3,1)"
+  },
+  {
+    "cells": {
+      "A2": 2,
+      "A3": 3
+    },
+    "formula": "=MATCH(TRUE,A1:A3,0)"
+  },
+  {
+    "cells": {
+      "A2": 2,
+      "A3": 3
+    },
+    "formula": "=MATCH(TRUE,A1:A3,-1)"
+  },
+  {
+    "cells": {
+      "A2": 2,
+      "A3": 3
+    },
+    "formula": "=MATCH(B1,A1:A3,1)"
+  },
+  {
+    "cells": {
+      "A2": 2,
+      "A3": 3
+    },
+    "formula": "=MATCH(B1,A1:A3,0)"
+  },
+  {
+    "cells": {
+      "A2": 2,
+      "A3": 3
+    },
+    "formula": "=MATCH(B1,A1:A3,-1)"
+  },
+  {
+    "cells": {
+      "A2": 2,
+      "A3": 3
+    },
+    "formula": "=MATCH(\"\",A1:A3,1)"
+  },
+  {
+    "cells": {
+      "A2": 2,
+      "A3": 3
+    },
+    "formula": "=MATCH(\"\",A1:A3,0)"
+  },
+  {
+    "cells": {
+      "A2": 2,
+      "A3": 3
+    },
+    "formula": "=MATCH(\"\",A1:A3,-1)"
+  },
+  {
+    "cells": {
+      "A1": 1,
+      "A3": 3
+    },
+    "formula": "=MATCH(2.5,A1:A3,1)"
+  },
+  {
+    "cells": {
+      "A1": 1,
+      "A3": 3
+    },
+    "formula": "=MATCH(2.5,A1:A3,0)"
+  },
+  {
+    "cells": {
+      "A1": 1,
+      "A3": 3
+    },
+    "formula": "=MATCH(2.5,A1:A3,-1)"
+  },
+  {
+    "cells": {
+      "A1": 1,
+      "A3": 3
+    },
+    "formula": "=MATCH(0,A1:A3,1)"
+  },
+  {
+    "cells": {
+      "A1": 1,
+      "A3": 3
+    },
+    "formula": "=MATCH(0,A1:A3,0)"
+  },
+  {
+    "cells": {
+      "A1": 1,
+      "A3": 3
+    },
+    "formula": "=MATCH(0,A1:A3,-1)"
+  },
+  {
+    "cells": {
+      "A1": 1,
+      "A3": 3
+    },
+    "formula": "=MATCH(\"y\",A1:A3,1)"
+  },
+  {
+    "cells": {
+      "A1": 1,
+      "A3": 3
+    },
+    "formula": "=MATCH(\"y\",A1:A3,0)"
+  },
+  {
+    "cells": {
+      "A1": 1,
+      "A3": 3
+    },
+    "formula": "=MATCH(\"y\",A1:A3,-1)"
+  },
+  {
+    "cells": {
+      "A1": 1,
+      "A3": 3
+    },
+    "formula": "=MATCH(TRUE,A1:A3,1)"
+  },
+  {
+    "cells": {
+      "A1": 1,
+      "A3": 3
+    },
+    "formula": "=MATCH(TRUE,A1:A3,0)"
+  },
+  {
+    "cells": {
+      "A1": 1,
+      "A3": 3
+    },
+    "formula": "=MATCH(TRUE,A1:A3,-1)"
+  },
+  {
+    "cells": {
+      "A1": 1,
+      "A3": 3
+    },
+    "formula": "=MATCH(B1,A1:A3,1)"
+  },
+  {
+    "cells": {
+      "A1": 1,
+      "A3": 3
+    },
+    "formula": "=MATCH(B1,A1:A3,0)"
+  },
+  {
+    "cells": {
+      "A1": 1,
+      "A3": 3
+    },
+    "formula": "=MATCH(B1,A1:A3,-1)"
+  },
+  {
+    "cells": {
+      "A1": 1,
+      "A3": 3
+    },
+    "formula": "=MATCH(\"\",A1:A3,1)"
+  },
+  {
+    "cells": {
+      "A1": 1,
+      "A3": 3
+    },
+    "formula": "=MATCH(\"\",A1:A3,0)"
+  },
+  {
+    "cells": {
+      "A1": 1,
+      "A3": 3
+    },
+    "formula": "=MATCH(\"\",A1:A3,-1)"
+  },
+  {
+    "cells": {
+      "A1": 1,
+      "A2": 2
+    },
+    "formula": "=MATCH(2.5,A1:A3,1)"
+  },
+  {
+    "cells": {
+      "A1": 1,
+      "A2": 2
+    },
+    "formula": "=MATCH(2.5,A1:A3,0)"
+  },
+  {
+    "cells": {
+      "A1": 1,
+      "A2": 2
+    },
+    "formula": "=MATCH(2.5,A1:A3,-1)"
+  },
+  {
+    "cells": {
+      "A1": 1,
+      "A2": 2
+    },
+    "formula": "=MATCH(0,A1:A3,1)"
+  },
+  {
+    "cells": {
+      "A1": 1,
+      "A2": 2
+    },
+    "formula": "=MATCH(0,A1:A3,0)"
+  },
+  {
+    "cells": {
+      "A1": 1,
+      "A2": 2
+    },
+    "formula": "=MATCH(0,A1:A3,-1)"
+  },
+  {
+    "cells": {
+      "A1": 1,
+      "A2": 2
+    },
+    "formula": "=MATCH(\"y\",A1:A3,1)"
+  },
+  {
+    "cells": {
+      "A1": 1,
+      "A2": 2
+    },
+    "formula": "=MATCH(\"y\",A1:A3,0)"
+  },
+  {
+    "cells": {
+      "A1": 1,
+      "A2": 2
+    },
+    "formula": "=MATCH(\"y\",A1:A3,-1)"
+  },
+  {
+    "cells": {
+      "A1": 1,
+      "A2": 2
+    },
+    "formula": "=MATCH(TRUE,A1:A3,1)"
+  },
+  {
+    "cells": {
+      "A1": 1,
+      "A2": 2
+    },
+    "formula": "=MATCH(TRUE,A1:A3,0)"
+  },
+  {
+    "cells": {
+      "A1": 1,
+      "A2": 2
+    },
+    "formula": "=MATCH(TRUE,A1:A3,-1)"
+  },
+  {
+    "cells": {
+      "A1": 1,
+      "A2": 2
+    },
+    "formula": "=MATCH(B1,A1:A3,1)"
+  },
+  {
+    "cells": {
+      "A1": 1,
+      "A2": 2
+    },
+    "formula": "=MATCH(B1,A1:A3,0)"
+  },
+  {
+    "cells": {
+      "A1": 1,
+      "A2": 2
+    },
+    "formula": "=MATCH(B1,A1:A3,-1)"
+  },
+  {
+    "cells": {
+      "A1": 1,
+      "A2": 2
+    },
+    "formula": "=MATCH(\"\",A1:A3,1)"
+  },
+  {
+    "cells": {
+      "A1": 1,
+      "A2": 2
+    },
+    "formula": "=MATCH(\"\",A1:A3,0)"
+  },
+  {
+    "cells": {
+      "A1": 1,
+      "A2": 2
+    },
+    "formula": "=MATCH(\"\",A1:A3,-1)"
+  },
+  {
+    "cells": {
+      "A1": true,
+      "A2": 2,
+      "A3": 3
+    },
+    "formula": "=MATCH(2.5,A1:A3,1)"
+  },
+  {
+    "cells": {
+      "A1": true,
+      "A2": 2,
+      "A3": 3
+    },
+    "formula": "=MATCH(2.5,A1:A3,0)"
+  },
+  {
+    "cells": {
+      "A1": true,
+      "A2": 2,
+      "A3": 3
+    },
+    "formula": "=MATCH(2.5,A1:A3,-1)"
+  },
+  {
+    "cells": {
+      "A1": true,
+      "A2": 2,
+      "A3": 3
+    },
+    "formula": "=MATCH(0,A1:A3,1)"
+  },
+  {
+    "cells": {
+      "A1": true,
+      "A2": 2,
+      "A3": 3
+    },
+    "formula": "=MATCH(0,A1:A3,0)"
+  },
+  {
+    "cells": {
+      "A1": true,
+      "A2": 2,
+      "A3": 3
+    },
+    "formula": "=MATCH(0,A1:A3,-1)"
+  },
+  {
+    "cells": {
+      "A1": true,
+      "A2": 2,
+      "A3": 3
+    },
+    "formula": "=MATCH(\"y\",A1:A3,1)"
+  },
+  {
+    "cells": {
+      "A1": true,
+      "A2": 2,
+      "A3": 3
+    },
+    "formula": "=MATCH(\"y\",A1:A3,0)"
+  },
+  {
+    "cells": {
+      "A1": true,
+      "A2": 2,
+      "A3": 3
+    },
+    "formula": "=MATCH(\"y\",A1:A3,-1)"
+  },
+  {
+    "cells": {
+      "A1": true,
+      "A2": 2,
+      "A3": 3
+    },
+    "formula": "=MATCH(TRUE,A1:A3,1)"
+  },
+  {
+    "cells": {
+      "A1": true,
+      "A2": 2,
+      "A3": 3
+    },
+    "formula": "=MATCH(TRUE,A1:A3,0)"
+  },
+  {
+    "cells": {
+      "A1": true,
+      "A2": 2,
+      "A3": 3
+    },
+    "formula": "=MATCH(TRUE,A1:A3,-1)"
+  },
+  {
+    "cells": {
+      "A1": true,
+      "A2": 2,
+      "A3": 3
+    },
+    "formula": "=MATCH(B1,A1:A3,1)"
+  },
+  {
+    "cells": {
+      "A1": true,
+      "A2": 2,
+      "A3": 3
+    },
+    "formula": "=MATCH(B1,A1:A3,0)"
+  },
+  {
+    "cells": {
+      "A1": true,
+      "A2": 2,
+      "A3": 3
+    },
+    "formula": "=MATCH(B1,A1:A3,-1)"
+  },
+  {
+    "cells": {
+      "A1": true,
+      "A2": 2,
+      "A3": 3
+    },
+    "formula": "=MATCH(\"\",A1:A3,1)"
+  },
+  {
+    "cells": {
+      "A1": true,
+      "A2": 2,
+      "A3": 3
+    },
+    "formula": "=MATCH(\"\",A1:A3,0)"
+  },
+  {
+    "cells": {
+      "A1": true,
+      "A2": 2,
+      "A3": 3
+    },
+    "formula": "=MATCH(\"\",A1:A3,-1)"
+  },
+  {
+    "cells": {
+      "A1": 1,
+      "A2": true,
+      "A3": 3
+    },
+    "formula": "=MATCH(2.5,A1:A3,1)"
+  },
+  {
+    "cells": {
+      "A1": 1,
+      "A2": true,
+      "A3": 3
+    },
+    "formula": "=MATCH(2.5,A1:A3,0)"
+  },
+  {
+    "cells": {
+      "A1": 1,
+      "A2": true,
+      "A3": 3
+    },
+    "formula": "=MATCH(2.5,A1:A3,-1)"
+  },
+  {
+    "cells": {
+      "A1": 1,
+      "A2": true,
+      "A3": 3
+    },
+    "formula": "=MATCH(0,A1:A3,1)"
+  },
+  {
+    "cells": {
+      "A1": 1,
+      "A2": true,
+      "A3": 3
+    },
+    "formula": "=MATCH(0,A1:A3,0)"
+  },
+  {
+    "cells": {
+      "A1": 1,
+      "A2": true,
+      "A3": 3
+    },
+    "formula": "=MATCH(0,A1:A3,-1)"
+  },
+  {
+    "cells": {
+      "A1": 1,
+      "A2": true,
+      "A3": 3
+    },
+    "formula": "=MATCH(\"y\",A1:A3,1)"
+  },
+  {
+    "cells": {
+      "A1": 1,
+      "A2": true,
+      "A3": 3
+    },
+    "formula": "=MATCH(\"y\",A1:A3,0)"
+  },
+  {
+    "cells": {
+      "A1": 1,
+      "A2": true,
+      "A3": 3
+    },
+    "formula": "=MATCH(\"y\",A1:A3,-1)"
+  },
+  {
+    "cells": {
+      "A1": 1,
+      "A2": true,
+      "A3": 3
+    },
+    "formula": "=MATCH(TRUE,A1:A3,1)"
+  },
+  {
+    "cells": {
+      "A1": 1,
+      "A2": true,
+      "A3": 3
+    },
+    "formula": "=MATCH(TRUE,A1:A3,0)"
+  },
+  {
+    "cells": {
+      "A1": 1,
+      "A2": true,
+      "A3": 3
+    },
+    "formula": "=MATCH(TRUE,A1:A3,-1)"
+  },
+  {
+    "cells": {
+      "A1": 1,
+      "A2": true,
+      "A3": 3
+    },
+    "formula": "=MATCH(B1,A1:A3,1)"
+  },
+  {
+    "cells": {
+      "A1": 1,
+      "A2": true,
+      "A3": 3
+    },
+    "formula": "=MATCH(B1,A1:A3,0)"
+  },
+  {
+    "cells": {
+      "A1": 1,
+      "A2": true,
+      "A3": 3
+    },
+    "formula": "=MATCH(B1,A1:A3,-1)"
+  },
+  {
+    "cells": {
+      "A1": 1,
+      "A2": true,
+      "A3": 3
+    },
+    "formula": "=MATCH(\"\",A1:A3,1)"
+  },
+  {
+    "cells": {
+      "A1": 1,
+      "A2": true,
+      "A3": 3
+    },
+    "formula": "=MATCH(\"\",A1:A3,0)"
+  },
+  {
+    "cells": {
+      "A1": 1,
+      "A2": true,
+      "A3": 3
+    },
+    "formula": "=MATCH(\"\",A1:A3,-1)"
+  },
+  {
+    "cells": {},
+    "formula": "=MATCH(2.5,A1:A3,1)"
+  },
+  {
+    "cells": {},
+    "formula": "=MATCH(2.5,A1:A3,0)"
+  },
+  {
+    "cells": {},
+    "formula": "=MATCH(2.5,A1:A3,-1)"
+  },
+  {
+    "cells": {},
+    "formula": "=MATCH(0,A1:A3,1)"
+  },
+  {
+    "cells": {},
+    "formula": "=MATCH(0,A1:A3,0)"
+  },
+  {
+    "cells": {},
+    "formula": "=MATCH(0,A1:A3,-1)"
+  },
+  {
+    "cells": {},
+    "formula": "=MATCH(\"y\",A1:A3,1)"
+  },
+  {
+    "cells": {},
+    "formula": "=MATCH(\"y\",A1:A3,0)"
+  },
+  {
+    "cells": {},
+    "formula": "=MATCH(\"y\",A1:A3,-1)"
+  },
+  {
+    "cells": {},
+    "formula": "=MATCH(TRUE,A1:A3,1)"
+  },
+  {
+    "cells": {},
+    "formula": "=MATCH(TRUE,A1:A3,0)"
+  },
+  {
+    "cells": {},
+    "formula": "=MATCH(TRUE,A1:A3,-1)"
+  },
+  {
+    "cells": {},
+    "formula": "=MATCH(B1,A1:A3,1)"
+  },
+  {
+    "cells": {},
+    "formula": "=MATCH(B1,A1:A3,0)"
+  },
+  {
+    "cells": {},
+    "formula": "=MATCH(B1,A1:A3,-1)"
+  },
+  {
+    "cells": {},
+    "formula": "=MATCH(\"\",A1:A3,1)"
+  },
+  {
+    "cells": {},
+    "formula": "=MATCH(\"\",A1:A3,0)"
+  },
+  {
+    "cells": {},
+    "formula": "=MATCH(\"\",A1:A3,-1)"
+  },
+  {
+    "cells": {
+      "A1": "a",
+      "A2": "b",
+      "A3": "c"
+    },
+    "formula": "=MATCH(2.5,A1:A3,1)"
+  },
+  {
+    "cells": {
+      "A1": "a",
+      "A2": "b",
+      "A3": "c"
+    },
+    "formula": "=MATCH(2.5,A1:A3,0)"
+  },
+  {
+    "cells": {
+      "A1": "a",
+      "A2": "b",
+      "A3": "c"
+    },
+    "formula": "=MATCH(2.5,A1:A3,-1)"
+  },
+  {
+    "cells": {
+      "A1": "a",
+      "A2": "b",
+      "A3": "c"
+    },
+    "formula": "=MATCH(0,A1:A3,1)"
+  },
+  {
+    "cells": {
+      "A1": "a",
+      "A2": "b",
+      "A3": "c"
+    },
+    "formula": "=MATCH(0,A1:A3,0)"
+  },
+  {
+    "cells": {
+      "A1": "a",
+      "A2": "b",
+      "A3": "c"
+    },
+    "formula": "=MATCH(0,A1:A3,-1)"
+  },
+  {
+    "cells": {
+      "A1": "a",
+      "A2": "b",
+      "A3": "c"
+    },
+    "formula": "=MATCH(\"y\",A1:A3,1)"
+  },
+  {
+    "cells": {
+      "A1": "a",
+      "A2": "b",
+      "A3": "c"
+    },
+    "formula": "=MATCH(\"y\",A1:A3,0)"
+  },
+  {
+    "cells": {
+      "A1": "a",
+      "A2": "b",
+      "A3": "c"
+    },
+    "formula": "=MATCH(\"y\",A1:A3,-1)"
+  },
+  {
+    "cells": {
+      "A1": "a",
+      "A2": "b",
+      "A3": "c"
+    },
+    "formula": "=MATCH(TRUE,A1:A3,1)"
+  },
+  {
+    "cells": {
+      "A1": "a",
+      "A2": "b",
+      "A3": "c"
+    },
+    "formula": "=MATCH(TRUE,A1:A3,0)"
+  },
+  {
+    "cells": {
+      "A1": "a",
+      "A2": "b",
+      "A3": "c"
+    },
+    "formula": "=MATCH(TRUE,A1:A3,-1)"
+  },
+  {
+    "cells": {
+      "A1": "a",
+      "A2": "b",
+      "A3": "c"
+    },
+    "formula": "=MATCH(B1,A1:A3,1)"
+  },
+  {
+    "cells": {
+      "A1": "a",
+      "A2": "b",
+      "A3": "c"
+    },
+    "formula": "=MATCH(B1,A1:A3,0)"
+  },
+  {
+    "cells": {
+      "A1": "a",
+      "A2": "b",
+      "A3": "c"
+    },
+    "formula": "=MATCH(B1,A1:A3,-1)"
+  },
+  {
+    "cells": {
+      "A1": "a",
+      "A2": "b",
+      "A3": "c"
+    },
+    "formula": "=MATCH(\"\",A1:A3,1)"
+  },
+  {
+    "cells": {
+      "A1": "a",
+      "A2": "b",
+      "A3": "c"
+    },
+    "formula": "=MATCH(\"\",A1:A3,0)"
+  },
+  {
+    "cells": {
+      "A1": "a",
+      "A2": "b",
+      "A3": "c"
+    },
+    "formula": "=MATCH(\"\",A1:A3,-1)"
+  },
+  {
+    "cells": {
+      "A1": 2,
+      "A2": 1,
+      "A3": 3
+    },
+    "formula": "=MATCH(2.5,A1:A3,1)"
+  },
+  {
+    "cells": {
+      "A1": 2,
+      "A2": 1,
+      "A3": 3
+    },
+    "formula": "=MATCH(2.5,A1:A3,0)"
+  },
+  {
+    "cells": {
+      "A1": 2,
+      "A2": 1,
+      "A3": 3
+    },
+    "formula": "=MATCH(2.5,A1:A3,-1)"
+  },
+  {
+    "cells": {
+      "A1": 2,
+      "A2": 1,
+      "A3": 3
+    },
+    "formula": "=MATCH(0,A1:A3,1)"
+  },
+  {
+    "cells": {
+      "A1": 2,
+      "A2": 1,
+      "A3": 3
+    },
+    "formula": "=MATCH(0,A1:A3,0)"
+  },
+  {
+    "cells": {
+      "A1": 2,
+      "A2": 1,
+      "A3": 3
+    },
+    "formula": "=MATCH(0,A1:A3,-1)"
+  },
+  {
+    "cells": {
+      "A1": 2,
+      "A2": 1,
+      "A3": 3
+    },
+    "formula": "=MATCH(\"y\",A1:A3,1)"
+  },
+  {
+    "cells": {
+      "A1": 2,
+      "A2": 1,
+      "A3": 3
+    },
+    "formula": "=MATCH(\"y\",A1:A3,0)"
+  },
+  {
+    "cells": {
+      "A1": 2,
+      "A2": 1,
+      "A3": 3
+    },
+    "formula": "=MATCH(\"y\",A1:A3,-1)"
+  },
+  {
+    "cells": {
+      "A1": 2,
+      "A2": 1,
+      "A3": 3
+    },
+    "formula": "=MATCH(TRUE,A1:A3,1)"
+  },
+  {
+    "cells": {
+      "A1": 2,
+      "A2": 1,
+      "A3": 3
+    },
+    "formula": "=MATCH(TRUE,A1:A3,0)"
+  },
+  {
+    "cells": {
+      "A1": 2,
+      "A2": 1,
+      "A3": 3
+    },
+    "formula": "=MATCH(TRUE,A1:A3,-1)"
+  },
+  {
+    "cells": {
+      "A1": 2,
+      "A2": 1,
+      "A3": 3
+    },
+    "formula": "=MATCH(B1,A1:A3,1)"
+  },
+  {
+    "cells": {
+      "A1": 2,
+      "A2": 1,
+      "A3": 3
+    },
+    "formula": "=MATCH(B1,A1:A3,0)"
+  },
+  {
+    "cells": {
+      "A1": 2,
+      "A2": 1,
+      "A3": 3
+    },
+    "formula": "=MATCH(B1,A1:A3,-1)"
+  },
+  {
+    "cells": {
+      "A1": 2,
+      "A2": 1,
+      "A3": 3
+    },
+    "formula": "=MATCH(\"\",A1:A3,1)"
+  },
+  {
+    "cells": {
+      "A1": 2,
+      "A2": 1,
+      "A3": 3
+    },
+    "formula": "=MATCH(\"\",A1:A3,0)"
+  },
+  {
+    "cells": {
+      "A1": 2,
+      "A2": 1,
+      "A3": 3
+    },
+    "formula": "=MATCH(\"\",A1:A3,-1)"
+  },
+  {
+    "cells": {
+      "A1": 1,
+      "B1": 10,
+      "A2": 3,
+      "B2": 30,
+      "A3": 2,
+      "B3": 20
+    },
+    "formula": "=VLOOKUP(2.5,A1:B3,2,TRUE)"
+  },
+  {
+    "cells": {
+      "A1": 1,
+      "B1": 10,
+      "A2": 3,
+      "B2": 30,
+      "A3": 2,
+      "B3": 20
+    },
+    "formula": "=VLOOKUP(0,A1:B3,2,TRUE)"
+  },
+  {
+    "cells": {
+      "A1": 1,
+      "B1": 10,
+      "A2": 3,
+      "B2": 30,
+      "A3": 2,
+      "B3": 20
+    },
+    "formula": "=VLOOKUP(\"a\",A1:B3,2,TRUE)"
+  },
+  {
+    "cells": {
+      "A1": 1,
+      "B1": 10,
+      "A2": 3,
+      "B2": 30,
+      "A3": 2,
+      "B3": 20
+    },
+    "formula": "=VLOOKUP(TRUE,A1:B3,2,TRUE)"
+  },
+  {
+    "cells": {
+      "A1": 1,
+      "B1": 10,
+      "A2": 3,
+      "B2": 30,
+      "A3": 2,
+      "B3": 20
+    },
+    "formula": "=VLOOKUP(\"\",A1:B3,2,TRUE)"
+  },
+  {
+    "cells": {
+      "A1": 1,
+      "B1": 10,
+      "B2": 20,
+      "A3": 3,
+      "B3": 30
+    },
+    "formula": "=VLOOKUP(2.5,A1:B3,2,TRUE)"
+  },
+  {
+    "cells": {
+      "A1": 1,
+      "B1": 10,
+      "B2": 20,
+      "A3": 3,
+      "B3": 30
+    },
+    "formula": "=VLOOKUP(0,A1:B3,2,TRUE)"
+  },
+  {
+    "cells": {
+      "A1": 1,
+      "B1": 10,
+      "B2": 20,
+      "A3": 3,
+      "B3": 30
+    },
+    "formula": "=VLOOKUP(\"a\",A1:B3,2,TRUE)"
+  },
+  {
+    "cells": {
+      "A1": 1,
+      "B1": 10,
+      "B2": 20,
+      "A3": 3,
+      "B3": 30
+    },
+    "formula": "=VLOOKUP(TRUE,A1:B3,2,TRUE)"
+  },
+  {
+    "cells": {
+      "A1": 1,
+      "B1": 10,
+      "B2": 20,
+      "A3": 3,
+      "B3": 30
+    },
+    "formula": "=VLOOKUP(\"\",A1:B3,2,TRUE)"
+  },
+  {
+    "cells": {
+      "B1": 10,
+      "A2": 2,
+      "B2": 20,
+      "A3": 3,
+      "B3": 30
+    },
+    "formula": "=VLOOKUP(2.5,A1:B3,2,TRUE)"
+  },
+  {
+    "cells": {
+      "B1": 10,
+      "A2": 2,
+      "B2": 20,
+      "A3": 3,
+      "B3": 30
+    },
+    "formula": "=VLOOKUP(0,A1:B3,2,TRUE)"
+  },
+  {
+    "cells": {
+      "B1": 10,
+      "A2": 2,
+      "B2": 20,
+      "A3": 3,
+      "B3": 30
+    },
+    "formula": "=VLOOKUP(\"a\",A1:B3,2,TRUE)"
+  },
+  {
+    "cells": {
+      "B1": 10,
+      "A2": 2,
+      "B2": 20,
+      "A3": 3,
+      "B3": 30
+    },
+    "formula": "=VLOOKUP(TRUE,A1:B3,2,TRUE)"
+  },
+  {
+    "cells": {
+      "B1": 10,
+      "A2": 2,
+      "B2": 20,
+      "A3": 3,
+      "B3": 30
+    },
+    "formula": "=VLOOKUP(\"\",A1:B3,2,TRUE)"
+  },
+  {
+    "cells": {
+      "A1": "a",
+      "B1": 1,
+      "A2": 2,
+      "B2": 2,
+      "A3": 3,
+      "B3": 3
+    },
+    "formula": "=VLOOKUP(2.5,A1:B3,2,TRUE)"
+  },
+  {
+    "cells": {
+      "A1": "a",
+      "B1": 1,
+      "A2": 2,
+      "B2": 2,
+      "A3": 3,
+      "B3": 3
+    },
+    "formula": "=VLOOKUP(0,A1:B3,2,TRUE)"
+  },
+  {
+    "cells": {
+      "A1": "a",
+      "B1": 1,
+      "A2": 2,
+      "B2": 2,
+      "A3": 3,
+      "B3": 3
+    },
+    "formula": "=VLOOKUP(\"a\",A1:B3,2,TRUE)"
+  },
+  {
+    "cells": {
+      "A1": "a",
+      "B1": 1,
+      "A2": 2,
+      "B2": 2,
+      "A3": 3,
+      "B3": 3
+    },
+    "formula": "=VLOOKUP(TRUE,A1:B3,2,TRUE)"
+  },
+  {
+    "cells": {
+      "A1": "a",
+      "B1": 1,
+      "A2": 2,
+      "B2": 2,
+      "A3": 3,
+      "B3": 3
+    },
+    "formula": "=VLOOKUP(\"\",A1:B3,2,TRUE)"
+  }
+]

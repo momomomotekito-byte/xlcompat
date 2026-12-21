@@ -1,0 +1,38 @@
+{
+  "properties": { "title": "Built by CLI", "creator": "audit" },
+  "activeSheet": "Main",
+  "names": { "MyRange": "Main!$A$1:$A$2" },
+  "sheets": [
+    {
+      "name": "Main",
+      "tabColor": "FF0000",
+      "freezePanes": "B2",
+      "autoFilter": "A1:C3",
+      "columnWidths": { "0": 20 },
+      "rowHeights": { "0": 30 },
+      "merged": ["E1:F1"],
+      "cells": {
+        "A1": { "value": 10 },
+        "A2": { "value": 20 },
+        "A3": { "formula": "=SUM(A1:A2)" },
+        "B1": {
+          "value": "styled",
+          "format": "@",
+          "font": { "bold": true, "color": "FF0000" },
+          "fill": { "color": "FFFF00" },
+          "alignment": { "horizontal": "center", "wrapText": true },
+          "border": { "top": "thin:000000" }
+        },
+        "B2": { "comment": { "author": "me", "text": "note" }, "hyperlink": { "target": "https://example.com" } },
+        "B3": { "richText": [{ "text": "a", "bold": true }, { "text": "b" }] }
+      },
+      "conditionalFormats": [{ "sqref": "A1:A3", "type": "cellIs", "operator": "greaterThan", "formulas": ["5"], "priority": 1 }],
+      "dataValidations": [{ "sqref": "A1:A3", "type": "list", "formula1": "\"x,y\"" }],
+      "protection": { "sheet": true },
+      "charts": [{ "type": "line", "title": "C", "series": [{ "nameRef": null, "categoryRef": "Main!$A$1:$A$2", "valueRef": "Main!$A$1:$A$2" }] }],
+      "pivots": [{ "fields": [{ "sourceIndex": 0, "name": "A", "area": "row" }] }],
+      "shapes": [{ "text": "Hello", "anchor": { "fromCol": 4, "fromRow": 4, "toCol": 6, "toRow": 6 } }]
+    },
+    { "name": "Data", "hidden": true, "cells": { "A1": { "value": 123 } } }
+  ]
+}

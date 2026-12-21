@@ -1,0 +1,1314 @@
+## Donations
+
+If xlcompat is useful to you, donations are very much appreciated:
+
+| Chain | Address |
+|---|---|
+| Bitcoin | `bc1qs56jyjtx96z0l4unwdsrxcghg3hvzey0804am2` |
+| Solana | `GGLLdVL4KzRC4VHqB7Pz6tnuP3RKcEB5fB6PPYPhUTkN` |
+| Ethereum / EVM | `0xEbFEa34D23F5379B43BcFf98d48300fE38b30Be1` |
+
+# xlcompat
+
+A headless spreadsheet library that evaluates Excel formulas **the way Excel does** - no UI, built for server-side use and the command line.
+It reads and writes `.xlsx` / `.xlsm` / `.xlsb` / `.xls` / `.ods` / `.csv`, and handles multiple sheets, named ranges, dynamic arrays, pivots, charts and encryption with **zero external dependencies**.
+
+- **466 functions** (an Excel-compatible function engine)
+- **1275 tests**
+- Excel compatibility: **1410/1410 = 100%** on the main oracle datasets
+
+## Table of contents
+
+- [Why xlcompat](#why-xlcompat)
+- [Requirements](#requirements)
+- [Install](#install)
+- [Quick start](#quick-start)
+- [API reference](#api-reference)
+  - [Core](#core) | [Reading](#reading) | [Writing](#writing) | [Exports](#exports) | [Formatting](#formatting)
+  - [Analysis](#analysis) | [Pivot, chart, table](#pivot-chart-table) | [Styles and sheet extras](#styles-and-sheet-extras)
+  - [Security](#security) | [What-If](#what-if) | [Locale](#locale) | [Misc](#misc) | [Types](#types)
+- [CLI reference](#cli-reference)
+- [Supported formats](#supported-formats)
+- [Features](#features)
+- [Multi-language bindings](#multi-language-bindings)
+- [How it is verified](#how-it-is-verified)
+- [Comparison with commercial tools](#comparison-with-commercial-tools)
+- [Limitations](#limitations)
+- [License](#license)
+- [Contributing](#contributing)
+
+## Why xlcompat
+
+| | |
+|---|---|
+| Excel-accurate calculation | The engine is verified against real Excel output on thousands of cases, not just hand-written unit tests. |
+| Everything in one library | Calculation, file formats, formatting, objects (charts, pivots, images, shapes) and security in a single package - not one library for parsing and another for computing. |
+| Zero runtime dependencies | Nothing to install beyond Node.js itself. |
+| Predictable API | Small, typed surface: `recalc`, `readXlsx`, `writeXlsx`, `formatValue`, and friends. |
+
+## Requirements
+
+- **Node.js 22.6 or newer** (xlcompat ships TypeScript and runs it natively via Node's type stripping).
+- No other runtime dependencies.
+
+## Install
+
+```bash
+npm install xlcompat
+```
+
+Or use the CLI directly from a checkout:
+
+```bash
+node bin/xlcompat.ts --help
+```
+
+## Quick start
+
+Evaluate a formula:
+
+```ts
+import { recalc, Sheet } from 'xlcompat';
+
+const s = new Sheet();
+s.set('A1', 1);
+s.set('A2', 2);
+s.set('A3', 3);
+
+recalc('=SUM(A1:A3)', s);       // 6
+recalc('=AVERAGE(A1:A3)*2', s); // 4
+```
+
+Read, recalculate and write a workbook:
+
+```ts
+import { readXlsx, WorkbookEvaluator, FUNCTIONS, writeXlsx } from 'xlcompat';
+
+const { workbook } = readXlsx('book.xlsx');
+
+const ev = new WorkbookEvaluator(workbook, FUNCTIONS);
+ev.recalcAll();
+console.log(ev.getValue('Sheet1', 'B5'));
+
+writeXlsx(workbook, 'out.xlsx');
+```
+
+Work with arrays:
+
+```ts
+import { recalcArray } from 'xlcompat';
+
+recalcArray('=SEQUENCE(2,3)'); // [[1,2,3],[4,5,6]]
+// recalc() returns only the top-left value.
+```
+
+Use the CLI:
+
+```bash
+xlcompat eval "=SUM(A1:A2)" --file book.xlsx
+xlcompat convert in.xlsx out.csv
+xlcompat recalc book.xlsx --out recalculated.xlsx
+```
+
+## API reference
+
+Every name below is exported from the package root:
+
+```ts
+import { recalc, readXlsx, writeXlsx } from 'xlcompat';
+```
+
+The examples assume this prelude unless stated otherwise:
+
+```ts
+import { Sheet, Workbook, FUNCTIONS, writeXlsxBuffer } from 'xlcompat';
+
+const s = new Sheet('Sheet1');
+s.set('A1', 10);
+s.set('A2', 20);
+s.setFormula('A3', '=A1+A2');
+
+const wb = new Workbook();
+const sh = wb.addSheet('Sheet1');
+sh.set('A1', 1);
+sh.set('A2', 2);
+sh.setFormula('A3', '=A1+A2');
+wb.setName('Total', 'Sheet1!A3');
+
+const cells = [
+  { sheet: 'Sheet1', ref: 'A1', formula: '=1' },
+  { sheet: 'Sheet1', ref: 'B1', formula: '=A1+1' },
+];
+
+const buf = writeXlsxBuffer(wb);
+```
+
+File-based examples use a real workbook such as `book.xlsx`; replace the name with your own file.
+
+### Core
+
+#### `ERR`
+
+Error factory object with `NULL()`, `DIV0()`, `VALUE()`, `REF()`, `NAME()`, `NUM()` and `NA()`, each returning a fresh `XlError`.
+
+```ts
+ERR.DIV0().code; // '#DIV/0!'
+```
+
+#### `FUNCTIONS`
+
+`ReadonlyMap<string, FunctionImpl>` containing every implemented function (466 of them).
+
+```ts
+FUNCTIONS.has('SUM'); // true
+FUNCTIONS.size;       // 466
+```
+
+#### `Sheet`
+
+A set of cells, optionally with a name. Values, formulas, number formats, fonts, fills, borders, alignment, merges, column widths, row heights, hidden state, freeze panes, tab color, comments, hyperlinks, conditional formats and data validations live on a sheet.
+
+```ts
+const s = new Sheet('Sheet1');
+s.set('A1', 10);
+s.set('A2', 20);
+s.setFormula('A3', '=A1+A2');
+s.get('A1');          // 10
+s.getFormula('A3');   // '=A1+A2'
+s.getRange('A1', 'A2'); // [[10], [20]]
+```
+
+#### `Workbook`
+
+Multiple sheets, named ranges, external values, document properties, a theme, the `date1904` flag, and chart / pivot / table / image / shape definitions.
+
+```ts
+const wb = new Workbook();
+const sh = wb.addSheet('Sheet1');
+wb.setName('Total', 'Sheet1!A3');
+wb.sheetNames(); // ['Sheet1']
+```
+
+#### `WorkbookEvaluator`
+
+Recalculator with circular-reference detection.
+
+```ts
+const ev = new WorkbookEvaluator(wb, FUNCTIONS);
+ev.recalcAll();             // { errors: 0 }
+ev.getValue('Sheet1', 'A3'); // 3
+```
+
+#### `XlError`
+
+An Excel error value. It carries a `code` and stringifies to that code.
+
+```ts
+new XlError('#N/A').toString(); // '#N/A'
+```
+
+#### `isError`
+
+Type guard that narrows an `ExcelValue` to `XlError`.
+
+```ts
+isError(ERR.NA()); // true
+isError(1);        // false
+```
+
+#### `recalc`
+
+Evaluate a formula and return the **top-left value**.
+
+```ts
+recalc('=A1+A2', s); // 30
+```
+
+#### `recalcArray`
+
+Evaluate a formula and return the **raw result**, keeping ranges and arrays.
+
+```ts
+recalcArray('=SEQUENCE(2,2)', s); // [[1,2],[3,4]]
+```
+
+#### `recalcWorkbook`
+
+Recalculate the whole workbook (including spills) and return the number of error cells.
+
+```ts
+recalcWorkbook(wb); // { errors: 0 }
+```
+
+### Reading
+
+#### `readXlsx`
+
+Read `.xlsx` / `.xlsm` into `{ workbook, sheet, formulas, styleIds, vbaProject? }`. `sheet` is the first sheet, `formulas` maps cell references to formulas, and `styleIds` maps them to style indices.
+
+```ts
+const { workbook, sheet, formulas } = readXlsx('book.xlsx');
+formulas.get('A3'); // '=A1+A2'
+```
+
+#### `readXlsxBuffer`
+
+Same as `readXlsx`, from a `Buffer`.
+
+```ts
+const wb2 = readXlsxBuffer(buf).workbook;
+```
+
+#### `readXlsxStream`
+
+Stream a large `.xlsx` cell by cell. Memory use is about 1/125 of a normal read. The callback receives `{ sheet, ref, value, formula }`.
+
+```ts
+readXlsxStream('book.xlsx', (cell) => {
+  // called once per cell
+});
+```
+
+#### `readXlsxAsync`
+
+Promise-based wrappers around file I/O (backed by `node:fs/promises`): `readXlsxAsync`, `writeXlsxAsync`, `readXlsxStreamAsync`, `readCsvAsync`, `writeCsvAsync`. The calculation engine itself is synchronous.
+
+```ts
+const { workbook } = await readXlsxAsync('book.xlsx');
+await writeXlsxAsync(workbook, 'out.xlsx');
+```
+
+#### `readXls`
+
+Read `.xls` (BIFF8) into `{ workbook, sheet, formulas }`.
+```ts
+const xls = readXls('book.xls');
+```
+
+#### `readXlsBuffer`
+
+Same as `readXls`, from a `Buffer`.
+
+```ts
+const xls = readXlsBuffer(xlsBuf);
+```
+
+#### `readXlsb`
+
+Read `.xlsb` into `{ workbook, sheet, formulas }`.
+
+```ts
+const xlsb = readXlsb('book.xlsb');
+```
+
+#### `readXlsbBuffer`
+
+Same as `readXlsb`, from a `Buffer`.
+
+```ts
+const xlsb = readXlsbBuffer(xlsbBuf);
+```
+
+#### `readOds`
+
+Read `.ods` into `{ workbook, sheet, formulas }`.
+
+```ts
+const ods = readOds('book.ods');
+```
+
+#### `readOdsBuffer`
+
+Same as `readOds`, from a `Buffer`.
+
+```ts
+const ods = readOdsBuffer(odsBuf);
+```
+
+#### `readStyledXlsx`
+
+Read an `.xlsx` with per-cell style information. Returns `{ workbook, styleOf(sheet, ref) }`.
+
+```ts
+const styled = readStyledXlsx('book.xlsx');
+styled.styleOf('Sheet1', 'A1'); // CellStyle | undefined
+```
+
+#### `readStyles`
+
+Read and parse the whole `styles.xml` of an `.xlsx`. Returns `{ styles, byId }`.
+
+```ts
+const { styles, byId } = readStyles('book.xlsx');
+styles.length; // number of cell formats
+byId(0);       // CellStyle | undefined
+```
+
+#### `parseCsv`
+
+Parse CSV text into a 2-D array. Options: `delimiter`, `inferTypes`, `emptyAs`, `errorLiterals`.
+
+```ts
+parseCsv('a,b\n1,2'); // [['a','b'],[1,2]]
+parseCsv('a;1\nb;2', { delimiter: ';' }); // [['a',1],['b',2]]
+```
+
+#### `sheetFromCsv`
+
+Build a `Sheet` (default name `Sheet1`) from CSV text.
+
+```ts
+const csvSheet = sheetFromCsv('x,y\n1,2');
+```
+
+### Writing
+
+#### `writeXlsx`
+
+Write a workbook as `.xlsx` / `.xlsm`, including styles, charts, pivots, tables, images, shapes and comments.
+
+```ts
+writeXlsx(wb, 'out.xlsx');
+```
+
+#### `writeXlsxBuffer`
+
+Write a workbook to an in-memory `Buffer`.
+
+```ts
+const xlsxBuf = writeXlsxBuffer(wb);
+```
+
+#### `writeXls`
+
+Write `.xls` (BIFF8, with Ptg formula encoding).
+
+```ts
+writeXls(wb, 'out.xls');
+```
+
+#### `writeXlsBuffer`
+
+Write `.xls` to a `Buffer`.
+
+```ts
+const xlsBuf = writeXlsBuffer(wb);
+```
+
+#### `writeXlsb`
+
+Write `.xlsb`.
+
+```ts
+writeXlsb(wb, 'out.xlsb');
+```
+
+#### `writeXlsbBuffer`
+
+Write `.xlsb` to a `Buffer`.
+
+```ts
+const xlsbBuf = writeXlsbBuffer(wb);
+```
+
+#### `writeOds`
+
+Write `.ods` (formulas are converted to ODF syntax).
+
+```ts
+writeOds(wb, 'out.ods');
+```
+
+#### `writeOdsBuffer`
+
+Write `.ods` to a `Buffer`.
+
+```ts
+const odsBuf = writeOdsBuffer(wb);
+```
+
+#### `XlsxStreamWriter`
+
+Write many rows to an `.xlsx` without expanding them in memory. Row and column indices are 0-based.
+
+```ts
+const sw = new XlsxStreamWriter('big.xlsx', 'Data');
+sw.writeRow(0, [{ col: 0, value: 'hello' }, { col: 1, value: 42 }]);
+sw.writeRow(1, [{ col: 0, value: 43, formula: '=1+42' }]);
+sw.close();
+```
+
+### Exports
+
+#### `toHtml`
+
+Render a workbook as a standalone HTML document. Options: `sheet`.
+
+```ts
+toHtml(wb, { sheet: 'Sheet1' }).startsWith('<!DOCTYPE html>'); // true
+```
+
+#### `toJson`
+
+Render a workbook as JSON, keyed by sheet and then by cell reference.
+
+```ts
+toJson(wb); // '{"Sheet1":{"A1":1,"A2":2}}'
+```
+
+#### `toMarkdown`
+
+Render a workbook as Markdown tables, one section per sheet.
+
+```ts
+toMarkdown(wb); // '## Sheet1\n\n| 1 |\n| --- |\n| 2 |\n|  |'
+```
+
+#### `toTsv`
+
+Render a workbook as tab-separated rows.
+
+```ts
+toTsv(wb); // '1\r\n2\r\n'
+```
+
+#### `toSpreadsheetML`
+
+Render a workbook as Excel 2003 XML (SpreadsheetML).
+
+```ts
+toSpreadsheetML(wb).startsWith('<?xml version="1.0"?>'); // true
+```
+
+#### `toMhtml`
+
+Render a workbook as MHTML (MIME HTML).
+
+```ts
+toMhtml(wb).startsWith('MIME-Version: 1.0'); // true
+```
+
+#### `sheetToPdf`
+
+Render a workbook as a PDF `Buffer` using an ASCII font. Options: `sheet`, `landscape`.
+
+```ts
+const pdf = sheetToPdf(wb);
+```
+
+#### `sheetToPdfJa`
+
+Render a workbook as a PDF `Buffer` with an embedded Japanese font. Options: `sheet`, `fontPath`, `landscape`.
+
+```ts
+const pdfJa = sheetToPdfJa(wb);
+```
+
+#### `sheetToXps`
+
+Render a workbook as an XPS `Buffer`. Options: `sheet`, `landscape`.
+
+```ts
+const xps = sheetToXps(wb);
+```
+
+#### `toCsv`
+
+Serialize a 2-D array as CSV. Options: `delimiter`, `eol`.
+
+```ts
+toCsv([[1, 2]], { delimiter: ';' }); // '1;2'
+```
+
+#### `sheetToCsv`
+
+Serialize a range of one sheet as CSV.
+
+```ts
+sheetToCsv(csvSheet, { from: 'A1', to: 'B2' }); // 'x,y\r\n1,2'
+```
+
+#### `escapeHtml`
+
+Escape `&`, `<`, `>`, `"` and `'` for HTML output.
+
+```ts
+escapeHtml('<a & b>'); // '&lt;a &amp; b&gt;'
+```
+
+### Formatting
+
+#### `formatValue`
+
+Apply an Excel number format to a value and return the display string.
+
+```ts
+formatValue(1234.5, '#,##0.00');  // '1,234.50'
+formatValue(0.5, '0%');           // '50%'
+formatValue(45292, 'yyyy-mm-dd'); // '2024-01-01'
+```
+
+### Analysis
+
+#### `buildDependencyGraph`
+
+Build the precedent / dependent graph from formula cells (`{ sheet, ref, formula }[]`). The result has `precedents`, `dependents` and `allRefs` maps keyed by `Sheet1!A1`.
+
+```ts
+const graph = buildDependencyGraph(cells);
+graph.precedents.get('Sheet1!B1'); // ['Sheet1!A1']
+```
+
+#### `findCircularReferences`
+
+Find circular-reference groups as strongly connected components of a dependency graph.
+
+```ts
+findCircularReferences(graph); // [] (no cycles in this example)
+```
+
+#### `extractRefs`
+
+Extract every cell, range and name reference from a parsed AST. `defaultSheet` applies to unqualified references.
+
+```ts
+extractRefs(parseFormula('=Sheet2!A1+B2'), 'Sheet1');
+// [{ kind: 'cell', sheet: 'Sheet2', ref: 'A1' }, { kind: 'cell', sheet: 'Sheet1', ref: 'B2' }]
+```
+
+#### `planRecalc`
+
+Compute the calculation order, circular cells and volatile cells for a set of formula cells.
+
+```ts
+const plan = planRecalc(cells);
+// { order: ['Sheet1!A1', 'Sheet1!B1'], circular: [], volatile: [] }
+```
+
+#### `dirtyCells`
+
+Given a recalculation plan and the cells that changed, return the cells that must be recalculated, in order.
+
+```ts
+dirtyCells(plan, ['Sheet1!A1']); // ['Sheet1!B1']
+```
+
+### Pivot, chart, table
+
+#### `computePivot`
+
+Aggregate a 2-D data range by a pivot definition. Each field has `sourceIndex`, `name`, `area` (`row` / `column` / `page` / `data` / `hidden`) and, for data fields, `function` (`sum`, `count`, `counta`, `average`, `min`, `max`, `stdev`, `var`). Options: `grandTotals`, page selections. Returns `{ header, rows }`.
+
+```ts
+const data = [['Region', 'Amount'], ['East', 100], ['West', 200], ['East', 50]];
+const pv = computePivot(data, {
+  fields: [
+    { sourceIndex: 0, name: 'Region', area: 'row' },
+    { sourceIndex: 1, name: 'Amount', area: 'data', function: 'sum' },
+  ],
+});
+pv.header; // ['Region', 'Amount']
+pv.rows;   // [['East', 150], ['West', 200]]
+```
+
+#### `parsePivotTable`
+
+Parse a `pivotTableDefinition` XML part into a pivot definition, or `undefined` if the XML is not one.
+
+```ts
+const pivotXml = '<pivotTableDefinition name="Pivot1" dataCaption="Values"><pivotFields count="2"><pivotField axis="axisRow" showAll="0"/><pivotField dataField="1" showAll="0"/></pivotFields><rowFields count="1"><field x="0"/></rowFields><dataFields count="1"><dataField name="Sum of Amount" fld="1" subtotal="sum"/></dataFields></pivotTableDefinition>';
+parsePivotTable(pivotXml)?.fields.map((f) => f.area); // ['row', 'data']
+```
+
+#### `parseChart`
+
+Parse a chart XML part into a `ChartDefinition`.
+
+```ts
+const chartXml = renderChart({
+  type: 'column',
+  title: 'T',
+  series: [{ nameRef: 'Sheet1!$B$1', categoryRef: 'Sheet1!$A$2:$A$3', valueRef: 'Sheet1!$B$2:$B$3' }],
+});
+parseChart(chartXml).type; // 'column'
+```
+
+#### `renderChart`
+
+Render a `ChartDefinition` back to chart XML.
+
+```ts
+renderChart({
+  type: 'column',
+  title: 'T',
+  series: [{ nameRef: 'Sheet1!$B$1', categoryRef: 'Sheet1!$A$2:$A$3', valueRef: 'Sheet1!$B$2:$B$3' }],
+}).startsWith('<?xml'); // true
+```
+
+#### `seriesFromRange`
+
+Build a chart series from a sheet name, a name cell, a category range and a value range.
+
+```ts
+seriesFromRange('Sheet1', 'B1', 'A2:A3', 'B2:B3');
+// { nameRef: 'Sheet1!B1', categoryRef: 'Sheet1!A2:A3', valueRef: 'Sheet1!B2:B3' }
+```
+
+#### `isValidTableName`
+
+`true` when a name is a valid Excel table name (starts with a letter, then letters, digits or `_`).
+
+```ts
+isValidTableName('SalesTable'); // true
+isValidTableName('1bad');       // false
+```
+
+#### `resolveTableSelection`
+
+Resolve a structured-reference selector (the part inside the brackets, e.g. `Amount`, `[#All]`, `[Region]:[Amount]`) against a table definition. Returns `{ from, to }` or `undefined`.
+
+```ts
+const tableDef = {
+  name: 'T', displayName: 'T', sheet: 'Sheet1', ref: 'A1:C3',
+  headerRowCount: 1, totalsRowCount: 0, columns: ['Region', 'Product', 'Amount'],
+};
+resolveTableSelection(tableDef, 'Amount');  // { from: 'C2', to: 'C3' }
+resolveTableSelection(tableDef, '[#All]');  // { from: 'A1', to: 'C3' }
+```
+
+### Styles and sheet extras
+
+#### `parseStyles`
+
+Parse `styles.xml` into `{ styles, byId }`. Each style exposes ids plus resolved font, fill, border and alignment details.
+
+```ts
+const stylesXml = '<styleSheet><numFmts count="1"><numFmt numFmtId="164" formatCode="0.00%"/></numFmts><fonts count="1"><font><b/><color rgb="FFFF0000"/></font></fonts><fills count="1"><fill><patternFill patternType="solid"><fgColor rgb="FFFFFF00"/></patternFill></fill></fills><cellXfs count="1"><xf numFmtId="164" fontId="0" fillId="0"/></cellXfs></styleSheet>';
+const parsed = parseStyles(stylesXml);
+parsed.styles.length;      // 1
+parsed.byId(0)?.formatCode; // '0.00%'
+```
+
+#### `cellStyleId`
+
+Read the style index from a cell's attributes (`s="..."`). Missing or invalid values return `0`.
+
+```ts
+cellStyleId({ s: '5' }); // 5
+cellStyleId({});        // 0
+```
+
+#### `parseConditionalFormats`
+
+Parse conditional-formatting rules from a sheet XML part.
+
+```ts
+const sheetXml = '<worksheet><conditionalFormatting sqref="A1:A10"><cfRule type="cellIs" operator="greaterThan" priority="1"><formula>5</formula></cfRule></conditionalFormatting></worksheet>';
+parseConditionalFormats(sheetXml)[0].formulas; // ['5']
+```
+
+#### `parseDataValidations`
+
+Parse data-validation rules from a sheet XML part.
+
+```ts
+const sheetXml = '<worksheet><dataValidations><dataValidation type="list" sqref="B1" allowBlank="1"><formula1>"a,b"</formula1></dataValidation></dataValidations></worksheet>';
+parseDataValidations(sheetXml)[0].allowBlank; // true
+```
+
+#### `parseSheetProtection`
+
+Parse the `sheetProtection` element of a sheet XML part.
+
+```ts
+const sheetXml = '<worksheet><sheetProtection sheet="1" password="ABCD"/></worksheet>';
+parseSheetProtection(sheetXml); // { protected: true, passwordHash: 'ABCD', sheet: true }
+```
+
+#### `renderCommentsXml`
+
+Generate the comments XML part from `CellComment[]` (`{ ref, author, text }`), with an optional legacy drawing relationship id.
+
+```ts
+renderCommentsXml([{ ref: 'A1', author: 'me', text: 'hi' }]);
+```
+
+#### `renderHyperlinksXml`
+
+Generate the `<hyperlinks>` element from `Hyperlink[]` (`{ ref, target, display? }`).
+
+```ts
+renderHyperlinksXml([{ ref: 'A1', target: 'https://example.com' }]);
+// '<hyperlinks><hyperlink ref="A1" r:id="rId1"/></hyperlinks>'
+```
+
+#### `renderHyperlinksRels`
+
+Generate the matching relationships for external hyperlinks.
+
+```ts
+renderHyperlinksRels([{ ref: 'A1', target: 'https://example.com' }]);
+```
+
+#### `renderConditionalFormattingXml`
+
+Generate conditional-formatting XML from rules (`{ sqref, type, operator?, formulas, priority, dxfId? }`).
+
+```ts
+renderConditionalFormattingXml([
+  { sqref: 'A1', type: 'cellIs', operator: 'greaterThan', formulas: ['5'], priority: 1 },
+]);
+```
+
+#### `renderDataValidationsXml`
+
+Generate data-validation XML from definitions (`{ sqref, type, operator?, formula1?, formula2?, allowBlank?, error?, prompt? }`).
+
+```ts
+renderDataValidationsXml([{ sqref: 'B1', type: 'list', formula1: '"a,b"' }]);
+```
+
+#### `renderSheetProtectionXml`
+
+Generate the `sheetProtection` element from `{ sheet?, passwordHash? }`.
+
+```ts
+renderSheetProtectionXml({ sheet: true, passwordHash: 'ABCD' });
+// '<sheetProtection sheet="1" password="ABCD"/>'
+```
+
+### Security
+
+#### `encryptXlsx`
+
+Encrypt an `.xlsx` package with a password using Office Agile Encryption (AES-256). Returns a `Buffer`.
+
+```ts
+const encrypted = encryptXlsx(buf, 'secret');
+```
+
+#### `decryptXlsx`
+
+Decrypt a password-protected Office package back to the plain `.xlsx` `Buffer`.
+
+```ts
+const plain = decryptXlsx(encrypted, 'secret');
+```
+
+#### `isEncrypted`
+
+`true` when a `Buffer` looks like an encrypted Office file.
+
+```ts
+isEncrypted(encrypted); // true
+isEncrypted(buf);       // false
+```
+
+#### `signXlsx`
+
+Digitally sign an `.xlsx` package (XMLDSig) with a private key and certificate, both as PEM strings. Returns the signed package.
+
+```ts
+const signed = signXlsx(buf, privateKeyPem, certPem);
+```
+
+#### `verifyXlsxSignature`
+
+Verify a signed package against a public key PEM. Returns a boolean.
+
+```ts
+verifyXlsxSignature(signed, publicKeyPem); // true
+```
+
+### What-If
+
+#### `whatIf`
+
+One-variable What-If data table. For each value, substitute it into `inputCell`, recalculate `formulaCell`, and return the results.
+
+```ts
+whatIf(wb, { sheet: 'Sheet1', ref: 'A3' }, { sheet: 'Sheet1', ref: 'A1' }, [10, 20, 30], FUNCTIONS);
+// [12, 22, 32]
+```
+
+#### `whatIf2D`
+
+Two-variable What-If data table. Row values go into `rowInput`, column values into `colInput`, and the result is a 2-D array.
+
+```ts
+whatIf2D(wb, { sheet: 'Sheet1', ref: 'A3' }, { sheet: 'Sheet1', ref: 'A1' }, [10, 20], { sheet: 'Sheet1', ref: 'A2' }, [1, 2], FUNCTIONS);
+// [[11, 12], [21, 22]]
+```
+
+### Locale
+
+#### `setLocale`
+
+Switch the display locale: `en-US` or `ja-JP`. It affects locale-dependent functions and formatting.
+
+```ts
+setLocale('ja-JP');
+```
+
+#### `getLocale`
+
+Return the current locale.
+
+```ts
+getLocale(); // 'en-US' by default
+```
+
+### Misc
+
+#### `evaluate`
+
+Evaluate a parsed AST against an evaluation context. Returns the raw `ArgValue` (scalars, ranges or arrays preserved).
+
+```ts
+evaluate(parseFormula('=1+2'), { sheet: new Sheet(), functions: FUNCTIONS }); // 3
+```
+
+#### `parseFormula`
+
+Parse a formula string into an AST `Node`.
+
+```ts
+parseFormula('=SUM(A1:A2)*2').kind; // 'binary'
+```
+
+#### `serializeFormula`
+
+Serialize an AST back to a formula body (without the leading `=`).
+
+```ts
+serializeFormula(parseFormula('=SUM(A1:A2)*2')); // 'SUM(A1:A2)*2'
+```
+
+#### `tokenize`
+
+Split a formula into tokens (`{ type, value, pos }[]`, ending with an `eof` token).
+
+```ts
+tokenize('=1+2').map((t) => t.type); // ['op','number','op','number','eof']
+```
+
+#### `excelFormulaToOdf`
+
+Convert an Excel formula to OpenFormula (ODF) syntax.
+
+```ts
+excelFormulaToOdf('=SUM(A1:A2)'); // 'of:=SUM([.A1:A2])'
+```
+
+#### `encodePtgs`
+
+Encode an AST as BIFF8 Ptg tokens (used by the `.xls` writer). Returns a `Buffer`, or `null` for unsupported nodes. `decodePtgs` exists in `src/xls-ptg.ts` but is not re-exported by the package.
+
+```ts
+encodePtgs(parseFormula('=1+2')); // Buffer
+```
+
+### Types
+
+These type-only exports describe the API. They are erased at runtime.
+
+| Type | Meaning |
+|---|---|
+| `ExcelValue` | `number \| string \| boolean \| XlError \| null` |
+| `Node` | Parsed formula AST |
+| `FunctionImpl` | `(args: ArgValue[], meta?: ArgMeta[]) => ExcelValue` |
+| `ArgValue` | Scalar or 2-D range/array argument |
+| `ArgMeta` | Argument origin (`fromRef`, `ref?`) |
+| `EvalContext` | `{ sheet, functions, workbook?, locals? }` |
+| `Locale` | `'en-US' \| 'ja-JP'` |
+| `CellAddress` | `{ sheet, ref }` |
+| `DocumentProperties` | Workbook document metadata |
+| `XlsxWorkbook` | `readXlsx` result |
+| `StreamCell` | One cell from `readXlsxStream` |
+| `OdsWorkbook` | `readOds` result |
+| `TableDefinition` | Table name, range, header/totals rows and columns |
+| `CellStyle` | Resolved style of a cell |
+| `StyledWorkbook` | `readStyledXlsx` result |
+| `ConditionalFormat` | Parsed conditional-format rule |
+| `DataValidation` | Parsed data-validation rule |
+| `SheetProtection` | Parsed sheet protection |
+| `CellComment` | `{ ref, author, text }` |
+| `Hyperlink` | `{ ref, target, display? }` |
+| `ConditionalFormatRule` | Input for `renderConditionalFormattingXml` |
+| `DataValidationDef` | Input for `renderDataValidationsXml` |
+| `ProtectionDef` | Input for `renderSheetProtectionXml` |
+| `CellRef` | `{ sheet, ref }` |
+| `RefKind` | `'cell' \| 'range' \| 'name'` |
+| `ExtractedRef` | One reference found in a formula |
+| `FormulaRefs` | References belonging to one formula cell |
+| `DependencyGraph` | `{ precedents, dependents, allRefs }` |
+| `RecalcPlan` | `{ order, circular, volatile }` |
+| `PivotDefinition` | `{ fields }` |
+| `PivotField` | Pivot field (`sourceIndex`, `name`, `area`, `function?`, ...) |
+| `PivotResult` | `{ header, rows }` |
+| `ChartDefinition` | Chart type, title, series and options |
+| `ChartSeries` | `{ nameRef, categoryRef, valueRef }` |
+| `ChartType` | `'bar' \| 'column' \| 'line' \| 'pie' \| 'scatter' \| 'area' \| 'unknown'` |
+
+## CLI reference
+
+Invocation:
+
+```bash
+xlcompat [--locale <en-US|ja-JP>] <command> [options]
+```
+
+Global options may appear before or after the command.
+
+| Option | Meaning |
+|---|---|
+| `--locale <en-US\|ja-JP>` | Display locale. Affects locale-dependent functions and some messages. |
+| `--json` | Emit machine-readable JSON. Supported by `eval`, `cells`, `sheets`, `deps`, `pivot`, `styles`, `inspect` and `read`. |
+| `--help`, `-h` | Show help. `xlcompat <command> --help` shows per-command help. |
+| `--version`, `-v` | Print the version from `package.json` (currently `0.1.0`). |
+
+Passing `--json` to a command that does not support it is an error, not silently ignored. Errors are printed to stderr and exit with code 1.
+
+### `recalc`
+
+Read a workbook, recalculate every formula, and either write the result or print it.
+
+```bash
+xlcompat recalc book.xlsx
+xlcompat recalc book.xlsx --out recalculated.xlsx
+xlcompat recalc book.xlsx --out recalculated.csv
+```
+
+| Option | Meaning |
+|---|---|
+| `--out <path>` | Save in the format implied by the extension (`xlsx`, `ods`, `xls`, `xlsb`, `csv`, `html`, `mhtml`, `json`, `md`, `tsv`, `xml`, `pdf`, `xps`). |
+
+Without `--out`, cells are printed as `Sheet1!A1 = 123`.
+
+### `convert`
+
+Convert between formats. Both formats are detected from the file extensions.
+
+```bash
+xlcompat convert in.xlsx out.csv
+xlcompat convert in.xlsx report.pdf
+xlcompat convert in.csv out.xlsx
+```
+
+- **Input:** `xlsx`, `xlsm`, `ods`, `xls`, `xlsb`, `csv`
+- **Output:** `xlsx`, `ods`, `xls`, `xlsb`, `csv`, `html`, `htm`, `mhtml`, `json`, `md`, `tsv`, `xml` (SpreadsheetML), `pdf`, `xps`
+
+### `eval`
+
+Evaluate a single formula.
+
+```bash
+xlcompat eval "=1+2"
+xlcompat eval "=SUM(A1:A2)" --file book.xlsx
+xlcompat eval "=SEQUENCE(2,3)" --array
+xlcompat eval "=SUM(A1:A2)" --file book.xlsx --json
+```
+
+| Option | Meaning |
+|---|---|
+| `--file <path>` | Use the first sheet of this workbook as the evaluation context. |
+| `--array` | Print the full result as 2-D JSON. Without it only the top-left value is printed. |
+| `--json` | JSON output. |
+
+### `functions`
+
+List every implemented function, one per line.
+
+```bash
+xlcompat functions
+```
+
+### `sheets`
+
+List sheet names.
+
+```bash
+xlcompat sheets book.xlsx
+xlcompat sheets book.xlsx --json
+```
+
+### `cells`
+
+List cells as `Sheet1!A1 = 123`. Formula cells also show ` ( =SUM(...) )`.
+
+```bash
+xlcompat cells book.xlsx
+xlcompat cells book.xlsx --sheet Data
+xlcompat cells book.xlsx --json
+```
+
+| Option | Meaning |
+|---|---|
+| `--sheet <name>` | Restrict to one sheet. |
+| `--json` | JSON output. |
+
+### `deps`
+
+Show what each formula cell depends on, plus any circular-reference groups.
+
+```bash
+xlcompat deps book.xlsx
+xlcompat deps book.xlsx --dirty Sheet1!B2
+xlcompat deps book.xlsx --json
+```
+
+| Option | Meaning |
+|---|---|
+| `--dirty <cellRef>` | Only show cells that must be recalculated when this cell changes. `<cellRef>` is `Sheet1!A1` or `A1` (first sheet). |
+| `--json` | JSON output (`{ precedents, circular }`, or an array for `--dirty`). |
+
+### `read`
+
+Read a workbook and report the cell count.
+
+```bash
+xlcompat read big.xlsx
+xlcompat read big.xlsx --stream
+xlcompat read big.xlsx --json
+```
+
+| Option | Meaning |
+|---|---|
+| `--stream` | Read `.xlsx` cell by cell with `readXlsxStream` (low memory). |
+| `--json` | JSON output (`{ cells, stream }`). |
+
+### `inspect`
+
+Show everything about one cell: value, formula, number format and style (font, color).
+
+```bash
+xlcompat inspect book.xlsx Sheet1 B5
+xlcompat inspect book.xlsx Sheet1 B5 --json
+```
+
+### `pivot`
+
+Pivot the first sheet's data (row 1 must be the header row). Output is tab-separated.
+
+```bash
+xlcompat pivot sales.xlsx --row Region --value Amount --func sum
+xlcompat pivot sales.xlsx --row Region --row Product --value Amount --func average --out pivot.tsv
+xlcompat pivot parse pivotTable.xml
+```
+
+| Option / form | Meaning |
+|---|---|
+| `--row <col>` | Row field. Repeatable. |
+| `--value <col>` | Value field. Repeatable. |
+| `--func <name>` | Aggregation: `sum` (default), `count`, `average`, `min`, `max`. |
+| `--out <path>` | Write the result to a file instead of stdout. |
+| `--json` | JSON output. |
+| `pivot parse <pivotTable.xml>` | Print the parsed pivot definition as JSON. |
+
+`<col>` accepts a header name, a column letter (`A`, `B`, ...) or a zero-based column number.
+
+### `whatif`
+
+Evaluate a one-variable What-If data table.
+
+```bash
+xlcompat whatif model.xlsx --formula Sheet1!B2 --input Sheet1!A2 --values "1,2,3,4"
+```
+
+Prints `input -> result`, one line per value. `<ref>` is `Sheet1!B2` or `B2` (first sheet).
+
+### `encrypt` / `decrypt`
+
+```bash
+xlcompat encrypt in.xlsx out.xlsx --password secret
+xlcompat decrypt secret.xlsx plain.xlsx --password secret
+```
+
+Uses Agile Encryption (AES-256) for `.xlsx`.
+
+### `sign` / `verify`
+
+```bash
+xlcompat sign in.xlsx signed.xlsx --key private.pem --cert cert.pem
+xlcompat verify signed.xlsx --key public.pem
+```
+
+`verify` prints `OK` / `NG`; `NG` exits with code 1. The signature is XMLDSig over the package.
+
+### `diff`
+
+Recalculate two workbooks and print cell-value differences.
+
+```bash
+xlcompat diff a.xlsx b.xlsx
+```
+
+Output lines look like `Sheet1!B5: 10 -> 12`, `Sheet1!C1: (only in a) 5` or `Sheet1!C1: (only in b) 7`.
+
+### `styles`
+
+Show number-format codes, bold flags and colors per cell.
+
+```bash
+xlcompat styles book.xlsx
+xlcompat styles book.xlsx --sheet Data
+xlcompat styles book.xlsx --json
+```
+
+| Option | Meaning |
+|---|---|
+| `--sheet <name>` | Restrict to one sheet. |
+| `--json` | JSON output. |
+
+### `build`
+
+Build a workbook from a JSON specification and save it.
+
+```bash
+xlcompat build spec.json out.xlsx
+```
+
+The spec can describe everything the API exposes. Top-level fields:
+
+| Field | Meaning |
+|---|---|
+| `properties` | Document properties (e.g. `title`, `creator`). |
+| `theme` | Theme XML. |
+| `date1904` | Use the 1904 date system. |
+| `activeSheet` | Name of the active sheet. |
+| `names` | Named ranges, e.g. `{ "Rate": "Sheet1!$B$1" }`. |
+| `externalValues` | External workbook values (`{ book, sheet, ref, value }[]`). |
+| `sheets` | Array of sheet objects. |
+
+Each sheet supports `name`, `hidden`, `tabColor`, `freezePanes`, `autoFilter`, `pageSetup`, `protection`, `columnWidths`, `rowHeights`, `autofit`, `columnHidden`, `rowHidden`, `rowOutline`, `merged`, `cells`, `conditionalFormats`, `dataValidations`, `tables`, `charts`, `pivots`, `images` and `shapes`.
+
+Each entry of `cells` is keyed by reference and supports `value`, `formula`, `format`, `font`, `fill`, `alignment`, `border`, `richText`, `comment` and `hyperlink`.
+
+A complete, working example:
+
+```json
+{
+  "properties": { "title": "Demo", "creator": "xlcompat" },
+  "names": { "Rate": "Sheet1!$B$1" },
+  "sheets": [
+    {
+      "name": "Sheet1",
+      "freezePanes": "A2",
+      "columnWidths": { "1": 20 },
+      "merged": ["D1:E1"],
+      "cells": {
+        "A1": { "value": "Region" },
+        "B1": { "value": "Amount" },
+        "A2": { "value": "East" },
+        "B2": { "value": 100 },
+        "A3": { "value": "West" },
+        "B3": { "value": 200 },
+        "A5": { "value": "Total" },
+        "B5": { "formula": "=SUM(B2:B3)", "format": "#,##0", "font": { "bold": true } },
+        "C1": {
+          "value": "Hi",
+          "comment": { "author": "me", "text": "note" },
+          "hyperlink": { "target": "https://example.com" }
+        }
+      },
+      "conditionalFormats": [
+        { "sqref": "B2:B3", "type": "cellIs", "operator": "greaterThan", "formulas": ["100"], "priority": 1 }
+      ],
+      "dataValidations": [
+        { "sqref": "A2:A3", "type": "list", "formula1": "\"East,West\"", "allowBlank": true }
+      ],
+      "tables": [
+        { "name": "Sales", "displayName": "Sales", "ref": "A1:B3", "headerRowCount": 1, "totalsRowCount": 0, "columns": ["Region", "Amount"] }
+      ]
+    }
+  ],
+  "activeSheet": "Sheet1"
+}
+```
+
+### `chart`
+
+Read and write chart definitions.
+
+```bash
+xlcompat chart parse chart1.xml
+xlcompat chart parse chart1.xml > chart.json
+xlcompat chart render chart.json
+```
+
+- `chart parse <chart.xml>` - parse a chart part into a JSON definition.
+- `chart render <definition.json>` - render a JSON definition back to chart XML.
+
+## Supported formats
+
+| Read | Write |
+|---|---|
+| `.xlsx` `.xlsm` `.xlsb` `.xls` `.ods` `.csv` | `.xlsx` `.xlsm` `.xlsb` `.xls` `.ods` `.csv` |
+| Streaming (`.xlsx`) | Streaming (`.xlsx`) |
+| - | Also exported: HTML, JSON, Markdown, TSV, SpreadsheetML, MHTML, PDF (English and Japanese), XPS |
+
+## Features
+
+| Area | What you get |
+|---|---|
+| Calculation | 466 functions, cross-sheet references, named ranges, recalculation graph, circular-reference detection, spill, `LET` `LAMBDA` `MAP` `REDUCE`, structured table references, external links |
+| Workbook | Multiple sheets, recalculation plan, incremental (dirty-cell) recalculation, pivot aggregation, What-If data tables |
+| Formatting | Number formats, fonts and colors, fills, borders, alignment and wrapping, column widths and row heights, merged cells |
+| Objects | Charts (all types), pivots, tables, images, shapes, comments, hyperlinks, conditional formatting, data validation, protection |
+| Security | Password encryption (AES-256, Agile Encryption), digital signatures (XMLDSig) |
+
+## Multi-language bindings
+
+Bindings for other ecosystems live in [`bindings/`](bindings/):
+
+- **Python** (`bindings/python`)
+- **Java** (`bindings/java`)
+- **C# / .NET** (`bindings/dotnet`)
+- **Go** (`bindings/go`)
+- **Rust** (`bindings/rust`)
+
+They drive the CLI/engine so the same Excel semantics are available outside Node.js.
+
+## How it is verified
+
+xlcompat does **not** decompile or copy Excel's code. Instead, **Excel itself is used as an oracle**: thousands of formulas are evaluated by a real Excel installation and the results are diffed against xlcompat (`oracle/Extract-Oracle.ps1`, `scripts/compat.ts`).
+
+| Measurement | Result |
+|---|---|
+| Main 5 datasets (gen1-gen4, LAMBDA) | **1410/1410 = 100%** |
+| All oracle datasets combined | **1834/1857 = 98.8%** |
+| Commercial feature checks | **43/43** |
+
+The remaining oracle residuals are classified as locale differences, Excel's own floating-point approximation error, Excel version differences (for example the REGEX functions) and harness artifacts - see [docs/known-divergences.md](docs/known-divergences.md) and [docs/oracle-residuals.md](docs/oracle-residuals.md).
+
+```bash
+npm test      # 1275 tests
+npm run compat
+npm run bench
+```
+
+## Comparison with commercial tools
+
+| | xlcompat | Aspose.Cells | HyperFormula | openpyxl |
+|---|---|---|---|---|
+| License | Apache-2.0 | Commercial | GPL/commercial | MIT |
+| Formula calculation | 466 functions | Many | A large part of Excel is unimplemented | No calculation |
+| Read/write all formats | Yes | Yes | Calculation only | Mostly write |
+| Open source | Yes | No | Yes | Yes |
+
+Full comparison: [docs/tool-comparison.md](docs/tool-comparison.md) and [docs/commercial-comparison.md](docs/commercial-comparison.md).
+
+## Limitations
+
+- Undefined Excel behavior that depends on internal state (for example `MATCH` on unsorted arrays) is not reproduced - experiments confirmed it cannot be reverse-engineered reliably.
+- Locale-dependent functions (`JIS`, `DOLLAR`, `LENB`, ...) can differ from Excel depending on the environment. Use `--locale` / `setLocale` to match the target Excel.
+- A few numeric functions differ from Excel in the last digit (xlcompat is often more accurate).
+- Node.js only (no browser build). File I/O has promise-based wrappers (`readXlsxAsync`, `writeXlsxAsync`, `readXlsxStreamAsync`, `readCsvAsync`, `writeCsvAsync`); the calculation itself is synchronous.
+
+## License
+
+Apache-2.0 - see [LICENSE](LICENSE).
+
+## Contributing
+
+Issues and pull requests are welcome. Please run `npm test` and `npm run compat` before submitting. See [PUBLISHING.md](PUBLISHING.md) for release steps.
