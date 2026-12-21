@@ -7,3 +7,5 @@ bindings/dotnet/**/bin/
 bindings/dotnet/**/obj/
 bindings/java/out/
 out/
+
+.npmrc

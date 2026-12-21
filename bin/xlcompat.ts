@@ -22,8 +22,9 @@
  * 外部パッケージは使わず、process.argv を自前で解析する。
  */
 
-import { readFileSync, writeFileSync } from 'node:fs';
-import { extname } from 'node:path';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, extname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import {
   FUNCTIONS,
   Sheet,
@@ -1132,9 +1133,21 @@ function printUsage(): void {
 
 /** package.json の version を表示する。 */
 function printVersion(): void {
-  const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')) as {
-    version?: string;
-  };
+  // ソース実行 (bin/) でも dist 実行 (dist/bin/) でも package.json を見つけられるよう上へ辿る
+  let dir = dirname(fileURLToPath(import.meta.url));
+  let pkgPath: string | undefined;
+  for (let i = 0; i < 10; i++) {
+    const candidate = join(dir, 'package.json');
+    if (existsSync(candidate)) {
+      pkgPath = candidate;
+      break;
+    }
+    const parent = dirname(dir);
+    if (parent === dir) break;
+    dir = parent;
+  }
+  if (pkgPath === undefined) throw new Error('package.json not found');
+  const pkg = JSON.parse(readFileSync(pkgPath, 'utf8')) as { version?: string };
   process.stdout.write(`${pkg.version ?? 'unknown'}\n`);
 }
 

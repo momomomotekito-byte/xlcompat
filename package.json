@@ -1,14 +1,14 @@
 {
   "name": "xlcompat",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Headless Excel-compatible formula engine: parse and evaluate .xlsx formulas with Excel semantics.",
   "type": "module",
-  "main": "./src/index.ts",
-  "types": "./src/index.ts",
+  "main": "./dist/src/index.js",
+  "types": "./dist/src/index.d.ts",
   "exports": {
     ".": {
-      "types": "./src/index.ts",
-      "default": "./src/index.ts"
+      "types": "./dist/src/index.d.ts",
+      "default": "./dist/src/index.js"
     }
   },
   "license": "Apache-2.0",
@@ -25,11 +25,10 @@
     "node": ">=22.6"
   },
   "bin": {
-    "xlcompat": "bin/xlcompat.ts"
+    "xlcompat": "dist/bin/xlcompat.js"
   },
   "files": [
-    "src",
-    "bin",
+    "dist",
     "README.md",
     "LICENSE",
     "docs"
@@ -40,7 +39,9 @@
     "bench": "node bench/bench.ts",
     "oracle": "node oracle/gen-cases.ts",
     "cli": "node bin/xlcompat.ts",
-    "audit": "node scripts/verify-commercial.ts"
+    "audit": "node scripts/verify-commercial.ts",
+    "build": "tsc -p tsconfig.build.json --noCheck",
+    "prepublishOnly": "npm test && npm run build"
   },
   "keywords": [
     "excel",
@@ -49,5 +50,9 @@
     "spreadsheet",
     "evaluator",
     "oracle"
-  ]
+  ],
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2"
+  }
 }
