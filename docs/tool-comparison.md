@@ -78,7 +78,7 @@ How xlcompat compares with the main libraries and tools that work with Excel fil
 
 ```
 Functions        : 466
-Tests            : 1275
+Tests            : 1276
 Main oracle      : 1410/1410 = 100%   (against real Excel)
 All oracles      : 1834/1857 = 98.8%  (residuals: locale, Excel's own error, version, harness)
 Commercial checks: 43/43

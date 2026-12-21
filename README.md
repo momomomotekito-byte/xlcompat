@@ -14,7 +14,7 @@ A headless spreadsheet library that evaluates Excel formulas **the way Excel doe
 It reads and writes `.xlsx` / `.xlsm` / `.xlsb` / `.xls` / `.ods` / `.csv`, and handles multiple sheets, named ranges, dynamic arrays, pivots, charts and encryption with **zero external dependencies**.
 
 - **466 functions** (an Excel-compatible function engine)
-- **1275 tests**
+- **1276 tests**
 - Excel compatibility: **1410/1410 = 100%** on the main oracle datasets
 
 ## Table of contents
@@ -527,7 +527,7 @@ toCsv([[1, 2]], { delimiter: ';' }); // '1;2'
 Serialize a range of one sheet as CSV. Options: `delimiter`, `eol` (same as `toCsv`).
 
 ```ts
-sheetToCsv(csvSheet, { from: 'A1', to: 'B2' }); // 'x,y\r\n1,2'
+sheetToCsv(sheetFromCsv('x,y\n1,2'), { from: 'A1', to: 'B2' }); // 'x,y\r\n1,2'
 ```
 
 #### `escapeHtml`
@@ -566,7 +566,7 @@ graph.precedents.get('Sheet1!B1'); // ['Sheet1!A1']
 Find circular-reference groups as strongly connected components of a dependency graph.
 
 ```ts
-findCircularReferences(graph); // [] (no cycles in this example)
+findCircularReferences(buildDependencyGraph(cells)); // [] (no cycles in this example)
 ```
 
 #### `extractRefs`
@@ -592,6 +592,7 @@ const plan = planRecalc(cells);
 Given a recalculation plan and the cells that changed, return the cells that must be recalculated, in order.
 
 ```ts
+const plan = planRecalc(cells);
 dirtyCells(plan, ['Sheet1!A1']); // ['Sheet1!B1']
 ```
 
@@ -794,7 +795,7 @@ const encrypted = encryptXlsx(buf, 'secret');
 Decrypt a password-protected Office package back to the plain `.xlsx` `Buffer`.
 
 ```ts
-const plain = decryptXlsx(encrypted, 'secret');
+const plain = decryptXlsx(encryptXlsx(buf, 'secret'), 'secret');
 ```
 
 #### `isEncrypted`
@@ -802,8 +803,8 @@ const plain = decryptXlsx(encrypted, 'secret');
 `true` when a `Buffer` looks like an encrypted Office file.
 
 ```ts
-isEncrypted(encrypted); // true
-isEncrypted(buf);       // false
+isEncrypted(encryptXlsx(buf, 'secret')); // true
+isEncrypted(buf);                       // false
 ```
 
 #### `signXlsx`
@@ -811,7 +812,10 @@ isEncrypted(buf);       // false
 Digitally sign an `.xlsx` package (XMLDSig) with a private key and certificate, both as PEM strings. Returns the signed package.
 
 ```ts
-const signed = signXlsx(buf, privateKeyPem, certPem);
+import { readFileSync } from 'node:fs';
+
+// private.pem and cert.pem hold the PEM key and certificate.
+const signed = signXlsx(buf, readFileSync('private.pem', 'utf8'), readFileSync('cert.pem', 'utf8'));
 ```
 
 #### `verifyXlsxSignature`
@@ -819,7 +823,10 @@ const signed = signXlsx(buf, privateKeyPem, certPem);
 Verify a signed package against a public key PEM. Returns a boolean.
 
 ```ts
-verifyXlsxSignature(signed, publicKeyPem); // true
+import { readFileSync } from 'node:fs';
+
+const signed = signXlsx(buf, readFileSync('private.pem', 'utf8'), readFileSync('cert.pem', 'utf8'));
+verifyXlsxSignature(signed, readFileSync('public.pem', 'utf8')); // true
 ```
 
 ### What-If
@@ -1284,7 +1291,7 @@ xlcompat does **not** decompile or copy Excel's code. Instead, **Excel itself is
 The remaining oracle residuals are classified as locale differences, Excel's own floating-point approximation error, Excel version differences (for example the REGEX functions) and harness artifacts - see [docs/known-divergences.md](docs/known-divergences.md) and [docs/oracle-residuals.md](docs/oracle-residuals.md).
 
 ```bash
-npm test      # 1275 tests
+npm test      # 1276 tests
 npm run compat
 npm run bench
 ```

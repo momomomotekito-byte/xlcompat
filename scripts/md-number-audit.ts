@@ -9,7 +9,7 @@ import * as xl from '../src/index.ts';
 
 const EXPECTED = {
   functions: xl.FUNCTIONS.size,
-  tests: 1275,
+  tests: 1276,
 };
 
 function walk(dir: string, out: string[]): void {
