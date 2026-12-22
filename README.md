@@ -10,6 +10,11 @@ If xlcompat is useful to you, donations are very much appreciated:
 
 # xlcompat
 
+[![npm version](https://img.shields.io/npm/v/xlcompat.svg)](https://www.npmjs.com/package/xlcompat)
+[![CI](https://github.com/momomomotekito-byte/xlcompat/actions/workflows/ci.yml/badge.svg)](https://github.com/momomomotekito-byte/xlcompat/actions/workflows/ci.yml)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+[![Node](https://img.shields.io/badge/node-%3E%3D22.6-brightgreen.svg)](https://nodejs.org)
+
 A headless spreadsheet library that evaluates Excel formulas **the way Excel does** - no UI, built for server-side use and the command line.
 It reads and writes `.xlsx` / `.xlsm` / `.xlsb` / `.xls` / `.ods` / `.csv`, and handles multiple sheets, named ranges, dynamic arrays, pivots, charts and encryption with **zero external dependencies**.
 
