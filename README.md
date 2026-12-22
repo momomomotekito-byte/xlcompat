@@ -1502,13 +1502,33 @@ Some functions take optional mode arguments:
 
 Bindings for other ecosystems live in [`bindings/`](bindings/):
 
-- **Python** (`bindings/python`)
+- **Python** (`bindings/python`) - also published on PyPI as [`xlcompat`](https://pypi.org/project/xlcompat/)
 - **Java** (`bindings/java`)
 - **C# / .NET** (`bindings/dotnet`)
 - **Go** (`bindings/go`)
 - **Rust** (`bindings/rust`)
 
 They drive the CLI/engine so the same Excel semantics are available outside Node.js.
+
+### Python (pip)
+
+```bash
+pip install xlcompat
+# the engine CLI is needed too:
+npm install -g xlcompat     # or set XLC_CLI to bin/xlcompat.ts
+```
+
+```python
+from xlcompat import XlCompat
+
+xl = XlCompat()
+xl.eval("=SUM(1,2,3)")      # 6
+len(xl.functions())        # 466
+```
+
+`XlCompat` wraps the same CLI: `eval`, `convert`, `recalc`, `functions`, `sheets`, `cells`, `pivot`, `encrypt`, `decrypt`, `diff`.
+The `node` binary and the `xlcompat` CLI are resolved from `XLC_NODE` / `XLC_CLI` when set, otherwise from `PATH`.
+If the CLI is missing, `XlCompatError` explains how to install it.
 
 ## How it is verified
 
