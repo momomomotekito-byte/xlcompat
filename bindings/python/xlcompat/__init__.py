@@ -19,15 +19,29 @@ from __future__ import annotations
 
 import json
 import os
+import shutil
 import subprocess
 from pathlib import Path
 from typing import Any
 
 __all__ = ["XlCompat", "XlCompatError"]
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 # xlcompat/bindings/python/xlcompat/__init__.py から見て 3 つ上がリポジトリ直下。
 _DEFAULT_CLI = Path(__file__).resolve().parents[3] / "bin" / "xlcompat.ts"
+
+
+def _resolve_cli() -> str:
+    """CLI のパスを決める: 環境変数 > リポジトリ内 > PATH 上の xlcompat。"""
+    env = os.environ.get("XLC_CLI")
+    if env:
+        return env
+    if _DEFAULT_CLI.exists():
+        return os.fspath(_DEFAULT_CLI)
+    found = shutil.which("xlcompat")
+    if found:
+        return found
+    return os.fspath(_DEFAULT_CLI)
 
 
 class XlCompatError(Exception):
@@ -42,7 +56,7 @@ class XlCompat:
         if cli is not None:
             self.cli = os.fspath(cli)
         else:
-            self.cli = os.environ.get("XLC_CLI") or os.fspath(_DEFAULT_CLI)
+            self.cli = _resolve_cli()
 
     def __repr__(self) -> str:  # pragma: no cover - 表示用
         return f"XlCompat(node={self.node!r}, cli={self.cli!r})"
@@ -50,6 +64,11 @@ class XlCompat:
     # ------------------------------------------------------------------ 内部
     def _run(self, args: list[Any], *, parse_json: bool = False) -> Any:
         """CLI を実行し、JSON 指定なら loads、そうでなければ stdout 文字列を返す。"""
+        if not Path(self.cli).exists() and shutil.which(self.cli) is None:
+            raise XlCompatError(
+                f"xlcompat CLI not found at {self.cli!r}. "
+                "Install it with `npm install -g xlcompat` or set XLC_CLI to bin/xlcompat.ts."
+            )
         command = [self.node, self.cli, *(os.fspath(a) if isinstance(a, Path) else str(a) for a in args)]
         try:
             result = subprocess.run(

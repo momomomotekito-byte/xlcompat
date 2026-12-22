@@ -1,0 +1,7 @@
+README.md
+pyproject.toml
+xlcompat/__init__.py
+xlcompat.egg-info/PKG-INFO
+xlcompat.egg-info/SOURCES.txt
+xlcompat.egg-info/dependency_links.txt
+xlcompat.egg-info/top_level.txt
