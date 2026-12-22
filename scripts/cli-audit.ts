@@ -321,7 +321,7 @@ try {
     return /^Sheet1!/m.test(r.stdout) ? 'Sheet1 rows should be filtered out' : true;
   });
   expectFail('cells', 'missing-input', ['cells'], /input/i);
-  expectFail('cells', 'unknown-sheet', ['cells', bookPath, '--sheet', 'NoSuchSheet'], /シート/);
+  expectFail('cells', 'unknown-sheet', ['cells', bookPath, '--sheet', 'NoSuchSheet'], /sheet/i);
   expectFail('cells', 'missing-file', ['cells', missingPath]);
 
   // -------------------------------------------------------------------------
@@ -417,7 +417,7 @@ try {
   expectFail('decrypt', 'missing-password', ['decrypt', encryptedPath, decryptedPath], /password/i);
   expectFail('decrypt', 'not-encrypted', [
     'decrypt', bookPath, tmp('plain-out.xlsx'), '--password', 'x',
-  ], /暗号化/);
+  ], /encrypt/i);
 
   // -------------------------------------------------------------------------
   // sign
@@ -479,14 +479,14 @@ try {
     r.stdout.includes('Data!') ? 'Data sheet should be filtered out' : true,
   );
   expectFail('styles', 'missing-input', ['styles'], /input/i);
-  expectFail('styles', 'unknown-sheet', ['styles', bookPath, '--sheet', 'NoSuchSheet'], /シート/);
+  expectFail('styles', 'unknown-sheet', ['styles', bookPath, '--sheet', 'NoSuchSheet'], /sheet/i);
   expectFail('styles', 'missing-file', ['styles', missingPath]);
 
   // -------------------------------------------------------------------------
   // --help / グローバル
   // -------------------------------------------------------------------------
   expectOk('--help', 'usage', ['--help'], (r) => {
-    const a = includes(r.stdout, '使い方');
+    const a = includes(r.stdout, 'Usage');
     if (a !== true) return a;
     for (const command of COMMANDS) {
       if (command === '--help') continue;
@@ -494,7 +494,7 @@ try {
     }
     return true;
   });
-  expectOk('--help', '-h', ['-h'], (r) => includes(r.stdout, '使い方'));
+  expectOk('--help', '-h', ['-h'], (r) => includes(r.stdout, 'Usage'));
   expectFail('--help', 'unknown-command', ['bogus'], /Unknown command/);
 } finally {
   rmSync(TMP, { recursive: true, force: true });
